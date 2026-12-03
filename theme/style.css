@@ -167,7 +167,24 @@ h2:hover .anchor, h3:hover .anchor { opacity: 1; text-decoration: none; }
 .content figure { margin: 0; }
 .content figure img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; transition: border-color .15s; }
 .content figure a:hover img { border-color: var(--accent); }
-.content figcaption { color: var(--muted); font-size: .86em; margin-top: 6px; }
+.content figure a { display: block; cursor: zoom-in; }
+.lightbox { position: fixed; inset: 0; z-index: 1000; display: none; align-items: center; justify-content: center;
+  background: rgba(5, 5, 7, .94); backdrop-filter: blur(4px); }
+.lightbox.open { display: flex; }
+body.lb-open { overflow: hidden; }
+.lb-stage { margin: 0; max-width: 92vw; max-height: 88vh; display: flex; flex-direction: column; align-items: center; }
+.lb-stage img { max-width: 92vw; max-height: 82vh; object-fit: contain; border-radius: 8px; box-shadow: 0 10px 40px rgba(0,0,0,.6); cursor: pointer; }
+.lb-stage figcaption { color: var(--text-2); font-size: .92rem; margin-top: 12px; text-align: center; }
+.lightbox button { position: absolute; background: rgba(255,255,255,.06); color: var(--text); border: 1px solid var(--border-2);
+  border-radius: 50%; width: 48px; height: 48px; font-size: 28px; line-height: 1; cursor: pointer; display: flex;
+  align-items: center; justify-content: center; transition: background .15s, border-color .15s; }
+.lightbox button:hover { background: var(--accent-soft); border-color: var(--accent); }
+.lb-close { top: 18px; right: 18px; }
+.lb-prev { left: 18px; top: 50%; transform: translateY(-50%); }
+.lb-next { right: 18px; top: 50%; transform: translateY(-50%); }
+.lightbox.single .lb-prev, .lightbox.single .lb-next, .lightbox.single .lb-count { display: none; }
+.lb-count { position: absolute; top: 28px; left: 50%; transform: translateX(-50%); color: var(--muted); font: 500 .85rem var(--mono); }
+@media (max-width: 700px) { .lb-prev, .lb-next { top: auto; bottom: 18px; transform: none; } }
 .shot { margin: 0 0 24px; }
 .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; margin: 0 0 24px; }
 .content code {

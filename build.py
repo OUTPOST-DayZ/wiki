@@ -344,9 +344,9 @@ class MD:
                 while i < len(lines) and self.IMG_RE.match(lines[i].strip()):
                     alt, src = self.IMG_RE.match(lines[i].strip()).groups()
                     url = html.escape(self.resolve(src))
-                    cap = f"<figcaption>{self.inline(alt)}</figcaption>" if alt else ""
-                    figs.append(f'<figure><a href="{url}" target="_blank" rel="noopener">'
-                                f'<img src="{url}" alt="{html.escape(alt)}" loading="lazy"></a>{cap}</figure>')
+                    # no caption under the picture: the alt text is shown in the photo viewer (app.js)
+                    figs.append(f'<figure><a class="lb" href="{url}">'
+                                f'<img src="{url}" alt="{html.escape(alt)}" loading="lazy"></a></figure>')
                     i += 1
                 cls = "gallery" if len(figs) > 1 else "shot"
                 out.append(f'<div class="{cls}">' + "".join(figs) + "</div>")
