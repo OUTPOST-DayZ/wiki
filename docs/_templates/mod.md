@@ -27,18 +27,8 @@ Follow the [general installation guide](../install.md), then:
 
 1. 
 
-## Configuration
-
-`<profiles>/__MOD__/config.json`
-
-```json
-{
-}
-```
-
-| Option | Default | Description |
-|---|---|---|
-| | | |
+> [!NOTE]
+> Full settings reference ships with the mod.
 
 ## Changelog
 
