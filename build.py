@@ -141,9 +141,13 @@ class MD:
         if re.match(r"^[a-z]+:|^#|^/", url):
             return url
         path, _, frag = url.partition("#")
-        if not path.endswith(".md"):
-            return url
         cur_dir = os.path.dirname(self.page.src_rel)
+        if not path.endswith(".md"):
+            asset = os.path.normpath(os.path.join(cur_dir, path)).replace(os.sep, "/")
+            if os.path.isfile(os.path.join(DOCS, asset)):     # image etc.: copied to site/ at the same path
+                return os.path.relpath("/" + asset, "/" + self.page.url)
+            print(f"  warning: missing file {url} in {self.page.src_rel}", file=sys.stderr)
+            return url
         target = os.path.normpath(os.path.join(cur_dir, path)).replace(os.sep, "/")
         tp = self.pages.get(target)
         if tp is None:
@@ -260,6 +264,8 @@ class MD:
         html_out, _ = build(0, items[0][0])
         return html_out
 
+    IMG_RE = re.compile(r"^!\[([^\]]*)\]\(([^)\s]+)\)$")     # a line that is only an image -> figure / gallery
+
     def blocks(self, md):
         lines = md.splitlines()
         out, para, i = [], [], 0
@@ -331,6 +337,19 @@ class MD:
                     block.append(lines[i])
                     i += 1
                 out.append(self.list_block(block))
+                continue
+            if self.IMG_RE.match(st):
+                flush()
+                figs = []
+                while i < len(lines) and self.IMG_RE.match(lines[i].strip()):
+                    alt, src = self.IMG_RE.match(lines[i].strip()).groups()
+                    url = html.escape(self.resolve(src))
+                    cap = f"<figcaption>{self.inline(alt)}</figcaption>" if alt else ""
+                    figs.append(f'<figure><a href="{url}" target="_blank" rel="noopener">'
+                                f'<img src="{url}" alt="{html.escape(alt)}" loading="lazy"></a>{cap}</figure>')
+                    i += 1
+                cls = "gallery" if len(figs) > 1 else "shot"
+                out.append(f'<div class="{cls}">' + "".join(figs) + "</div>")
                 continue
             if st.startswith("<") and st.endswith(">"):
                 flush()
@@ -415,6 +434,15 @@ def main():
         if asset != "template.html":
             shutil.copy(os.path.join(THEME, asset), os.path.join(SITE, asset))
     open(os.path.join(SITE, ".nojekyll"), "w").close()
+    for root_dir, dirs, files in os.walk(DOCS):              # images and other files next to the pages
+        dirs[:] = [d for d in dirs if not d.startswith(("_", "."))]
+        for f in files:
+            if f.endswith(".md") or f.startswith((".", "_")):
+                continue
+            src = os.path.join(root_dir, f)
+            dst = os.path.join(SITE, os.path.relpath(src, DOCS))
+            os.makedirs(os.path.dirname(dst), exist_ok=True)
+            shutil.copy(src, dst)
 
     rels = discover()
     all_pages = {}
