@@ -32,7 +32,7 @@ Dynamic world events for DayZ servers: a cargo plane crash you can watch from th
 
 ## Features
 
-- Server-wide announcements when an event starts and where to look: "Cargo plane is going down! Area: ~1.2 km north of Gvozdno".
+- Radio-intercept announcements: the message types out on screen with the event area and a live bearing — distance and direction from you.
 - Works on any map, spots are picked automatically. You can add your own.
 - Events never start right next to players.
 - Its own loot for every event.
