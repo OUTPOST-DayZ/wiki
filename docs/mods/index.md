@@ -9,8 +9,9 @@ order: 20
 Every OUTPOST mod has its own page here: what it does, requirements, every config option and the changelog.
 
 <!-- CATALOG:START -->
-> [!NOTE]
-> Mod pages are added here as mods are released. Mods that are still in development are listed on the [OUTPOST GitHub page](https://github.com/OUTPOST-DayZ).
+<div class="cards">
+<a class="card" href="outpostevents/"><div class="card-k"><span class="badge test">TESTING</span></div><div class="card-t">OutpostEvents</div><div class="card-d">Dynamic world events for DayZ servers: a cargo plane crash you can watch from the ground, airdrops and supply drops with red smoke, crash sites, infected hordes with a reward and gas attacks.</div></a>
+</div>
 <!-- CATALOG:END -->
 
 Looking for something specific? Ask [@DayZModpackBot](https://t.me/DayZModpackBot?start=support) — we also build mods to order.
