@@ -10,7 +10,7 @@ order: 20
 
 <!-- CATALOG:START -->
 <div class="cards">
-<a class="card" href="outpostevents/"><div class="card-k"><span class="badge test">ТЕСТИРОВАНИЕ</span></div><div class="card-t">OutpostEvents</div><div class="card-d">Динамические события для серверов DayZ: крушение грузового самолёта, которое видно с земли, аирдропы и ящики снабжения с красным дымом, места крушения, орды заражённых с наградой и газовые атаки.</div></a>
+<a class="card" href="outpostevents/"><div class="card-k"><span class="badge test">ТЕСТИРОВАНИЕ</span></div><div class="card-t">OutpostEvents</div><div class="card-d">Динамические события для серверов DayZ: крушение грузового самолёта, которое видно с земли, крушение товарного поезда, аирдропы и ящики снабжения с красным дымом, места крушения, орды заражённых с наградой и газовые атаки.</div></a>
 </div>
 <!-- CATALOG:END -->
 

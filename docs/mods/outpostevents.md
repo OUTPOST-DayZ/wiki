@@ -1,6 +1,6 @@
 ---
 title: OutpostEvents
-description: Dynamic world events for DayZ servers: a cargo plane crash you can watch from the ground, airdrops and supply drops with red smoke, crash sites, infected hordes with a reward and gas attacks.
+description: Dynamic world events for DayZ servers: a cargo plane crash you can watch from the ground, a derailed freight train, airdrops and supply drops with red smoke, crash sites, infected hordes with a reward and gas attacks.
 order: 100
 status: testing
 ---
@@ -9,14 +9,14 @@ status: testing
 
 # OutpostEvents
 
-Dynamic world events for DayZ servers: a cargo plane crash you can watch from the ground, airdrops and supply drops with red smoke, crash sites, infected hordes with a reward and gas attacks.
+Dynamic world events for DayZ servers: a cargo plane crash you can watch from the ground, a derailed freight train, airdrops and supply drops with red smoke, crash sites, infected hordes with a reward and gas attacks.
 
 | | |
 |---|---|
 | **Type** | Server + client (`-mod`) |
 | **Requires** | — |
 | **Game version** | 1.30 |
-| **Mod version** | 0.1 (testing) |
+| **Mod version** | 0.2 (testing) |
 | **Maps** | Any |
 
 ## Events
@@ -24,6 +24,7 @@ Dynamic world events for DayZ servers: a cargo plane crash you can watch from th
 | Event | What happens |
 |---|---|
 | **Cargo plane crash** | A plane trailing smoke comes in from afar, explodes in the air and crashes in front of the players. Burning wreckage, military loot and infected at the site. |
+| **Train crash** | A freight train derails on the railway: the locomotive and wagons are thrown off the track and burn, cargo is spilled along the rails. A crate and infected at the site. |
 | **Airdrop** | A supply crate falls from the sky trailing red smoke. Finders keepers. |
 | **Supply drop** | A supply crate appears on the map and pops red smoke. |
 | **Crash site** | Helicopter wreckage with valuable loot, guarded by infected. |
@@ -32,6 +33,7 @@ Dynamic world events for DayZ servers: a cargo plane crash you can watch from th
 
 ## Features
 
+- Big events are announced in advance: the plane crash and airdrop 5 minutes before, the horde 10 minutes before — time to get there first.
 - Radio-intercept announcements: the message types out on screen with the event area and a live bearing — distance and direction from you.
 - Works on any map, spots are picked automatically. You can add your own.
 - Events never start right next to players.
@@ -50,6 +52,11 @@ Follow the [general installation guide](../install.md), then:
 > Full settings reference ships with the mod.
 
 ## Changelog
+
+### 0.2 — testing
+
+- New event: train crash.
+- Advance warnings before the plane crash, airdrop, train crash and horde.
 
 ### 0.1 — testing
 
