@@ -28,6 +28,7 @@ THEME = os.path.join(ROOT, "theme")
 SITE = os.path.join(ROOT, "site")
 LANGS = ("en", "ru")
 SITE_NAME = "OUTPOST Wiki"
+BASE_PATH = os.environ.get("WIKI_BASE_PATH", "/wiki/")   # URL path of the site root on GitHub Pages
 
 UI = {
     "en": {"search": "Search the wiki…", "toc": "On this page", "store": "Store",
@@ -442,7 +443,7 @@ def main():
                 fallback_note = '<div class="callout callout-note"><div class="callout-title">NOTE</div><p>Перевод этой страницы пока не готов — показан английский текст.</p></div>'
             repl = {
                 "{{lang}}": lang,
-                "{{title}}": html.escape(p.title if p.out_dir else SITE_NAME),
+                "{{title}}": html.escape(f"{p.title} · {SITE_NAME}" if p.out_dir else SITE_NAME),
                 "{{page_title}}": html.escape(p.title),
                 "{{site_name}}": SITE_NAME,
                 "{{description}}": html.escape(p.meta.get("description", UI[lang]["edit"])),
@@ -479,7 +480,9 @@ def main():
         home_html = f.read()
     nf = re.sub(r'(<article class="content">).*?(</article>)',
                 rf'\1<h1>404</h1><p>{UI["en"]["notfound"]} · {UI["ru"]["notfound"]}</p>'
-                rf'<p><a class="btn" href="/wiki/">{UI["en"]["back"]}</a></p>\2', home_html, flags=re.S)
+                rf'<p><a class="btn" href="./">{UI["en"]["back"]}</a></p>\2', home_html, flags=re.S)
+    # 404 is served at any depth: pin relative URLs to the site root (GitHub Pages project path)
+    nf = nf.replace("<head>", f'<head>\n<base href="{BASE_PATH}">', 1)
     with open(os.path.join(SITE, "404.html"), "w", encoding="utf-8") as f:
         f.write(nf)
 
