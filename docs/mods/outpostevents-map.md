@@ -8,7 +8,8 @@ order: 101
 
 This map shows where OutpostEvents events can happen on Chernarus. Drag, add and delete points, and choose which events each point allows. When you are done, download `spawnpoints.json`, put it into the `OutpostEvents` folder of the server profile (next to `config.json`) and restart the server.
 
-- **Fields** — plane and helicopter crashes, airdrops, supply crates, hordes and gas attacks.
+- **Fields** — plane and helicopter crashes, airdrops, supply crates and hordes.
+- **Chemical attack** — strikes the towns where the map's own toxic zones fall. The server takes these places from the map itself, no need to place them — they are marked with a gas mask icon.
 - **Railway** — train crashes. Put the point on the tracks: the train looks for rails inside the circle.
 - **Roads** — military and humanitarian convoys. A straight stretch of asphalt inside the circle is needed.
 - **Coast** — the shipwreck. A beach with open sea in front of it is needed.

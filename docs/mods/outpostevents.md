@@ -1,6 +1,6 @@
 ---
 title: OutpostEvents
-description: Dynamic world events for DayZ servers: a cargo plane crash you can watch from the ground, derailed trains, a stranded ship with key-locked containers, an ambushed military convoy, a humanitarian convoy, airdrops and supply drops with red smoke, crash sites, infected hordes with a reward and gas attacks.
+description: Dynamic world events for DayZ servers: a cargo plane crash you can watch from the ground, derailed trains, a stranded ship with key-locked containers, an ambushed military convoy, a humanitarian convoy, airdrops and supply drops with red smoke, crash sites, infected hordes with a reward and chemical attacks on towns.
 order: 100
 status: testing
 ---
@@ -9,7 +9,7 @@ status: testing
 
 # OutpostEvents
 
-Dynamic world events for DayZ servers: a cargo plane crash you can watch from the ground, derailed trains, a stranded ship with key-locked containers, an ambushed military convoy, a humanitarian convoy, airdrops and supply drops with red smoke, crash sites, infected hordes with a reward and gas attacks.
+Dynamic world events for DayZ servers: a cargo plane crash you can watch from the ground, derailed trains, a stranded ship with key-locked containers, an ambushed military convoy, a humanitarian convoy, airdrops and supply drops with red smoke, crash sites, infected hordes with a reward and chemical attacks on towns.
 
 | | |
 |---|---|
@@ -32,7 +32,7 @@ Dynamic world events for DayZ servers: a cargo plane crash you can watch from th
 | **Supply drop** | A supply crate appears on the map and pops red smoke. |
 | **Helicopter crash** | A helicopter sends a distress call, loses control, spins out — and crashes with an explosion. Burning wreckage with valuable loot at the site, guarded by infected. |
 | **Infected horde** | A large group of infected. Clear it to get a reward crate. |
-| **Gas attack** | A chemical artillery strike covers the area with gas. Loot inside for those who came with a gas mask. |
+| **Chemical attack** | A chemical artillery strike hits a town — one of those where the map's own toxic zones fall. The town is covered with gas, loot in the centre for those who came with a gas mask. |
 
 ![The plane goes down trailing smoke](../img/outpostevents/plane-fall.jpg)
 ![The crash site from the cargo ramp side](../img/outpostevents/plane-ramp.jpg)
@@ -89,6 +89,7 @@ Follow the [general installation guide](../install.md), then:
 - A plane flies over before an airdrop.
 - Cargo on flatcars rides with the train.
 - Sounds for the train, the falling plane and the helicopter.
+- The gas attack is now the «Chemical attack» and strikes the towns where the map's own toxic zones fall.
 - Per-event frequency settings.
 - Event spawn points and an interactive map to place them.
 - Discord announcements.

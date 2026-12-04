@@ -15,8 +15,8 @@
     imp: "Загрузить файл", paste: "Вставить из буфера", reset: "Сбросить к стандартным", resetQ: "Вернуть стандартные точки? Ваши правки будут потеряны.",
     labels: "Названия", none: "Выберите точку на карте или добавьте новую.", count: "точек", bad: "Не удалось прочитать файл: ",
     noMap: "В файле нет точек для этой карты — показаны стандартные.", zoomIn: "Приблизить", zoomOut: "Отдалить",
-    help: "Перетаскивайте точки мышью. Колесо — масштаб, перетаскивание карты — сдвиг. Клик по событию в легенде — показать только его точки.", newPt: "Новая точка", custom: "Свои ID событий (через запятую)",
-    mixed: "Разные события (крушения, дропы, орда, газ)", any: "Любые события"
+    help: "Перетаскивайте точки мышью. Колесо — масштаб, перетаскивание карты — сдвиг. Клик по событию в легенде — показать только его точки.", newPt: "Новая точка", custom: "Свои ID событий (через запятую)", toxic: "Химатака: город, куда падает обычная химзона",
+    mixed: "Разные события (крушения, дропы, орда)", any: "Любые события"
   } : {
     add: "+ Point", addHint: "Click on the map to place the point", del: "Delete point", name: "Name",
     radius: "Radius, m", events: "Events at this point", all: "All events", filter: "Show",
@@ -24,8 +24,8 @@
     imp: "Load file", paste: "Paste from clipboard", reset: "Reset to defaults", resetQ: "Restore the default points? Your changes will be lost.",
     labels: "Names", none: "Select a point on the map or add a new one.", count: "points", bad: "Cannot read the file: ",
     noMap: "No points for this map in the file — showing the defaults.", zoomIn: "Zoom in", zoomOut: "Zoom out",
-    help: "Drag points with the mouse. Wheel zooms, dragging the map pans. Click an event in the legend to show only its points.", newPt: "New point", custom: "Other event IDs (comma separated)",
-    mixed: "Mixed events (crashes, drops, horde, gas)", any: "Any event"
+    help: "Drag points with the mouse. Wheel zooms, dragging the map pans. Click an event in the legend to show only its points.", newPt: "New point", custom: "Other event IDs (comma separated)", toxic: "Chemical attack: a town where the map's toxic zones fall",
+    mixed: "Mixed events (crashes, drops, horde)", any: "Any event"
   };
 
   // events known to the mod: Id, names, colour, icon, group
@@ -35,7 +35,7 @@
     ["Airdrop", "Аирдроп", "Airdrop", "#d6c22b", "para", "air"],
     ["SupplyDrop", "Ящик снабжения", "Supply crate", "#b6d23a", "crate", "air"],
     ["Horde", "Орда", "Horde", "#9b5de5", "skull", "threat"],
-    ["GasAttack", "Газовая атака", "Gas attack", "#58c27d", "gas", "threat"],
+    ["GasAttack", "Химатака", "Chemical attack", "#58c27d", "gas", "threat"],
     ["TrainCrash", "Товарный поезд", "Freight train", "#f2d04b", "train", "rail"],
     ["TrainMilitary", "Воинский эшелон", "Military train", "#c9a227", "train", "rail"],
     ["TrainConstruction", "Поезд со стройматериалами", "Construction train", "#e6b85c", "train", "rail"],
@@ -164,6 +164,17 @@
     img.onload = function () { fit(); draw(); };
     img.src = BASE + state.meta.image;
   });
+  // towns of the map's own toxic zones: the chemical attack strikes there (read-only layer)
+  getJSON(BASE + state.world + "_toxic.json").then(function (d) { state.toxic = d.Points || []; draw(); }).catch(function () { });
+  function nearestTown(x, z) {
+    var best = null, bd = 1e12;
+    (state.meta.labels || []).forEach(function (l) {
+      if (l.type !== "Capital" && l.type !== "City" && l.type !== "Village") return;
+      var d = (l.x - x) * (l.x - x) + (l.z - z) * (l.z - z);
+      if (d < bd) { bd = d; best = l; }
+    });
+    return best ? (RU ? best.ru : best.en) : "";
+  }
   function clone(o) { return JSON.parse(JSON.stringify(o)); }
   function save() {
     try { localStorage.setItem(STORE, JSON.stringify({ points: state.points, other: state.other })); } catch (e) { }
@@ -224,6 +235,16 @@
         t.textContent = RU ? l.ru : l.en;
       });
     }
+    if (state.toxic && (!state.filter || state.filter === "GasAttack")) {
+      var ge = EV.GasAttack, tr = state.filter ? 9 : 7;
+      state.toxic.forEach(function (t) {
+        var s = toScreen(t[0], t[1]);
+        var g = el("g", { "class": "ope-tox" }, svg);
+        el("title", {}, g).textContent = T.toxic + (nearestTown(t[0], t[1]) ? " — " + nearestTown(t[0], t[1]) : "");
+        el("circle", { cx: s[0], cy: s[1], r: tr, fill: ge.color, stroke: "rgba(0,0,0,.6)", "stroke-width": 1, "fill-opacity": state.filter ? 1 : 0.85 }, g);
+        el("use", { href: "#ope-i-gas", x: s[0] - tr * 0.66, y: s[1] - tr * 0.66, width: tr * 1.32, height: tr * 1.32, color: ink(ge.color) }, g);
+      });
+    }
     var n = 0;
     state.points.forEach(function (p, i) {
       if (!visible(p)) return;
@@ -252,6 +273,7 @@
         t.textContent = p.Name;
       }
     });
+    if (state.filter === "GasAttack" && state.toxic) n += state.toxic.length;
     q(".ope-count").textContent = n + " " + T.count;
   }
 
