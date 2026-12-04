@@ -8,6 +8,8 @@ order: 101
 
 This map shows where OutpostEvents events can happen on Chernarus. Click a point to see which events happen there. Click an event in the legend to show only its points.
 
+<p><a class="btn" href="{{root}}map/?lang=en">Open the map full screen →</a></p>
+
 - **Fields** — plane and helicopter crashes, airdrops, supply crates and hordes.
 - **Chemical attack** — strikes the towns where the map's own toxic zones fall. The server takes these places from the map itself, they are marked with a gas mask icon.
 - **Railway** — train crashes. The train looks for rails inside the circle.

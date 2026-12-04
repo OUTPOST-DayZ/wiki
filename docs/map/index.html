@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OutpostEvents — карта событий</title>
+<meta name="description" content="Карта событий OutpostEvents на весь экран: где на Чернаруси падают самолёты, приходят аирдропы, сходят с рельсов поезда и садятся на мель суда.">
+<link rel="icon" href="../logo.svg">
+<script>
+  // language: ?lang=en|ru, otherwise the browser's
+  (function () {
+    var m = /[?&]lang=(en|ru)/.exec(location.search);
+    var lang = m ? m[1] : ((navigator.language || "en").toLowerCase().indexOf("ru") === 0 ? "ru" : "en");
+    document.documentElement.lang = lang;
+    if (lang === "en") document.title = "OutpostEvents — event map";
+  })();
+</script>
+<link rel="stylesheet" href="../tools/outpostevents/tools.css">
+<style>
+  :root {
+    --bg: #0b0b0d; --bg-2: #111114; --surface: #141416; --surface-2: #1b1b1f; --border: #26262c; --border-2: #34343b;
+    --text: #ededef; --text-2: #b4b4bc; --muted: #7d7d87; --accent: #ff4f1f; --accent-2: #e3262c; --radius: 12px;
+    --font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text); font: 15px/1.5 var(--font); overflow: hidden; }
+  a { color: var(--accent); text-decoration: none; }
+  .fm { display: flex; flex-direction: column; height: 100vh; height: 100dvh; padding: 10px 14px 14px; gap: 8px; }
+  .fm-top { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+  .fm-brand { display: flex; align-items: center; gap: 10px; color: var(--text); font: 800 17px/1 var(--font); letter-spacing: .02em; }
+  .fm-brand img { width: 26px; height: 26px; }
+  .fm-brand small { font: 600 11px/1 var(--mono); letter-spacing: .18em; color: var(--accent); text-transform: uppercase; }
+  .fm-links { margin-left: auto; display: flex; gap: 8px; align-items: center; font-size: 13px; }
+  .fm-links a, .fm-links button { color: var(--text-2); border: 1px solid var(--border-2); border-radius: 8px; padding: 5px 10px; background: var(--surface); font: 13px var(--font); cursor: pointer; }
+  .fm-links a:hover, .fm-links button:hover { color: var(--text); }
+  .fm-links .on { color: var(--accent); border-color: var(--accent); }
+  #ope-map { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+  #ope-map .ope-bar { margin: 0 0 8px; }
+  #ope-map .ope-legend { margin: 0 0 8px; }
+  #ope-map .ope-wrap { flex: 1; min-height: 0; grid-template-columns: 1fr 300px; }
+  #ope-map .ope-view { height: 100%; min-height: 0; }
+  #ope-map .ope-side { max-height: none; height: 100%; }
+  #ope-map .ope-help { display: none; }
+  #ope-map .ope-img { position: absolute; left: 0; top: 0; max-width: none; border: 0; border-radius: 0; transform-origin: 0 0; pointer-events: none; }
+  @media (max-width: 960px) {
+    #ope-map .ope-wrap { grid-template-columns: 1fr; grid-template-rows: 1fr auto; }
+    #ope-map .ope-side { height: auto; max-height: 30vh; }
+    #ope-map .ope-legend { max-height: 76px; overflow: auto; }
+  }
+</style>
+</head>
+<body>
+<div class="fm">
+  <div class="fm-top">
+    <a class="fm-brand" href="../"><img src="../logo.svg" alt="">OUTPOST <small id="fm-sub">Карта событий</small></a>
+    <div class="fm-links">
+      <button type="button" id="fm-full"></button>
+      <a id="fm-ru" href="?lang=ru">RU</a><a id="fm-en" href="?lang=en">EN</a>
+      <a id="fm-back" href="../ru/mods/outpostevents/">OutpostEvents ↗</a>
+    </div>
+  </div>
+  <div id="ope-map" data-base="../tools/outpostevents/"></div>
+</div>
+<script>
+  (function () {
+    var ru = document.documentElement.lang === "ru";
+    document.getElementById(ru ? "fm-ru" : "fm-en").classList.add("on");
+    document.getElementById("fm-sub").textContent = ru ? "Карта событий" : "Event map";
+    document.getElementById("fm-back").href = ru ? "../ru/mods/outpostevents/" : "../mods/outpostevents/";
+    var fb = document.getElementById("fm-full");
+    function label() { fb.textContent = document.fullscreenElement ? (ru ? "Выйти из полноэкранного" : "Exit full screen") : (ru ? "Во весь экран" : "Full screen"); }
+    if (!document.documentElement.requestFullscreen) fb.style.display = "none";
+    fb.onclick = function () {
+      if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen();
+    };
+    document.addEventListener("fullscreenchange", function () { label(); window.dispatchEvent(new Event("resize")); });
+    label();
+  })();
+</script>
+<script src="../tools/outpostevents/map.js"></script>
+</body>
+</html>
