@@ -1,0 +1,955 @@
+{
+ "MapName": "chernarusplus",
+ "Points": [
+  {
+   "Name": "Дишина — поле",
+   "X": 5080,
+   "Z": 7600,
+   "Radius": 150,
+   "Events": [
+    "PlaneCrash",
+    "CrashSite",
+    "Airdrop",
+    "SupplyDrop",
+    "Horde",
+    "GasAttack"
+   ]
+  },
+  {
+   "Name": "Павлово — поле",
+   "X": 1480,
+   "Z": 3400,
+   "Radius": 150,
+   "Events": [
+    "PlaneCrash",
+    "CrashSite",
+    "Airdrop",
+    "SupplyDrop",
+    "Horde",
+    "GasAttack"
+   ]
+  },
+  {
+   "Name": "Матвеево — поле",
+   "X": 3880,
+   "Z": 7120,
+   "Radius": 150,
+   "Events": [
+    "PlaneCrash",
+    "CrashSite",
+    "Airdrop",
+    "SupplyDrop",
+    "Horde",
+    "GasAttack"
+   ]
+  },
+  {
+   "Name": "Гришино — поле",
+   "X": 6520,
+   "Z": 9640,
+   "Radius": 150,
+   "Events": [
+    "PlaneCrash",
+    "CrashSite",
+    "Airdrop",
+    "SupplyDrop",
+    "Horde",
+    "GasAttack"
+   ]
+  },
+  {
+   "Name": "Новый Собор — поле",
+   "X": 7480,
+   "Z": 8320,
+   "Radius": 150,
+   "Events": [
+    "PlaneCrash",
+    "CrashSite",
+    "Airdrop",
+    "SupplyDrop",
+    "Horde",
+    "GasAttack"
+   ]
+  },
+  {
+   "Name": "Новый луг — поле",
+   "X": 9400,
+   "Z": 11080,
+   "Radius": 150,
+   "Events": [
+    "PlaneCrash",
+    "CrashSite",
+    "Airdrop",
+    "SupplyDrop",
+    "Horde",
+    "GasAttack"
+   ]
+  },
+  {
+   "Name": "Кабанино — поле",
+   "X": 4840,
+   "Z": 8800,
+   "Radius": 150,
+   "Events": [
+    "PlaneCrash",
+    "CrashSite",
+    "Airdrop",
+    "SupplyDrop",
+    "Horde",
+    "GasAttack"
+   ]
+  },
+  {
+   "Name": "Березино — поле",
+   "X": 11440,
+   "Z": 9520,
+   "Radius": 150,
+   "Events": [
+    "PlaneCrash",
+    "CrashSite",
+    "Airdrop",
+    "SupplyDrop",
+    "Horde",
+    "GasAttack"
+   ]
+  },
+  {
+   "Name": "Ратное — поле",
+   "X": 6520,
+   "Z": 13240,
+   "Radius": 150,
+   "Events": [
+    "PlaneCrash",
+    "CrashSite",
+    "Airdrop",
+    "SupplyDrop",
+    "Horde",
+    "GasAttack"
+   ]
+  },
+  {
+   "Name": "Радио Зенит — поле",
+   "X": 8080,
+   "Z": 9880,
+   "Radius": 150,
+   "Events": [
+    "PlaneCrash",
+    "CrashSite",
+    "Airdrop",
+    "SupplyDrop",
+    "Horde",
+    "GasAttack"
+   ]
+  },
+  {
+   "Name": "Лопатино — поле",
+   "X": 2680,
+   "Z": 10360,
+   "Radius": 150,
+   "Events": [
+    "PlaneCrash",
+    "CrashSite",
+    "Airdrop",
+    "SupplyDrop",
+    "Horde",
+    "GasAttack"
+   ]
+  },
+  {
+   "Name": "Могилевка — поле",
+   "X": 7360,
+   "Z": 5680,
+   "Radius": 150,
+   "Events": [
+    "PlaneCrash",
+    "CrashSite",
+    "Airdrop",
+    "SupplyDrop",
+    "Horde",
+    "GasAttack"
+   ]
+  },
+  {
+   "Name": "Запрудное — поле",
+   "X": 4600,
+   "Z": 13720,
+   "Radius": 150,
+   "Events": [
+    "PlaneCrash",
+    "CrashSite",
+    "Airdrop",
+    "SupplyDrop",
+    "Horde",
+    "GasAttack"
+   ]
+  },
+  {
+   "Name": "Топольники — поле",
+   "X": 2560,
+   "Z": 13120,
+   "Radius": 150,
+   "Events": [
+    "PlaneCrash",
+    "CrashSite",
+    "Airdrop",
+    "SupplyDrop",
+    "Horde",
+    "GasAttack"
+   ]
+  },
+  {
+   "Name": "Тулга — поле",
+   "X": 13480,
+   "Z": 4720,
+   "Radius": 150,
+   "Events": [
+    "PlaneCrash",
+    "CrashSite",
+    "Airdrop",
+    "SupplyDrop",
+    "Horde",
+    "GasAttack"
+   ]
+  },
+  {
+   "Name": "Комарово — поле",
+   "X": 4000,
+   "Z": 3040,
+   "Radius": 150,
+   "Events": [
+    "PlaneCrash",
+    "CrashSite",
+    "Airdrop",
+    "SupplyDrop",
+    "Horde",
+    "GasAttack"
+   ]
+  },
+  {
+   "Name": "Гришино — поле",
+   "X": 5440,
+   "Z": 10360,
+   "Radius": 150,
+   "Events": [
+    "PlaneCrash",
+    "CrashSite",
+    "Airdrop",
+    "SupplyDrop",
+    "Horde",
+    "GasAttack"
+   ]
+  },
+  {
+   "Name": "Виды — поле",
+   "X": 1000,
+   "Z": 14680,
+   "Radius": 150,
+   "Events": [
+    "PlaneCrash",
+    "CrashSite",
+    "Airdrop",
+    "SupplyDrop",
+    "Horde",
+    "GasAttack"
+   ]
+  },
+  {
+   "Name": "Синысток — поле",
+   "X": 1600,
+   "Z": 11680,
+   "Radius": 150,
+   "Events": [
+    "PlaneCrash",
+    "CrashSite",
+    "Airdrop",
+    "SupplyDrop",
+    "Horde",
+    "GasAttack"
+   ]
+  },
+  {
+   "Name": "Гуглово — поле",
+   "X": 8680,
+   "Z": 6400,
+   "Radius": 150,
+   "Events": [
+    "PlaneCrash",
+    "CrashSite",
+    "Airdrop",
+    "SupplyDrop",
+    "Horde",
+    "GasAttack"
+   ]
+  },
+  {
+   "Name": "Адамовка — поле",
+   "X": 4840,
+   "Z": 11560,
+   "Radius": 150,
+   "Events": [
+    "PlaneCrash",
+    "CrashSite",
+    "Airdrop",
+    "SupplyDrop",
+    "Horde",
+    "GasAttack"
+   ]
+  },
+  {
+   "Name": "Авиационная база Выбор — поле",
+   "X": 3880,
+   "Z": 10000,
+   "Radius": 150,
+   "Events": [
+    "PlaneCrash",
+    "CrashSite",
+    "Airdrop",
+    "SupplyDrop",
+    "Horde",
+    "GasAttack"
+   ]
+  },
+  {
+   "Name": "Пустошка — поле",
+   "X": 2680,
+   "Z": 8680,
+   "Radius": 150,
+   "Events": [
+    "PlaneCrash",
+    "CrashSite",
+    "Airdrop",
+    "SupplyDrop",
+    "Horde",
+    "GasAttack"
+   ]
+  },
+  {
+   "Name": "Козловка — поле",
+   "X": 4240,
+   "Z": 5200,
+   "Radius": 150,
+   "Events": [
+    "PlaneCrash",
+    "CrashSite",
+    "Airdrop",
+    "SupplyDrop",
+    "Horde",
+    "GasAttack"
+   ]
+  },
+  {
+   "Name": "аэродром — поле",
+   "X": 12160,
+   "Z": 12400,
+   "Radius": 150,
+   "Events": [
+    "PlaneCrash",
+    "CrashSite",
+    "Airdrop",
+    "SupplyDrop",
+    "Horde",
+    "GasAttack"
+   ]
+  },
+  {
+   "Name": "Большой Котел — поле",
+   "X": 400,
+   "Z": 6880,
+   "Radius": 150,
+   "Events": [
+    "PlaneCrash",
+    "CrashSite",
+    "Airdrop",
+    "SupplyDrop",
+    "Horde",
+    "GasAttack"
+   ]
+  },
+  {
+   "Name": "Могилевка — поле",
+   "X": 7840,
+   "Z": 4480,
+   "Radius": 150,
+   "Events": [
+    "PlaneCrash",
+    "CrashSite",
+    "Airdrop",
+    "SupplyDrop",
+    "Horde",
+    "GasAttack"
+   ]
+  },
+  {
+   "Name": "Комарово — поле",
+   "X": 3280,
+   "Z": 2080,
+   "Radius": 150,
+   "Events": [
+    "PlaneCrash",
+    "CrashSite",
+    "Airdrop",
+    "SupplyDrop",
+    "Horde",
+    "GasAttack"
+   ]
+  },
+  {
+   "Name": "Туманный верх — поле",
+   "X": 640,
+   "Z": 12880,
+   "Radius": 150,
+   "Events": [
+    "PlaneCrash",
+    "CrashSite",
+    "Airdrop",
+    "SupplyDrop",
+    "Horde",
+    "GasAttack"
+   ]
+  },
+  {
+   "Name": "Рифы — поле",
+   "X": 13360,
+   "Z": 10840,
+   "Radius": 150,
+   "Events": [
+    "PlaneCrash",
+    "CrashSite",
+    "Airdrop",
+    "SupplyDrop",
+    "Horde",
+    "GasAttack"
+   ]
+  },
+  {
+   "Name": "Поп Иван — поле",
+   "X": 6280,
+   "Z": 6880,
+   "Radius": 150,
+   "Events": [
+    "PlaneCrash",
+    "CrashSite",
+    "Airdrop",
+    "SupplyDrop",
+    "Horde",
+    "GasAttack"
+   ]
+  },
+  {
+   "Name": "Пуста — поле",
+   "X": 9400,
+   "Z": 3160,
+   "Radius": 150,
+   "Events": [
+    "PlaneCrash",
+    "CrashSite",
+    "Airdrop",
+    "SupplyDrop",
+    "Horde",
+    "GasAttack"
+   ]
+  },
+  {
+   "Name": "Ромашка — поле",
+   "X": 7360,
+   "Z": 11080,
+   "Radius": 150,
+   "Events": [
+    "PlaneCrash",
+    "CrashSite",
+    "Airdrop",
+    "SupplyDrop",
+    "Horde",
+    "GasAttack"
+   ]
+  },
+  {
+   "Name": "Козловка — поле",
+   "X": 4840,
+   "Z": 4120,
+   "Radius": 150,
+   "Events": [
+    "PlaneCrash",
+    "CrashSite",
+    "Airdrop",
+    "SupplyDrop",
+    "Horde",
+    "GasAttack"
+   ]
+  },
+  {
+   "Name": "Коман — поле",
+   "X": 1720,
+   "Z": 7840,
+   "Radius": 150,
+   "Events": [
+    "PlaneCrash",
+    "CrashSite",
+    "Airdrop",
+    "SupplyDrop",
+    "Horde",
+    "GasAttack"
+   ]
+  },
+  {
+   "Name": "Полонина — поле",
+   "X": 1360,
+   "Z": 4720,
+   "Radius": 150,
+   "Events": [
+    "PlaneCrash",
+    "CrashSite",
+    "Airdrop",
+    "SupplyDrop",
+    "Horde",
+    "GasAttack"
+   ]
+  },
+  {
+   "Name": "Павлово — ж/д",
+   "X": 754,
+   "Z": 3459,
+   "Radius": 200,
+   "Events": [
+    "TrainCrash",
+    "TrainMilitary",
+    "TrainConstruction"
+   ]
+  },
+  {
+   "Name": "Три долины — ж/д",
+   "X": 13391,
+   "Z": 5092,
+   "Radius": 200,
+   "Events": [
+    "TrainCrash",
+    "TrainMilitary",
+    "TrainConstruction"
+   ]
+  },
+  {
+   "Name": "Мыс Голова — ж/д",
+   "X": 8889,
+   "Z": 2238,
+   "Radius": 200,
+   "Events": [
+    "TrainCrash",
+    "TrainMilitary",
+    "TrainConstruction"
+   ]
+  },
+  {
+   "Name": "Ольша — ж/д",
+   "X": 14110,
+   "Z": 12158,
+   "Radius": 200,
+   "Events": [
+    "TrainCrash",
+    "TrainMilitary",
+    "TrainConstruction"
+   ]
+  },
+  {
+   "Name": "Вавилово — ж/д",
+   "X": 1878,
+   "Z": 10609,
+   "Radius": 200,
+   "Events": [
+    "TrainCrash",
+    "TrainMilitary",
+    "TrainConstruction"
+   ]
+  },
+  {
+   "Name": "Острог — ж/д",
+   "X": 3106,
+   "Z": 2068,
+   "Radius": 200,
+   "Events": [
+    "TrainCrash",
+    "TrainMilitary",
+    "TrainConstruction"
+   ]
+  },
+  {
+   "Name": "Хелм — ж/д",
+   "X": 13295,
+   "Z": 10870,
+   "Radius": 200,
+   "Events": [
+    "TrainCrash",
+    "TrainMilitary",
+    "TrainConstruction"
+   ]
+  },
+  {
+   "Name": "Звир — ж/д",
+   "X": 1490,
+   "Z": 5548,
+   "Radius": 200,
+   "Events": [
+    "TrainCrash",
+    "TrainMilitary",
+    "TrainConstruction"
+   ]
+  },
+  {
+   "Name": "Камышово — ж/д",
+   "X": 12695,
+   "Z": 3668,
+   "Radius": 200,
+   "Events": [
+    "TrainCrash",
+    "TrainMilitary",
+    "TrainConstruction"
+   ]
+  },
+  {
+   "Name": "Запрудное — ж/д",
+   "X": 5566,
+   "Z": 12265,
+   "Radius": 200,
+   "Events": [
+    "TrainCrash",
+    "TrainMilitary",
+    "TrainConstruction"
+   ]
+  },
+  {
+   "Name": "Отмель — ж/д",
+   "X": 11080,
+   "Z": 3126,
+   "Radius": 200,
+   "Events": [
+    "TrainCrash",
+    "TrainMilitary",
+    "TrainConstruction"
+   ]
+  },
+  {
+   "Name": "Заболотье — ж/д",
+   "X": 989,
+   "Z": 9419,
+   "Radius": 200,
+   "Events": [
+    "TrainCrash",
+    "TrainMilitary",
+    "TrainConstruction"
+   ]
+  },
+  {
+   "Name": "Новая Петровка — ж/д",
+   "X": 4248,
+   "Z": 12605,
+   "Radius": 200,
+   "Events": [
+    "TrainCrash",
+    "TrainMilitary",
+    "TrainConstruction"
+   ]
+  },
+  {
+   "Name": "Березино — ж/д",
+   "X": 12771,
+   "Z": 9126,
+   "Radius": 200,
+   "Events": [
+    "TrainCrash",
+    "TrainMilitary",
+    "TrainConstruction"
+   ]
+  },
+  {
+   "Name": "Турово — ж/д",
+   "X": 12952,
+   "Z": 13924,
+   "Radius": 200,
+   "Events": [
+    "TrainCrash",
+    "TrainMilitary",
+    "TrainConstruction"
+   ]
+  },
+  {
+   "Name": "Волчий пик — ж/д",
+   "X": 478,
+   "Z": 1631,
+   "Radius": 200,
+   "Events": [
+    "TrainCrash",
+    "TrainMilitary",
+    "TrainConstruction"
+   ]
+  },
+  {
+   "Name": "Заболотье — дорога",
+   "X": 796,
+   "Z": 9580,
+   "Radius": 150,
+   "Events": [
+    "Convoy",
+    "HumanitarianConvoy"
+   ]
+  },
+  {
+   "Name": "Кленовый перевал — дорога",
+   "X": 10900,
+   "Z": 11308,
+   "Radius": 150,
+   "Events": [
+    "Convoy",
+    "HumanitarianConvoy"
+   ]
+  },
+  {
+   "Name": "Рифы — дорога",
+   "X": 13348,
+   "Z": 10900,
+   "Radius": 150,
+   "Events": [
+    "Convoy",
+    "HumanitarianConvoy"
+   ]
+  },
+  {
+   "Name": "Высокий камень — дорога",
+   "X": 8980,
+   "Z": 4948,
+   "Radius": 150,
+   "Events": [
+    "Convoy",
+    "HumanitarianConvoy"
+   ]
+  },
+  {
+   "Name": "Балота — дорога",
+   "X": 4204,
+   "Z": 2596,
+   "Radius": 150,
+   "Events": [
+    "Convoy",
+    "HumanitarianConvoy"
+   ]
+  },
+  {
+   "Name": "Отмель — дорога",
+   "X": 11644,
+   "Z": 3412,
+   "Radius": 150,
+   "Events": [
+    "Convoy",
+    "HumanitarianConvoy"
+   ]
+  },
+  {
+   "Name": "Вавилово — дорога",
+   "X": 1564,
+   "Z": 11188,
+   "Radius": 150,
+   "Events": [
+    "Convoy",
+    "HumanitarianConvoy"
+   ]
+  },
+  {
+   "Name": "Гришино — дорога",
+   "X": 5212,
+   "Z": 10348,
+   "Radius": 150,
+   "Events": [
+    "Convoy",
+    "HumanitarianConvoy"
+   ]
+  },
+  {
+   "Name": "Старое — дорога",
+   "X": 10636,
+   "Z": 4876,
+   "Radius": 150,
+   "Events": [
+    "Convoy",
+    "HumanitarianConvoy"
+   ]
+  },
+  {
+   "Name": "Острог — дорога",
+   "X": 2788,
+   "Z": 2020,
+   "Radius": 150,
+   "Events": [
+    "Convoy",
+    "HumanitarianConvoy"
+   ]
+  },
+  {
+   "Name": "аэродром — дорога",
+   "X": 12412,
+   "Z": 12220,
+   "Radius": 150,
+   "Events": [
+    "Convoy",
+    "HumanitarianConvoy"
+   ]
+  },
+  {
+   "Name": "Дубровка — дорога",
+   "X": 11092,
+   "Z": 9316,
+   "Radius": 150,
+   "Events": [
+    "Convoy",
+    "HumanitarianConvoy"
+   ]
+  },
+  {
+   "Name": "Красное — дорога",
+   "X": 6076,
+   "Z": 14860,
+   "Radius": 150,
+   "Events": [
+    "Convoy",
+    "HumanitarianConvoy"
+   ]
+  },
+  {
+   "Name": "Три долины — дорога",
+   "X": 13396,
+   "Z": 5212,
+   "Radius": 150,
+   "Events": [
+    "Convoy",
+    "HumanitarianConvoy"
+   ]
+  },
+  {
+   "Name": "Турово — дорога",
+   "X": 13084,
+   "Z": 14020,
+   "Radius": 150,
+   "Events": [
+    "Convoy",
+    "HumanitarianConvoy"
+   ]
+  },
+  {
+   "Name": "Сосновый перевал — дорога",
+   "X": 2812,
+   "Z": 6964,
+   "Radius": 150,
+   "Events": [
+    "Convoy",
+    "HumanitarianConvoy"
+   ]
+  },
+  {
+   "Name": "Ольша — дорога",
+   "X": 14020,
+   "Z": 12364,
+   "Radius": 150,
+   "Events": [
+    "Convoy",
+    "HumanitarianConvoy"
+   ]
+  },
+  {
+   "Name": "Погоревка — дорога",
+   "X": 4396,
+   "Z": 5884,
+   "Radius": 150,
+   "Events": [
+    "Convoy",
+    "HumanitarianConvoy"
+   ]
+  },
+  {
+   "Name": "Камышово — берег",
+   "X": 11920,
+   "Z": 3360,
+   "Radius": 200,
+   "Events": [
+    "Shipwreck"
+   ]
+  },
+  {
+   "Name": "Комарово — берег",
+   "X": 3240,
+   "Z": 1760,
+   "Radius": 200,
+   "Events": [
+    "Shipwreck"
+   ]
+  },
+  {
+   "Name": "Балота — берег",
+   "X": 4760,
+   "Z": 2080,
+   "Radius": 200,
+   "Events": [
+    "Shipwreck"
+   ]
+  },
+  {
+   "Name": "Электрозаводск — берег",
+   "X": 9600,
+   "Z": 1720,
+   "Radius": 200,
+   "Events": [
+    "Shipwreck"
+   ]
+  },
+  {
+   "Name": "Мыс Крутой — берег",
+   "X": 13360,
+   "Z": 3800,
+   "Radius": 200,
+   "Events": [
+    "Shipwreck"
+   ]
+  },
+  {
+   "Name": "Рифы — берег",
+   "X": 13960,
+   "Z": 11160,
+   "Radius": 200,
+   "Events": [
+    "Shipwreck"
+   ]
+  },
+  {
+   "Name": "Черногорск — берег",
+   "X": 7200,
+   "Z": 2560,
+   "Radius": 200,
+   "Events": [
+    "Shipwreck"
+   ]
+  },
+  {
+   "Name": "Каменка — берег",
+   "X": 960,
+   "Z": 1800,
+   "Radius": 200,
+   "Events": [
+    "Shipwreck"
+   ]
+  },
+  {
+   "Name": "Виселица — берег",
+   "X": 13200,
+   "Z": 7480,
+   "Radius": 200,
+   "Events": [
+    "Shipwreck"
+   ]
+  },
+  {
+   "Name": "Березино — берег",
+   "X": 13040,
+   "Z": 9400,
+   "Radius": 200,
+   "Events": [
+    "Shipwreck"
+   ]
+  }
+ ]
+}

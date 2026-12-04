@@ -1,6 +1,6 @@
 ---
 title: OutpostEvents
-description: Dynamic world events for DayZ servers: a cargo plane crash you can watch from the ground, derailed trains, an ambushed military convoy, airdrops and supply drops with red smoke, crash sites, infected hordes with a reward and gas attacks.
+description: Dynamic world events for DayZ servers: a cargo plane crash you can watch from the ground, derailed trains, a stranded ship with key-locked containers, an ambushed military convoy, a humanitarian convoy, airdrops and supply drops with red smoke, crash sites, infected hordes with a reward and gas attacks.
 order: 100
 status: testing
 ---
@@ -9,14 +9,14 @@ status: testing
 
 # OutpostEvents
 
-Dynamic world events for DayZ servers: a cargo plane crash you can watch from the ground, derailed trains, an ambushed military convoy, airdrops and supply drops with red smoke, crash sites, infected hordes with a reward and gas attacks.
+Dynamic world events for DayZ servers: a cargo plane crash you can watch from the ground, derailed trains, a stranded ship with key-locked containers, an ambushed military convoy, a humanitarian convoy, airdrops and supply drops with red smoke, crash sites, infected hordes with a reward and gas attacks.
 
 | | |
 |---|---|
 | **Type** | Server + client (`-mod`) |
 | **Requires** | — |
 | **Game version** | 1.30 |
-| **Mod version** | 0.3 (testing) |
+| **Mod version** | 0.4 (testing) |
 | **Maps** | Any |
 
 ## Events
@@ -24,9 +24,11 @@ Dynamic world events for DayZ servers: a cargo plane crash you can watch from th
 | Event | What happens |
 |---|---|
 | **Cargo plane crash** | A plane trailing smoke comes in from afar, explodes in the air and crashes in front of the players. The plane lies on its belly with thrown-out cargo scattered around, some crates on fire. Military loot and infected at the site. |
-| **Train crash** | A train derails on the railway: the locomotive and wagons are thrown off the track and burn, cargo is spilled along the rails. Three kinds: a freight train, a military train carrying armoured vehicles and ammo crates, and a train with building materials — planks, nails, barrels and chests. Infected at the site. |
+| **Train crash** | A train comes in along the railway, sounds its horn, screeches its brakes and derails in front of you; vehicles and cargo on the flatcars go with it. The result: the locomotive and wagons are thrown off the track and burn, cargo is spilled along the rails. Three kinds: a freight train, a military train carrying armoured vehicles and ammo crates, and a train with building materials — planks, nails, barrels and chests. Infected at the site. |
 | **Military convoy** | A military column is ambushed on a road: the lead vehicle burns, the rest of the column is stopped or pushed off the road. One to three military crates by the roadside, guarded by infected soldiers. |
-| **Airdrop** | A supply crate falls from the sky trailing red smoke. Finders keepers. |
+| **Stranded ship** | An old ship sends an SOS, runs aground off a beach and breaks in two. Containers, boats and pallets wash up on the shore, a signal fire burns. The containers are locked — you need the key of the matching colour. Infected crew roam around. |
+| **Humanitarian convoy** | An aid convoy wrecked on a road: ambulances, trucks and a bus. Food in the crates, medicine in the chests. Infected civilians and medics around. |
+| **Airdrop** | A transport plane flies over the area and drops a supply crate trailing red smoke. Finders keepers. |
 | **Supply drop** | A supply crate appears on the map and pops red smoke. |
 | **Helicopter crash** | A helicopter sends a distress call, loses control, spins out — and crashes with an explosion. Burning wreckage with valuable loot at the site, guarded by infected. |
 | **Infected horde** | A large group of infected. Clear it to get a reward crate. |
@@ -43,6 +45,12 @@ Dynamic world events for DayZ servers: a cargo plane crash you can watch from th
 ![The column stopped on the road](../img/outpostevents/convoy-column.jpg)
 ![Ambush site from above](../img/outpostevents/convoy-overview.jpg)
 
+![The stranded ship broken in two off the beach](../img/outpostevents/ship-air.jpg)
+![Containers and wreckage washed up on the shore](../img/outpostevents/ship-shore.jpg)
+
+> [!NOTE]
+> The ship's containers open with the vanilla keys `ShippingContainerKeys_Blue`, `_Yellow`, `_Orange`, `_Red`. Most maps don't spawn them (Sakhal only spawns the blue and yellow ones). For the containers to be openable, add key spawns to your map's `types.xml` or enable the key drop in a beach crate — see the mod settings.
+
 ## Features
 
 - Big events are announced in advance: the plane crash and airdrop 5 minutes before, the horde 10 minutes before — time to get there first.
@@ -50,9 +58,13 @@ Dynamic world events for DayZ servers: a cargo plane crash you can watch from th
 
 ![Radio intercept announcement](../img/outpostevents/radio.jpg)
 
-- The announcement panel can be restyled to match your server: colours, title, screen corner, size. The default look stays as shown.
+- The announcement panel can be restyled to match your server: colours, title, screen corner, size, typing speed. Every option is in the [style constructor](outpostevents-style.md). The default look stays as shown.
 - Loot is easy to tune: add items from your other mods and scale the amount of loot to your server's economy.
 - Works on any map, spots are picked automatically. You can add your own.
+- Event locations are points on the map. Place them yourself on the [interactive event map](outpostevents-map.md) and download the ready file.
+- Per-event frequency: cooldown between runs, limit per restart, minimum players online. Any event can be turned off.
+- Announcements can be mirrored to a Discord channel — with a role mention, your colour and a map link.
+- Sounds: the train's horn, wheels and screeching brakes, the roar of the falling plane and helicopter.
 - Events never start right next to players.
 - Its own loot for every event.
 - The site cleans itself up after the event once nobody is around.
@@ -69,6 +81,17 @@ Follow the [general installation guide](../install.md), then:
 > Full settings reference ships with the mod.
 
 ## Changelog
+
+### 0.4 — testing
+
+- New event: a stranded ship with key-locked containers.
+- New event: a humanitarian convoy with food and medicine.
+- A plane flies over before an airdrop.
+- Cargo on flatcars rides with the train.
+- Sounds for the train, the falling plane and the helicopter.
+- Per-event frequency settings.
+- Event spawn points and an interactive map to place them.
+- Discord announcements.
 
 ### 0.3 — testing
 

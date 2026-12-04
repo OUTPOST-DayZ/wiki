@@ -483,7 +483,7 @@ def main():
                 "{{lang_ru_url}}": rel(p.url, (other if lang == "en" else p).url),
                 "{{nav}}": render_nav(tree, home, p) if home else "",
                 "{{toc}}": render_toc(p.toc, lang),
-                "{{content}}": fallback_note + p.html,
+                "{{content}}": (fallback_note + p.html).replace("{{root}}", root),
                 "{{search_placeholder}}": UI[lang]["search"],
                 "{{noresults}}": UI[lang]["noresults"],
                 "{{store}}": UI[lang]["store"],
