@@ -56,6 +56,9 @@ button.ope-chip.on { color: var(--text); border-color: var(--accent); box-shadow
 .ope-pname { font: 600 17px var(--font); color: var(--text); }
 .ope-meta { color: var(--muted); font: 12.5px var(--mono); }
 .ope-note { color: var(--text-2); font-size: 13.5px; }
+.ope-sample { margin: 0; padding: 10px 12px; background: var(--bg-2); border: 1px solid var(--border-2); border-radius: 10px;
+  color: var(--text-2); font: 12px/1.5 var(--mono); white-space: pre-wrap; word-break: break-word; }
+.ope-side .ope-copy { align-self: flex-start; padding: 6px 12px; border-radius: 8px; font-size: 13px; }
 .ope-none { color: var(--muted); }
 .ope-help { color: var(--muted); font-size: 14px; }
 .ope-out, .ope-json {

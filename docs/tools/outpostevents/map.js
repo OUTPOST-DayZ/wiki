@@ -12,13 +12,15 @@
     labels: "Названия", none: "Нажмите на точку на карте, чтобы увидеть, какие события там бывают.", count: "точек",
     zoomIn: "Приблизить", zoomOut: "Отдалить",
     help: "Колесо — масштаб, перетаскивание — сдвиг карты. Клик по событию в легенде — показать только его точки.", toxic: "Химатака: город, куда падает обычная химзона",
-    mixed: "Разные события (крушения, дропы, орда)", any: "Любые события", area: "Событие случается где-то в этом круге"
+    mixed: "Разные события (крушения, дропы, орда)", any: "Любые события", area: "Событие случается где-то в этом круге",
+    sample: "Так эта точка записана в spawnpoints.json", copy: "Скопировать", copied: "Скопировано"
   } : {
     radius: "Radius", m: "m", events: "Events", filter: "Show", filterAll: "all points",
     labels: "Names", none: "Click a point on the map to see which events happen there.", count: "points",
     zoomIn: "Zoom in", zoomOut: "Zoom out",
     help: "Wheel zooms, dragging pans the map. Click an event in the legend to show only its points.", toxic: "Chemical attack: a town where the map's toxic zones fall",
-    mixed: "Mixed events (crashes, drops, horde)", any: "Any event", area: "The event happens somewhere inside this circle"
+    mixed: "Mixed events (crashes, drops, horde)", any: "Any event", area: "The event happens somewhere inside this circle",
+    sample: "This point in spawnpoints.json", copy: "Copy", copied: "Copied"
   };
 
   // events known to the mod: Id, names, colour, icon, group
@@ -259,7 +261,31 @@
       '<div class="ope-pname">' + esc(p.Name) + "</div>" +
       '<div class="ope-meta">X ' + Math.round(p.X) + " · Z " + Math.round(p.Z) + " · " + T.radius + " " + p.Radius + " " + T.m + "</div>" +
       '<div class="ope-note">' + T.area + "</div>" +
-      '<div class="ope-evs"><div class="ope-evt">' + T.events + "</div>" + list + "</div>";
+      '<div class="ope-evs"><div class="ope-evt">' + T.events + "</div>" + list + "</div>" +
+      '<div class="ope-evt">' + T.sample + '</div><pre class="ope-sample"></pre>' +
+      '<button type="button" class="btn btn-ghost ope-copy">' + T.copy + "</button>";
+    var json = pointJSON(p);
+    side.querySelector(".ope-sample").textContent = json;
+    side.querySelector(".ope-copy").onclick = function () {
+      var b = this;
+      navigator.clipboard.writeText(json).then(function () {
+        b.textContent = T.copied; setTimeout(function () { b.textContent = T.copy; }, 1500);
+      });
+    };
+  }
+  // one entry of "Points" in spawnpoints.json
+  function pointJSON(p) {
+    return "{\n" +
+      '    "Name": ' + JSON.stringify(p.Name) + ",\n" +
+      '    "X": ' + Math.round(p.X) + ",\n" +
+      '    "Z": ' + Math.round(p.Z) + ",\n" +
+      '    "Radius": ' + p.Radius + ",\n" +
+      '    "Events": ' + evList(p.Events || []) + "\n}";
+  }
+  function evList(ids) {
+    var q = ids.map(function (id) { return JSON.stringify(id); });
+    if (q.length <= 2) return "[" + q.join(", ") + "]";
+    return "[\n        " + q.join(",\n        ") + "\n    ]";
   }
   function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
 

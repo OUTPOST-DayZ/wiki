@@ -18,6 +18,27 @@ This map shows where OutpostEvents events can happen on Chernarus. Click a point
 
 An event picks a random point where it is allowed and happens inside its circle. The server admin can change the points in the mod's settings file.
 
+## Point example
+
+The points live on the server in `spawnpoints.json` (the `OutpostEvents` folder of the server profile). One point looks like this:
+
+```json
+{
+    "Name": "Dishina — field",
+    "X": 5080,
+    "Z": 7600,
+    "Radius": 150,
+    "Events": ["PlaneCrash", "CrashSite", "Airdrop"]
+}
+```
+
+- `Name` — the point's label;
+- `X`, `Z` — the centre (shown at the bottom of the map under the cursor);
+- `Radius` — the circle in metres where the event happens;
+- `Events` — which events happen here; an empty list `[]` means any.
+
+Click a point on the map: the card on the right shows its ready entry, which you can copy.
+
 <link rel="stylesheet" href="{{root}}tools/outpostevents/tools.css">
 <div id="ope-map" data-base="{{root}}tools/outpostevents/"></div>
 <script src="{{root}}tools/outpostevents/map.js"></script>
