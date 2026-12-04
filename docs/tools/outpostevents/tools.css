@@ -1,4 +1,4 @@
-/* OutpostEvents wiki tools: spawn map editor, radio panel constructor */
+/* OutpostEvents wiki tools: event map, radio panel constructor */
 .content:has(#ope-map), .content:has(#ope-style) { max-width: 1180px; }
 /* tool pages have no table of contents: give its column to the tool */
 @media (min-width: 1181px) { .layout:has(#ope-map), .layout:has(#ope-style) { grid-template-columns: var(--side) minmax(0, 1fr); } }
@@ -24,7 +24,7 @@
 .ope-view:active { cursor: grabbing; }
 .content .ope-img { position: absolute; left: 0; top: 0; max-width: none; border: 0; border-radius: 0; transform-origin: 0 0; pointer-events: none; }
 .ope-svg { position: absolute; left: 0; top: 0; }
-.ope-pt { cursor: move; }
+.ope-pt { cursor: pointer; }
 .ope-pt:hover .ope-badge { stroke: #fff; }
 .ope-sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
 /* event icons: legend, side panel */
@@ -46,14 +46,16 @@ button.ope-chip.on { color: var(--text); border-color: var(--accent); box-shadow
 .ope-zoom { position: absolute; right: 10px; top: 10px; display: flex; flex-direction: column; gap: 6px; }
 .ope-zoom button { width: 34px; height: 34px; border-radius: 8px; border: 1px solid var(--border-2); background: rgba(20,20,22,.85); color: #fff; font-size: 20px; cursor: pointer; }
 .ope-coord { position: absolute; left: 10px; bottom: 8px; font: 12px var(--mono); color: #fff; background: rgba(0,0,0,.55); padding: 3px 7px; border-radius: 6px; }
-.ope-hint:not(:empty) { position: absolute; left: 50%; top: 10px; transform: translateX(-50%); background: var(--accent); color: #fff; padding: 6px 12px; border-radius: 8px; font-size: 14px; }
 
 .ope-side { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; display: flex; flex-direction: column; gap: 10px; font-size: 14px; max-height: 72vh; overflow: auto; }
 .ope-side label { display: flex; flex-direction: column; gap: 4px; color: var(--text-2); }
 .ope-xy { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .ope-evs { display: flex; flex-direction: column; gap: 4px; }
 .ope-evt { color: var(--muted); font: 12px var(--mono); text-transform: uppercase; letter-spacing: .06em; margin-top: 4px; }
-.ope-side label.ope-ev { flex-direction: row; align-items: center; gap: 8px; color: var(--text); }
+.ope-side label.ope-ev, .ope-side div.ope-ev { display: flex; flex-direction: row; align-items: center; gap: 8px; color: var(--text); }
+.ope-pname { font: 600 17px var(--font); color: var(--text); }
+.ope-meta { color: var(--muted); font: 12.5px var(--mono); }
+.ope-note { color: var(--text-2); font-size: 13.5px; }
 .ope-none { color: var(--muted); }
 .ope-help { color: var(--muted); font-size: 14px; }
 .ope-out, .ope-json {

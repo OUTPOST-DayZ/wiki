@@ -1,4 +1,4 @@
-/* OutpostEvents — event spawn map editor (wiki). No dependencies.
+/* OutpostEvents — event map viewer (wiki): where events happen. No dependencies.
    <div id="ope-map" data-base="<dir with chernarusplus.jpg ...>"></div> */
 (function () {
   "use strict";
@@ -6,26 +6,19 @@
   if (!root) return;
   var BASE = root.getAttribute("data-base") || "./";
   var RU = (document.documentElement.lang || "en").indexOf("ru") === 0;
-  var STORE = "ope-spawn-editor-v1";
 
   var T = RU ? {
-    add: "+ Точка", addHint: "Кликните по карте, чтобы поставить точку", del: "Удалить точку", name: "Название",
-    radius: "Радиус, м", events: "События на этой точке", all: "Все события", filter: "Показать",
-    filterAll: "все точки", exp: "Скачать spawnpoints.json", copy: "Скопировать", copied: "Скопировано",
-    imp: "Загрузить файл", paste: "Вставить из буфера", reset: "Сбросить к стандартным", resetQ: "Вернуть стандартные точки? Ваши правки будут потеряны.",
-    labels: "Названия", none: "Выберите точку на карте или добавьте новую.", count: "точек", bad: "Не удалось прочитать файл: ",
-    noMap: "В файле нет точек для этой карты — показаны стандартные.", zoomIn: "Приблизить", zoomOut: "Отдалить",
-    help: "Перетаскивайте точки мышью. Колесо — масштаб, перетаскивание карты — сдвиг. Клик по событию в легенде — показать только его точки.", newPt: "Новая точка", custom: "Свои ID событий (через запятую)", toxic: "Химатака: город, куда падает обычная химзона",
-    mixed: "Разные события (крушения, дропы, орда)", any: "Любые события"
+    radius: "Радиус", m: "м", events: "События", filter: "Показать", filterAll: "все точки",
+    labels: "Названия", none: "Нажмите на точку на карте, чтобы увидеть, какие события там бывают.", count: "точек",
+    zoomIn: "Приблизить", zoomOut: "Отдалить",
+    help: "Колесо — масштаб, перетаскивание — сдвиг карты. Клик по событию в легенде — показать только его точки.", toxic: "Химатака: город, куда падает обычная химзона",
+    mixed: "Разные события (крушения, дропы, орда)", any: "Любые события", area: "Событие случается где-то в этом круге"
   } : {
-    add: "+ Point", addHint: "Click on the map to place the point", del: "Delete point", name: "Name",
-    radius: "Radius, m", events: "Events at this point", all: "All events", filter: "Show",
-    filterAll: "all points", exp: "Download spawnpoints.json", copy: "Copy", copied: "Copied",
-    imp: "Load file", paste: "Paste from clipboard", reset: "Reset to defaults", resetQ: "Restore the default points? Your changes will be lost.",
-    labels: "Names", none: "Select a point on the map or add a new one.", count: "points", bad: "Cannot read the file: ",
-    noMap: "No points for this map in the file — showing the defaults.", zoomIn: "Zoom in", zoomOut: "Zoom out",
-    help: "Drag points with the mouse. Wheel zooms, dragging the map pans. Click an event in the legend to show only its points.", newPt: "New point", custom: "Other event IDs (comma separated)", toxic: "Chemical attack: a town where the map's toxic zones fall",
-    mixed: "Mixed events (crashes, drops, horde)", any: "Any event"
+    radius: "Radius", m: "m", events: "Events", filter: "Show", filterAll: "all points",
+    labels: "Names", none: "Click a point on the map to see which events happen there.", count: "points",
+    zoomIn: "Zoom in", zoomOut: "Zoom out",
+    help: "Wheel zooms, dragging pans the map. Click an event in the legend to show only its points.", toxic: "Chemical attack: a town where the map's toxic zones fall",
+    mixed: "Mixed events (crashes, drops, horde)", any: "Any event", area: "The event happens somewhere inside this circle"
   };
 
   // events known to the mod: Id, names, colour, icon, group
@@ -92,13 +85,12 @@
       '"><svg viewBox="0 0 24 24"><use href="#ope-i-' + k.icon + '"/></svg></span>';
   }
 
-  var state = { meta: null, world: "chernarusplus", points: [], other: [], sel: -1, adding: false, filter: "",
+  var state = { meta: null, world: "chernarusplus", points: [], sel: -1, filter: "",
                 s: 1, tx: 0, ty: 0, labels: true };
 
   // ---------------------------------------------------------------- DOM
   root.innerHTML =
     '<div class="ope-bar">' +
-    '<button type="button" class="btn ope-add"></button>' +
     '<label class="ope-f"><span></span> <select class="ope-filter"></select></label>' +
     '<label class="ope-l"><input type="checkbox" class="ope-labels" checked> <span></span></label>' +
     '<span class="ope-count"></span>' +
@@ -107,26 +99,14 @@
     '<div class="ope-wrap">' +
     '<div class="ope-view"><img class="ope-img" alt="" draggable="false"><svg class="ope-svg"></svg>' +
     '<div class="ope-zoom"><button type="button" class="ope-zin">+</button><button type="button" class="ope-zout">−</button></div>' +
-    '<div class="ope-coord"></div><div class="ope-hint"></div></div>' +
+    '<div class="ope-coord"></div></div>' +
     '<aside class="ope-side"></aside>' +
     '</div>' +
-    '<div class="ope-bar ope-io">' +
-    '<button type="button" class="btn ope-exp"></button>' +
-    '<button type="button" class="btn btn-ghost ope-copy"></button>' +
-    '<label class="btn btn-ghost ope-imp"><span></span><input type="file" accept=".json,application/json" hidden></label>' +
-    '<button type="button" class="btn btn-ghost ope-reset"></button>' +
-    '</div>' +
-    '<p class="ope-help"></p>' +
-    '<textarea class="ope-out" readonly spellcheck="false"></textarea>';
+    '<p class="ope-help"></p>';
   function q(c) { return root.querySelector(c); }
   var view = q(".ope-view"), img = q(".ope-img"), svg = q(".ope-svg"), side = q(".ope-side");
-  q(".ope-add").textContent = T.add;
   q(".ope-f span").textContent = T.filter;
   q(".ope-l span").textContent = T.labels;
-  q(".ope-exp").textContent = T.exp;
-  q(".ope-copy").textContent = T.copy;
-  q(".ope-imp span").textContent = T.imp;
-  q(".ope-reset").textContent = T.reset;
   q(".ope-help").textContent = T.help;
   q(".ope-zin").title = T.zoomIn;
   q(".ope-zout").title = T.zoomOut;
@@ -153,14 +133,9 @@
 
   // ---------------------------------------------------------------- data
   function getJSON(u) { return fetch(u).then(function (r) { if (!r.ok) throw new Error(u); return r.json(); }); }
-  var defaults = null;
   Promise.all([getJSON(BASE + state.world + "_meta.json"), getJSON(BASE + state.world + "_points.json")]).then(function (r) {
     state.meta = r[0];
-    defaults = r[1].Points;
-    var saved = null;
-    try { saved = JSON.parse(localStorage.getItem(STORE) || "null"); } catch (e) { saved = null; }
-    if (saved && saved.points) { state.points = saved.points; state.other = saved.other || []; }
-    else state.points = clone(defaults);
+    state.points = r[1].Points;
     img.onload = function () { fit(); draw(); };
     img.src = BASE + state.meta.image;
   });
@@ -175,11 +150,6 @@
     });
     return best ? (RU ? best.ru : best.en) : "";
   }
-  function clone(o) { return JSON.parse(JSON.stringify(o)); }
-  function save() {
-    try { localStorage.setItem(STORE, JSON.stringify({ points: state.points, other: state.other })); } catch (e) { }
-    output();
-  }
 
   // ---------------------------------------------------------------- view transform (world metres <-> screen)
   function mpp() { return state.meta.size / state.meta.px; }       // metres per image pixel
@@ -187,7 +157,7 @@
     var ix = x / mpp(), iy = (state.meta.size - z) / mpp();
     return [state.tx + ix * state.s, state.ty + iy * state.s];
   }
-  function toWorld(sx, sy) {
+  function toWorld(sx, sy) {   // cursor coordinates
     var ix = (sx - state.tx) / state.s, iy = (sy - state.ty) / state.s;
     return [ix * mpp(), state.meta.size - iy * mpp()];
   }
@@ -277,132 +247,35 @@
     q(".ope-count").textContent = n + " " + T.count;
   }
 
+  // read-only card of the selected point
   function panel() {
     var p = state.points[state.sel];
     if (!p) { side.innerHTML = '<p class="ope-none">' + T.none + "</p>"; return; }
-    var known = EVENTS.map(function (e) {
-      var on = (p.Events || []).indexOf(e[0]) >= 0;
-      return '<label class="ope-ev"><input type="checkbox" value="' + e[0] + '"' + (on ? " checked" : "") + ">" +
-        badge(EV[e[0]], "sm") + evName(e[0]) + "</label>";
-    }).join("");
-    var extra = (p.Events || []).filter(function (id) { return !EV[id]; }).join(", ");
+    var ids = p.Events || [];
+    var list = ids.length ? ids.map(function (id) {
+      return '<div class="ope-ev">' + (EV[id] ? badge(EV[id], "sm") : badge(CUSTOM, "sm")) + esc(evName(id)) + "</div>";
+    }).join("") : '<div class="ope-ev">' + badge(ANY, "sm") + T.any + "</div>";
     side.innerHTML =
-      '<label>' + T.name + '<input type="text" class="ope-name"></label>' +
-      '<div class="ope-xy"><label>X<input type="number" class="ope-x" step="1"></label><label>Z<input type="number" class="ope-z" step="1"></label></div>' +
-      '<label>' + T.radius + '<input type="number" class="ope-r" min="0" max="3000" step="10"></label>' +
-      '<div class="ope-evs"><div class="ope-evt">' + T.events + '</div>' +
-      '<label class="ope-ev"><input type="checkbox" class="ope-allev"' + (!(p.Events || []).length ? " checked" : "") + '>' + T.all + '</label>' +
-      known + '<label>' + T.custom + '<input type="text" class="ope-extra"></label></div>' +
-      '<button type="button" class="btn btn-ghost ope-del">' + T.del + "</button>";
-    side.querySelector(".ope-name").value = p.Name;
-    side.querySelector(".ope-x").value = Math.round(p.X);
-    side.querySelector(".ope-z").value = Math.round(p.Z);
-    side.querySelector(".ope-r").value = p.Radius;
-    side.querySelector(".ope-extra").value = extra;
-    side.querySelector(".ope-name").oninput = function () { p.Name = this.value; draw(); save(); };
-    side.querySelector(".ope-x").oninput = function () { p.X = +this.value || 0; draw(); save(); };
-    side.querySelector(".ope-z").oninput = function () { p.Z = +this.value || 0; draw(); save(); };
-    side.querySelector(".ope-r").oninput = function () { p.Radius = Math.max(0, +this.value || 0); draw(); save(); };
-    function readEvents() {
-      var ids = [];
-      side.querySelectorAll(".ope-ev input[value]").forEach(function (c) { if (c.checked) ids.push(c.value); });
-      side.querySelector(".ope-extra").value.split(",").forEach(function (s) { s = s.trim(); if (s && ids.indexOf(s) < 0) ids.push(s); });
-      p.Events = ids;
-      side.querySelector(".ope-allev").checked = !ids.length;
-      draw(); save();
-    }
-    side.querySelectorAll(".ope-ev input[value]").forEach(function (c) { c.onchange = readEvents; });
-    side.querySelector(".ope-extra").onchange = readEvents;
-    side.querySelector(".ope-allev").onchange = function () {
-      if (this.checked) side.querySelectorAll(".ope-ev input[value]").forEach(function (c) { c.checked = false; });
-      readEvents();
-    };
-    side.querySelector(".ope-del").onclick = function () {
-      state.points.splice(state.sel, 1);
-      state.sel = -1;
-      panel(); draw(); save();
-    };
+      '<div class="ope-pname">' + esc(p.Name) + "</div>" +
+      '<div class="ope-meta">X ' + Math.round(p.X) + " · Z " + Math.round(p.Z) + " · " + T.radius + " " + p.Radius + " " + T.m + "</div>" +
+      '<div class="ope-note">' + T.area + "</div>" +
+      '<div class="ope-evs"><div class="ope-evt">' + T.events + "</div>" + list + "</div>";
   }
+  function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
 
-  // ---------------------------------------------------------------- output
-  function fileObj() {
-    var maps = state.other.filter(function (m) { return m.MapName !== state.world; });
-    maps.push({ MapName: state.world, Points: state.points.map(function (p) {
-      return { Name: p.Name, X: Math.round(p.X), Z: Math.round(p.Z), Radius: p.Radius, Events: p.Events || [] };
-    }) });
-    return { ConfigVersion: 1, Maps: maps };
-  }
-  function output() { q(".ope-out").value = JSON.stringify(fileObj(), null, 4); }
-  q(".ope-exp").onclick = function () {
-    var blob = new Blob([JSON.stringify(fileObj(), null, 4)], { type: "application/json" });
-    var a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = "spawnpoints.json";
-    document.body.appendChild(a); a.click(); a.remove();
-    setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
-  };
-  q(".ope-copy").onclick = function () {
-    var b = this;
-    navigator.clipboard.writeText(JSON.stringify(fileObj(), null, 4)).then(function () {
-      b.textContent = T.copied; setTimeout(function () { b.textContent = T.copy; }, 1500);
-    });
-  };
-  q(".ope-imp input").onchange = function () {
-    var f = this.files[0];
-    if (!f) return;
-    f.text().then(load).catch(function (e) { alert(T.bad + e.message); });
-    this.value = "";
-  };
-  function load(text) {
-    try {
-      var d = JSON.parse(text);
-      var maps = d.Maps || (d.MapName ? [d] : []);
-      var mine = maps.filter(function (m) { return (m.MapName || "").toLowerCase() === state.world; })[0];
-      state.other = maps.filter(function (m) { return m !== mine; });
-      if (mine) state.points = mine.Points || [];
-      else { alert(T.noMap); state.points = clone(defaults); }
-      state.sel = -1; panel(); draw(); save();
-    } catch (e) { alert(T.bad + e.message); }
-  }
-  q(".ope-reset").onclick = function () {
-    if (!confirm(T.resetQ)) return;
-    state.points = clone(defaults); state.other = []; state.sel = -1; panel(); draw(); save();
-  };
   sel.onchange = function () { setFilter(this.value); };
   q(".ope-labels").onchange = function () { state.labels = this.checked; draw(); };
-  q(".ope-add").onclick = function () {
-    state.adding = !state.adding;
-    this.classList.toggle("on", state.adding);
-    q(".ope-hint").textContent = state.adding ? T.addHint : "";
-  };
   q(".ope-zin").onclick = function () { zoomAt(view.clientWidth / 2, view.clientHeight / 2, 1.5); };
   q(".ope-zout").onclick = function () { zoomAt(view.clientWidth / 2, view.clientHeight / 2, 1 / 1.5); };
 
   // ---------------------------------------------------------------- mouse / touch
-  var drag = null;      // {kind: "map"|"pt", i, sx, sy, tx, ty, moved}
+  var drag = null;      // map pan: {sx, sy, tx, ty, moved, pt}
   function local(e) { var r = view.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; }
   view.addEventListener("pointerdown", function (e) {
     if (!state.meta || e.target.closest(".ope-zoom")) return;
     var m = local(e);
     var g = e.target.closest ? e.target.closest(".ope-pt") : null;
-    if (state.adding) {
-      var w = toWorld(m[0], m[1]);
-      state.points.push({ Name: T.newPt, X: Math.round(w[0]), Z: Math.round(w[1]), Radius: 150,
-                          Events: state.filter ? [state.filter] : [] });
-      state.sel = state.points.length - 1;
-      state.adding = false;
-      q(".ope-add").classList.remove("on");
-      q(".ope-hint").textContent = "";
-      panel(); draw(); save();
-      return;
-    }
-    if (g) {
-      state.sel = +g.getAttribute("data-i");
-      drag = { kind: "pt", i: state.sel, sx: m[0], sy: m[1], moved: false };
-      panel(); draw();
-    } else {
-      drag = { kind: "map", sx: m[0], sy: m[1], tx: state.tx, ty: state.ty, moved: false };
-    }
+    drag = { sx: m[0], sy: m[1], tx: state.tx, ty: state.ty, moved: false, pt: g ? +g.getAttribute("data-i") : -1 };
     view.setPointerCapture(e.pointerId);
   });
   view.addEventListener("pointermove", function (e) {
@@ -412,21 +285,14 @@
     q(".ope-coord").textContent = "X " + Math.round(w[0]) + "  Z " + Math.round(w[1]);
     if (!drag) return;
     if (Math.abs(m[0] - drag.sx) + Math.abs(m[1] - drag.sy) > 3) drag.moved = true;
-    if (drag.kind === "map") {
+    if (drag.moved) {
       state.tx = drag.tx + m[0] - drag.sx; state.moved = true;
       state.ty = drag.ty + m[1] - drag.sy;
       draw();
-    } else if (drag.moved) {
-      var p = state.points[drag.i];
-      p.X = Math.round(w[0]); p.Z = Math.round(w[1]);
-      draw();
-      var xi = side.querySelector(".ope-x"), zi = side.querySelector(".ope-z");
-      if (xi) { xi.value = p.X; zi.value = p.Z; }
     }
   });
   function end() {
-    if (drag && drag.kind === "pt" && drag.moved) save();
-    if (drag && drag.kind === "map" && !drag.moved) { state.sel = -1; panel(); draw(); }
+    if (drag && !drag.moved) { state.sel = drag.pt; panel(); draw(); }    // a click: select the point (or nothing)
     drag = null;
   }
   view.addEventListener("pointerup", end);

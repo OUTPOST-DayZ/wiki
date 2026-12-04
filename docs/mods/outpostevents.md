@@ -61,7 +61,7 @@ Dynamic world events for DayZ servers: a cargo plane crash you can watch from th
 - The announcement panel can be restyled to match your server: colours, title, screen corner, size, typing speed. Every option is in the [style constructor](outpostevents-style.md). The default look stays as shown.
 - Loot is easy to tune: add items from your other mods and scale the amount of loot to your server's economy.
 - Works on any map, spots are picked automatically. You can add your own.
-- Event locations are points on the map. Place them yourself on the [interactive event map](outpostevents-map.md) and download the ready file.
+- Event locations are points on the map: see them on the [event map](outpostevents-map.md) and change them for your server.
 - Per-event frequency: cooldown between runs, limit per restart, minimum players online. Any event can be turned off.
 - Announcements can be mirrored to a Discord channel — with a role mention, your colour and a map link.
 - Sounds: the train's horn, wheels and screeching brakes, the roar of the falling plane and helicopter.
@@ -91,7 +91,7 @@ Follow the [general installation guide](../install.md), then:
 - Sounds for the train, the falling plane and the helicopter.
 - The gas attack is now the «Chemical attack» and strikes the towns where the map's own toxic zones fall.
 - Per-event frequency settings.
-- Event spawn points and an interactive map to place them.
+- Event spawn points and a map that shows them.
 - Discord announcements.
 
 ### 0.3 — testing
