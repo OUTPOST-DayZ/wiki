@@ -79,8 +79,8 @@ status: testing
 ## Вопросы
 
 <details class="ope-faq"><summary>Нужен ли Community Framework?</summary><p>Нет. FortCraft работает на ванильной DayZ и спокойно уживается рядом с CF и админ-тулзами.</p></details>
-<details class="ope-faq"><summary>Можно ли рейдить базы?</summary><p>Да, если это разрешает сервер. По умолчанию ломаются стены, стены с дверью и ворота, а башни и боевой ход — нет.</p></details>
-<details class="ope-faq"><summary>Есть ли в моде кодовый замок?</summary><p>Двери и ворота берут ванильный кодовый замок. Электронный замок с клавиатурой — отдельный мод OUTPOST.</p></details>
+<details class="ope-faq"><summary>Можно ли рейдить базы?</summary><p>Да, если это разрешает сервер: админ выбирает, какие постройки можно ломать и насколько они крепкие.</p></details>
+<details class="ope-faq"><summary>Можно ли запереть двери и ворота?</summary><p>Да, они берут ванильный кодовый замок.</p></details>
 <details class="ope-faq"><summary>Как получить мод и помощь?</summary><p>Мод продаётся на <a href="https://outpostmods.com">outpostmods.com</a>. С установкой поможем в <a href="https://t.me/DayZModpackBot?start=support">Telegram</a>.</p></details>
 
 ## История изменений

@@ -79,8 +79,8 @@ Building keys can be rebound in game: **Settings → Controls → "FortCraft: bu
 ## Questions
 
 <details class="ope-faq"><summary>Do I need Community Framework?</summary><p>No. FortCraft runs on vanilla DayZ and works fine next to CF and admin tools.</p></details>
-<details class="ope-faq"><summary>Can bases be raided?</summary><p>Yes, if the server allows it. By default walls, door walls and gates can be broken; towers and walkways cannot.</p></details>
-<details class="ope-faq"><summary>Is there a code lock?</summary><p>Doors and gates take the vanilla code lock. A digital keypad lock is a separate OUTPOST mod.</p></details>
+<details class="ope-faq"><summary>Can bases be raided?</summary><p>Yes, if the server allows it: the admin picks which structures can be broken and how tough they are.</p></details>
+<details class="ope-faq"><summary>Can doors and gates be locked?</summary><p>Yes, they take the vanilla code lock.</p></details>
 <details class="ope-faq"><summary>How do I get the mod and help?</summary><p>The mod is sold at <a href="https://outpostmods.com">outpostmods.com</a>. We help with installation on <a href="https://t.me/DayZModpackBot?start=support">Telegram</a>.</p></details>
 
 ## Changelog
