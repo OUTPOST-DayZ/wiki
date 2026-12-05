@@ -1,12 +1,12 @@
 ---
 title: OutpostEvents — event map
-description: Map of the points where OutpostEvents events happen on Chernarus.
+description: Map of the points where OutpostEvents events happen on Chernarus, Livonia and Sakhal.
 order: 101
 ---
 
 # Event map
 
-This map shows where OutpostEvents events can happen on Chernarus. Click a point to see which events happen there. Click an event in the legend to show only its points.
+This map shows where OutpostEvents events can happen on Chernarus, Livonia and Sakhal (switch the map at the top). Click a point to see which events happen there. Click an event in the legend to show only its points.
 
 <p><a class="btn" href="{{root}}map/?lang=en">Open the map full screen →</a></p>
 
@@ -40,5 +40,5 @@ The points live on the server in `spawnpoints.json` (the `OutpostEvents` folder 
 Click a point on the map: the card on the right shows its ready entry, which you can copy.
 
 <link rel="stylesheet" href="{{root}}tools/outpostevents/tools.css">
-<div id="ope-map" data-base="{{root}}tools/outpostevents/"></div>
+<div id="ope-map" data-base="{{root}}tools/outpostevents/" data-worlds="chernarusplus,enoch,sakhal"></div>
 <script src="{{root}}tools/outpostevents/map.js"></script>

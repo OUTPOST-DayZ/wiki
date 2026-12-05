@@ -40,7 +40,7 @@ status: testing
 <div class="ope-e"><div class="ope-e-img"><img src="{{root}}img/outpostevents/convoy-lead.jpg" alt="Засада на военную колонну" loading="lazy"></div><div class="ope-e-b"><div class="ope-e-h"><b>Засада на военную колонну</b></div><div class="ope-e-d">Головная машина горит, колонна встала. У дороги военные ящики под охраной заражённых солдат.</div><div class="ope-e-m"><span>Лут: <em>военный</em></span><span>Опасность <span class="ope-dg"><i class="on">■</i><i class="on">■</i><i class="on">■</i><i class="on">■</i><i>■</i></span></span></div></div></div>
 <div class="ope-e"><div class="ope-e-img"><img src="{{root}}img/outpostevents/ship-air.jpg" alt="Судно на мели" loading="lazy"></div><div class="ope-e-b"><div class="ope-e-h"><b>Судно на мели</b></div><div class="ope-e-d">Судно разламывается у пляжа, на берег выброшены контейнеры — каждый на ключ своего цвета.</div><div class="ope-e-m"><span>Лут: <em>всё подряд</em></span><span>Опасность <span class="ope-dg"><i class="on">■</i><i class="on">■</i><i class="on">■</i><i>■</i><i>■</i></span></span></div></div></div>
 <div class="ope-e"><div class="ope-e-b"><div class="ope-e-h"><b>Гуманитарный конвой</b></div><div class="ope-e-d">Разбитые санитарные машины, грузовики и автобус. Еда в ящиках, медицина в сундуках.</div><div class="ope-e-m"><span>Лут: <em>еда, медицина</em></span><span>Опасность <span class="ope-dg"><i class="on">■</i><i class="on">■</i><i>■</i><i>■</i><i>■</i></span></span></div></div></div>
-<div class="ope-e"><div class="ope-e-b"><div class="ope-e-h"><b>Аирдроп</b></div><div class="ope-e-d">Транспортный самолёт пролетает над районом и сбрасывает ящик с красным дымом. Кто первый — того и груз.</div><div class="ope-e-m"><span>Лут: <em>припасы, оружие</em></span><span>Опасность <span class="ope-dg"><i class="on">■</i><i class="on">■</i><i class="on">■</i><i>■</i><i>■</i></span></span></div></div></div>
+<div class="ope-e"><div class="ope-e-img"><img src="{{root}}img/outpostevents/airdrop.jpg" alt="Аирдроп в красном дыму" loading="lazy"></div><div class="ope-e-b"><div class="ope-e-h"><b>Аирдроп</b></div><div class="ope-e-d">Транспортный самолёт пролетает над районом и сбрасывает ящик с красным дымом. Кто первый — того и груз.</div><div class="ope-e-m"><span>Лут: <em>припасы, оружие</em></span><span>Опасность <span class="ope-dg"><i class="on">■</i><i class="on">■</i><i class="on">■</i><i>■</i><i>■</i></span></span></div></div></div>
 <div class="ope-e"><div class="ope-e-b"><div class="ope-e-h"><b>Крушение вертолёта</b></div><div class="ope-e-d">Сигнал бедствия, вертолёт раскручивает, он падает со взрывом. Горящие обломки и охрана из заражённых.</div><div class="ope-e-m"><span>Лут: <em>ценный</em></span><span>Опасность <span class="ope-dg"><i class="on">■</i><i class="on">■</i><i class="on">■</i><i>■</i><i>■</i></span></span></div></div></div>
 <div class="ope-e"><div class="ope-e-b"><div class="ope-e-h"><b>Орда заражённых</b></div><div class="ope-e-d">Большая группа заражённых. Зачистили — получили ящик с наградой.</div><div class="ope-e-m"><span>Лут: <em>награда</em></span><span>Опасность <span class="ope-dg"><i class="on">■</i><i class="on">■</i><i class="on">■</i><i>■</i><i>■</i></span></span></div></div></div>
 <div class="ope-e"><div class="ope-e-b"><div class="ope-e-h"><b>Химатака</b></div><div class="ope-e-d">Химический удар по городу: всё в газе, а в центре — лут для тех, кто пришёл в противогазе.</div><div class="ope-e-m"><span>Лут: <em>редкий</em></span><span>Опасность <span class="ope-dg"><i class="on">■</i><i class="on">■</i><i class="on">■</i><i class="on">■</i><i class="on">■</i></span></span></div></div></div>
@@ -50,7 +50,11 @@ status: testing
 
 ## Как это выглядит
 
+### Чернарусь
+
 ![Место крушения со стороны рампы](../img/outpostevents/plane-ramp.jpg)
+![Самолёт теряет высоту с дымным шлейфом](../img/outpostevents/plane-smoke.jpg)
+![Грузовой самолёт упал в поле, груз разбросан вокруг](../img/outpostevents/plane-site.jpg)
 ![Воинский эшелон сошёл с рельсов у побережья](../img/outpostevents/train-military.jpg)
 ![Платформа с бронетехникой](../img/outpostevents/train-military-cargo.jpg)
 ![Крушение товарного состава сверху](../img/outpostevents/train-freight.jpg)
@@ -59,6 +63,20 @@ status: testing
 ![Судно на мели разломилось надвое у пляжа](../img/outpostevents/ship-air.jpg)
 ![Контейнеры и обломки, выброшенные на берег](../img/outpostevents/ship-shore.jpg)
 ![Объявление в стиле радиоперехвата](../img/outpostevents/radio.jpg)
+
+### Ливония
+
+![Груз в красном дыму, замок откроется по таймеру](../img/outpostevents/airdrop.jpg)
+![Воинский эшелон сошёл с рельсов у реки](../img/outpostevents/train-livonia.jpg)
+![Записка с дорогой к закопанному тайнику](../img/outpostevents/train-note.jpg)
+![Колонна попала в засаду на просёлке](../img/outpostevents/convoy-livonia.jpg)
+
+### Сахал
+
+![Грузовой самолёт упал у аэродрома](../img/outpostevents/plane-sakhal.jpg)
+![Горящая бронеколонна на дороге](../img/outpostevents/convoy-sakhal.jpg)
+![Судно село на мель во льдах у порта](../img/outpostevents/ship-sakhal-air.jpg)
+![Контейнеры выбросило к прибрежной дороге](../img/outpostevents/ship-sakhal-shore.jpg)
 
 ## Для админа
 
@@ -78,7 +96,7 @@ status: testing
 ## Попробуйте до покупки
 
 <div class="cards">
-<a class="card" href="{{root}}map/?lang=ru"><div class="card-k">Карта</div><div class="card-t">Карта событий</div><div class="card-d">Где на Чернаруси падают самолёты, сходят с рельсов поезда и садятся на мель суда. Открывается на весь экран.</div></a>
+<a class="card" href="{{root}}map/?lang=ru"><div class="card-k">Карта</div><div class="card-t">Карта событий</div><div class="card-d">Где на Чернаруси, Ливонии и Сахале падают самолёты, сходят с рельсов поезда и садятся на мель суда. Открывается на весь экран.</div></a>
 <a class="card" href="{{root}}ru/mods/outpostevents-style/"><div class="card-k">Оформление</div><div class="card-t">Конструктор панели</div><div class="card-d">Подберите цвета и вид объявлений под свой сервер и посмотрите результат сразу.</div></a>
 </div>
 
@@ -97,13 +115,21 @@ status: testing
 ## Вопросы
 
 <details class="ope-faq"><summary>Что нужно скачать игрокам?</summary><p>Только клиентскую часть мода — она подтягивается лаунчером вместе с остальными модами сервера. Серверная часть с событиями остаётся на сервере.</p></details>
-<details class="ope-faq"><summary>Подойдёт для моей карты?</summary><p>Да. Мод работает на любой карте и сам находит подходящие места: поля, дороги, рельсы, берег. Для Чернаруси точки уже расставлены, их видно на карте событий.</p></details>
+<details class="ope-faq"><summary>Подойдёт для моей карты?</summary><p>Да. Мод работает на любой карте и сам находит подходящие места: поля, дороги, рельсы, берег. Для Чернаруси, Ливонии и Сахала точки уже расставлены, их видно на карте событий. На других картах мод берёт города и ориентиры самой карты.</p></details>
 <details class="ope-faq"><summary>Можно оставить только часть событий?</summary><p>Да. Каждое событие и каждая фишка включается и выключается отдельно — оставьте только то, что подходит серверу.</p></details>
 <details class="ope-faq"><summary>Лут из модов поддерживается?</summary><p>Да. В ящики можно положить предметы из любых модов, которые стоят на сервере, и поменять количество лута под вашу экономику.</p></details>
 <details class="ope-faq"><summary>Не будет мусора на карте?</summary><p>Нет. После события место убирается само, когда рядом никого нет.</p></details>
 <details class="ope-faq"><summary>Как получить мод и помощь?</summary><p>Мод продаётся на <a href="https://outpostmods.com">outpostmods.com</a>. С установкой поможем в <a href="https://t.me/DayZModpackBot?start=support">Telegram</a>.</p></details>
 
 ## История изменений
+
+### 0.6 — тестирование
+
+- Английский язык: все объявления и тексты переключаются одной настройкой.
+- Админ-команды в чате: запуск, остановка и статус событий прямо из игры.
+- Итог события в Discord: сколько длилось, когда пришли игроки, сколько лута забрали.
+- Готовые точки событий для Ливонии и Сахала.
+- Проверено на настоящем сервере: час событий подряд, после уборки ничего не остаётся.
 
 ### 0.5 — тестирование
 

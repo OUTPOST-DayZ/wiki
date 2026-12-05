@@ -1,12 +1,12 @@
 ---
 title: OutpostEvents — карта событий
-description: Карта точек, где появляются события OutpostEvents на Чернаруси.
+description: Карта точек, где появляются события OutpostEvents на Чернаруси, Ливонии и Сахале.
 order: 101
 ---
 
 # Карта событий
 
-Здесь видно, где на Чернаруси могут появиться события OutpostEvents. Нажмите на точку — покажется, какие события там бывают. Клик по событию в легенде оставит на карте только его точки.
+Здесь видно, где на Чернаруси, Ливонии и Сахале могут появиться события OutpostEvents (карта переключается сверху). Нажмите на точку — покажется, какие события там бывают. Клик по событию в легенде оставит на карте только его точки.
 
 <p><a class="btn" href="{{root}}map/?lang=ru">Открыть карту на весь экран →</a></p>
 
@@ -40,5 +40,5 @@ order: 101
 Нажмите на точку на карте — в карточке справа будет её готовая запись, её можно скопировать.
 
 <link rel="stylesheet" href="{{root}}tools/outpostevents/tools.css">
-<div id="ope-map" data-base="{{root}}tools/outpostevents/"></div>
+<div id="ope-map" data-base="{{root}}tools/outpostevents/" data-worlds="chernarusplus,enoch,sakhal"></div>
 <script src="{{root}}tools/outpostevents/map.js"></script>

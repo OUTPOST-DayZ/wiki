@@ -1,0 +1,381 @@
+{
+ "MapName": "sakhal",
+ "Points": [
+  {
+   "Name": "Шантар — поле",
+   "X": 3280,
+   "Z": 3040,
+   "Radius": 150,
+   "Events": [
+    "PlaneCrash",
+    "CrashSite",
+    "Airdrop",
+    "SupplyDrop",
+    "Horde",
+    "GasAttack"
+   ]
+  },
+  {
+   "Name": "Острый — поле",
+   "X": 10720,
+   "Z": 11560,
+   "Radius": 150,
+   "Events": [
+    "PlaneCrash",
+    "CrashSite",
+    "Airdrop",
+    "SupplyDrop",
+    "Horde",
+    "GasAttack"
+   ]
+  },
+  {
+   "Name": "Шантар — поле",
+   "X": 2320,
+   "Z": 4120,
+   "Radius": 150,
+   "Events": [
+    "PlaneCrash",
+    "CrashSite",
+    "Airdrop",
+    "SupplyDrop",
+    "Horde",
+    "GasAttack"
+   ]
+  },
+  {
+   "Name": "Звездный никель — поле",
+   "X": 11440,
+   "Z": 10600,
+   "Radius": 150,
+   "Events": [
+    "PlaneCrash",
+    "CrashSite",
+    "Airdrop",
+    "SupplyDrop",
+    "Horde",
+    "GasAttack"
+   ]
+  },
+  {
+   "Name": "Бурукан — поле",
+   "X": 4480,
+   "Z": 5560,
+   "Radius": 150,
+   "Events": [
+    "PlaneCrash",
+    "CrashSite",
+    "Airdrop",
+    "SupplyDrop",
+    "Horde",
+    "GasAttack"
+   ]
+  },
+  {
+   "Name": "Лесогоровка — поле",
+   "X": 10840,
+   "Z": 9400,
+   "Radius": 150,
+   "Events": [
+    "PlaneCrash",
+    "CrashSite",
+    "Airdrop",
+    "SupplyDrop",
+    "Horde",
+    "GasAttack"
+   ]
+  },
+  {
+   "Name": "Байково — поле",
+   "X": 14440,
+   "Z": 10360,
+   "Radius": 150,
+   "Events": [
+    "PlaneCrash",
+    "CrashSite",
+    "Airdrop",
+    "SupplyDrop",
+    "Horde",
+    "GasAttack"
+   ]
+  },
+  {
+   "Name": "Бурукан — поле",
+   "X": 2200,
+   "Z": 7840,
+   "Radius": 150,
+   "Events": [
+    "PlaneCrash",
+    "CrashSite",
+    "Airdrop",
+    "SupplyDrop",
+    "Horde",
+    "GasAttack"
+   ]
+  },
+  {
+   "Name": "Тунгар — поле",
+   "X": 12280,
+   "Z": 13960,
+   "Radius": 150,
+   "Events": [
+    "PlaneCrash",
+    "CrashSite",
+    "Airdrop",
+    "SupplyDrop",
+    "Horde",
+    "GasAttack"
+   ]
+  },
+  {
+   "Name": "Рыбное — дорога",
+   "X": 12086,
+   "Z": 12950,
+   "Radius": 150,
+   "Events": [
+    "Convoy",
+    "HumanitarianConvoy"
+   ]
+  },
+  {
+   "Name": "Южное — дорога",
+   "X": 11630,
+   "Z": 6542,
+   "Radius": 150,
+   "Events": [
+    "Convoy",
+    "HumanitarianConvoy"
+   ]
+  },
+  {
+   "Name": "Неран — дорога",
+   "X": 2078,
+   "Z": 8342,
+   "Radius": 150,
+   "Events": [
+    "Convoy",
+    "HumanitarianConvoy"
+   ]
+  },
+  {
+   "Name": "Бурукан — дорога",
+   "X": 4466,
+   "Z": 5426,
+   "Radius": 150,
+   "Events": [
+    "Convoy",
+    "HumanitarianConvoy"
+   ]
+  },
+  {
+   "Name": "Байково — дорога",
+   "X": 14546,
+   "Z": 9422,
+   "Radius": 150,
+   "Events": [
+    "Convoy",
+    "HumanitarianConvoy"
+   ]
+  },
+  {
+   "Name": "Восток — дорога",
+   "X": 13706,
+   "Z": 7934,
+   "Radius": 150,
+   "Events": [
+    "Convoy",
+    "HumanitarianConvoy"
+   ]
+  },
+  {
+   "Name": "Болотное — дорога",
+   "X": 4622,
+   "Z": 9110,
+   "Radius": 150,
+   "Events": [
+    "Convoy",
+    "HumanitarianConvoy"
+   ]
+  },
+  {
+   "Name": "Орлово — дорога",
+   "X": 10694,
+   "Z": 13454,
+   "Radius": 150,
+   "Events": [
+    "Convoy",
+    "HumanitarianConvoy"
+   ]
+  },
+  {
+   "Name": "Ногово — дорога",
+   "X": 7478,
+   "Z": 6842,
+   "Radius": 150,
+   "Events": [
+    "Convoy",
+    "HumanitarianConvoy"
+   ]
+  },
+  {
+   "Name": "Неран — дорога",
+   "X": 2966,
+   "Z": 9398,
+   "Radius": 150,
+   "Events": [
+    "Convoy",
+    "HumanitarianConvoy"
+   ]
+  },
+  {
+   "Name": "Ногово — дорога",
+   "X": 7310,
+   "Z": 8666,
+   "Radius": 150,
+   "Events": [
+    "Convoy",
+    "HumanitarianConvoy"
+   ]
+  },
+  {
+   "Name": "Сахалская ГеоЭС — дорога",
+   "X": 7346,
+   "Z": 10658,
+   "Radius": 150,
+   "Events": [
+    "Convoy",
+    "HumanitarianConvoy"
+   ]
+  },
+  {
+   "Name": "Таранай — дорога",
+   "X": 10118,
+   "Z": 6338,
+   "Radius": 150,
+   "Events": [
+    "Convoy",
+    "HumanitarianConvoy"
+   ]
+  },
+  {
+   "Name": "Жупаново — дорога",
+   "X": 5234,
+   "Z": 11690,
+   "Radius": 150,
+   "Events": [
+    "Convoy",
+    "HumanitarianConvoy"
+   ]
+  },
+  {
+   "Name": "Матросово — дорога",
+   "X": 14306,
+   "Z": 11318,
+   "Radius": 150,
+   "Events": [
+    "Convoy",
+    "HumanitarianConvoy"
+   ]
+  },
+  {
+   "Name": "Ясноморск — дорога",
+   "X": 6662,
+   "Z": 13118,
+   "Radius": 150,
+   "Events": [
+    "Convoy",
+    "HumanitarianConvoy"
+   ]
+  },
+  {
+   "Name": "Болотное — берег",
+   "X": 4080,
+   "Z": 8520,
+   "Radius": 200,
+   "Events": [
+    "Shipwreck"
+   ]
+  },
+  {
+   "Name": "Бурукан — берег",
+   "X": 2520,
+   "Z": 8040,
+   "Radius": 200,
+   "Events": [
+    "Shipwreck"
+   ]
+  },
+  {
+   "Name": "Спутник — берег",
+   "X": 7880,
+   "Z": 14720,
+   "Radius": 200,
+   "Events": [
+    "Shipwreck"
+   ]
+  },
+  {
+   "Name": "Жупаново — берег",
+   "X": 5480,
+   "Z": 12320,
+   "Radius": 200,
+   "Events": [
+    "Shipwreck"
+   ]
+  },
+  {
+   "Name": "Тунгар — берег",
+   "X": 12880,
+   "Z": 14360,
+   "Radius": 200,
+   "Events": [
+    "Shipwreck"
+   ]
+  },
+  {
+   "Name": "Неран — берег",
+   "X": 2960,
+   "Z": 9560,
+   "Radius": 200,
+   "Events": [
+    "Shipwreck"
+   ]
+  },
+  {
+   "Name": "Солиско — берег",
+   "X": 13080,
+   "Z": 3200,
+   "Radius": 200,
+   "Events": [
+    "Shipwreck"
+   ]
+  },
+  {
+   "Name": "Южное — берег",
+   "X": 11000,
+   "Z": 6000,
+   "Radius": 200,
+   "Events": [
+    "Shipwreck"
+   ]
+  },
+  {
+   "Name": "Таранай — берег",
+   "X": 9360,
+   "Z": 5840,
+   "Radius": 200,
+   "Events": [
+    "Shipwreck"
+   ]
+  },
+  {
+   "Name": "Сломанный — берег",
+   "X": 6280,
+   "Z": 6760,
+   "Radius": 200,
+   "Events": [
+    "Shipwreck"
+   ]
+  }
+ ]
+}

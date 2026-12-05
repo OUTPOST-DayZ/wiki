@@ -1,0 +1,782 @@
+{
+ "MapName": "enoch",
+ "Points": [
+  {
+   "Name": "Karlin — поле",
+   "X": 12280,
+   "Z": 7360,
+   "Radius": 150,
+   "Events": [
+    "PlaneCrash",
+    "CrashSite",
+    "Airdrop",
+    "SupplyDrop",
+    "Horde"
+   ]
+  },
+  {
+   "Name": "Pionier — поле",
+   "X": 1000,
+   "Z": 4120,
+   "Radius": 150,
+   "Events": [
+    "PlaneCrash",
+    "CrashSite",
+    "Airdrop",
+    "SupplyDrop",
+    "Horde"
+   ]
+  },
+  {
+   "Name": "Bielawa — поле",
+   "X": 3040,
+   "Z": 9760,
+   "Radius": 150,
+   "Events": [
+    "PlaneCrash",
+    "CrashSite",
+    "Airdrop",
+    "SupplyDrop",
+    "Horde"
+   ]
+  },
+  {
+   "Name": "Karlin — поле",
+   "X": 10120,
+   "Z": 6160,
+   "Radius": 150,
+   "Events": [
+    "PlaneCrash",
+    "CrashSite",
+    "Airdrop",
+    "SupplyDrop",
+    "Horde"
+   ]
+  },
+  {
+   "Name": "Lawenda — поле",
+   "X": 1360,
+   "Z": 8440,
+   "Radius": 150,
+   "Events": [
+    "PlaneCrash",
+    "CrashSite",
+    "Airdrop",
+    "SupplyDrop",
+    "Horde"
+   ]
+  },
+  {
+   "Name": "Adamów — поле",
+   "X": 3040,
+   "Z": 7360,
+   "Radius": 150,
+   "Events": [
+    "PlaneCrash",
+    "CrashSite",
+    "Airdrop",
+    "SupplyDrop",
+    "Horde"
+   ]
+  },
+  {
+   "Name": "Nidek — поле",
+   "X": 7240,
+   "Z": 7720,
+   "Radius": 150,
+   "Events": [
+    "PlaneCrash",
+    "CrashSite",
+    "Airdrop",
+    "SupplyDrop",
+    "Horde"
+   ]
+  },
+  {
+   "Name": "Gliniska — поле",
+   "X": 4840,
+   "Z": 10840,
+   "Radius": 150,
+   "Events": [
+    "PlaneCrash",
+    "CrashSite",
+    "Airdrop",
+    "SupplyDrop",
+    "Horde"
+   ]
+  },
+  {
+   "Name": "Sitnik — поле",
+   "X": 11200,
+   "Z": 8680,
+   "Radius": 150,
+   "Events": [
+    "PlaneCrash",
+    "CrashSite",
+    "Airdrop",
+    "SupplyDrop",
+    "Horde"
+   ]
+  },
+  {
+   "Name": "Hrud — поле",
+   "X": 7120,
+   "Z": 9520,
+   "Radius": 150,
+   "Events": [
+    "PlaneCrash",
+    "CrashSite",
+    "Airdrop",
+    "SupplyDrop",
+    "Horde"
+   ]
+  },
+  {
+   "Name": "Rumianek — поле",
+   "X": 11440,
+   "Z": 5920,
+   "Radius": 150,
+   "Events": [
+    "PlaneCrash",
+    "CrashSite",
+    "Airdrop",
+    "SupplyDrop",
+    "Horde"
+   ]
+  },
+  {
+   "Name": "Tarnow — поле",
+   "X": 9520,
+   "Z": 9760,
+   "Radius": 150,
+   "Events": [
+    "PlaneCrash",
+    "CrashSite",
+    "Airdrop",
+    "SupplyDrop",
+    "Horde"
+   ]
+  },
+  {
+   "Name": "Lukow — поле",
+   "X": 3400,
+   "Z": 11320,
+   "Radius": 150,
+   "Events": [
+    "PlaneCrash",
+    "CrashSite",
+    "Airdrop",
+    "SupplyDrop",
+    "Horde"
+   ]
+  },
+  {
+   "Name": "Lembork — поле",
+   "X": 8800,
+   "Z": 7600,
+   "Radius": 150,
+   "Events": [
+    "PlaneCrash",
+    "CrashSite",
+    "Airdrop",
+    "SupplyDrop",
+    "Horde"
+   ]
+  },
+  {
+   "Name": "Kopa — поле",
+   "X": 5800,
+   "Z": 8560,
+   "Radius": 150,
+   "Events": [
+    "PlaneCrash",
+    "CrashSite",
+    "Airdrop",
+    "SupplyDrop",
+    "Horde"
+   ]
+  },
+  {
+   "Name": "Zapadlisko — поле",
+   "X": 8680,
+   "Z": 9040,
+   "Radius": 150,
+   "Events": [
+    "PlaneCrash",
+    "CrashSite",
+    "Airdrop",
+    "SupplyDrop",
+    "Horde"
+   ]
+  },
+  {
+   "Name": "Drewniki — поле",
+   "X": 6400,
+   "Z": 5680,
+   "Radius": 150,
+   "Events": [
+    "PlaneCrash",
+    "CrashSite",
+    "Airdrop",
+    "SupplyDrop",
+    "Horde"
+   ]
+  },
+  {
+   "Name": "Kolembrody — поле",
+   "X": 9040,
+   "Z": 12040,
+   "Radius": 150,
+   "Events": [
+    "PlaneCrash",
+    "CrashSite",
+    "Airdrop",
+    "SupplyDrop",
+    "Horde"
+   ]
+  },
+  {
+   "Name": "Lembork — поле",
+   "X": 8200,
+   "Z": 6160,
+   "Radius": 150,
+   "Events": [
+    "PlaneCrash",
+    "CrashSite",
+    "Airdrop",
+    "SupplyDrop",
+    "Horde"
+   ]
+  },
+  {
+   "Name": "Topolin — поле",
+   "X": 2560,
+   "Z": 8440,
+   "Radius": 150,
+   "Events": [
+    "PlaneCrash",
+    "CrashSite",
+    "Airdrop",
+    "SupplyDrop",
+    "Horde"
+   ]
+  },
+  {
+   "Name": "Muratyn — поле",
+   "X": 4000,
+   "Z": 6160,
+   "Radius": 150,
+   "Events": [
+    "PlaneCrash",
+    "CrashSite",
+    "Airdrop",
+    "SupplyDrop",
+    "Horde"
+   ]
+  },
+  {
+   "Name": "Grabin — поле",
+   "X": 11200,
+   "Z": 10720,
+   "Radius": 150,
+   "Events": [
+    "PlaneCrash",
+    "CrashSite",
+    "Airdrop",
+    "SupplyDrop",
+    "Horde"
+   ]
+  },
+  {
+   "Name": "Topolin — поле",
+   "X": 760,
+   "Z": 7000,
+   "Radius": 150,
+   "Events": [
+    "PlaneCrash",
+    "CrashSite",
+    "Airdrop",
+    "SupplyDrop",
+    "Horde"
+   ]
+  },
+  {
+   "Name": "Lipina — поле",
+   "X": 5440,
+   "Z": 6640,
+   "Radius": 150,
+   "Events": [
+    "PlaneCrash",
+    "CrashSite",
+    "Airdrop",
+    "SupplyDrop",
+    "Horde"
+   ]
+  },
+  {
+   "Name": "Radacz — поле",
+   "X": 4240,
+   "Z": 8440,
+   "Radius": 150,
+   "Events": [
+    "PlaneCrash",
+    "CrashSite",
+    "Airdrop",
+    "SupplyDrop",
+    "Horde"
+   ]
+  },
+  {
+   "Name": "Gliniska — поле",
+   "X": 4240,
+   "Z": 9760,
+   "Radius": 150,
+   "Events": [
+    "PlaneCrash",
+    "CrashSite",
+    "Airdrop",
+    "SupplyDrop",
+    "Horde"
+   ]
+  },
+  {
+   "Name": "Lukow — поле",
+   "X": 5080,
+   "Z": 12040,
+   "Radius": 150,
+   "Events": [
+    "PlaneCrash",
+    "CrashSite",
+    "Airdrop",
+    "SupplyDrop",
+    "Horde"
+   ]
+  },
+  {
+   "Name": "Grabin — поле",
+   "X": 10720,
+   "Z": 12160,
+   "Radius": 150,
+   "Events": [
+    "PlaneCrash",
+    "CrashSite",
+    "Airdrop",
+    "SupplyDrop",
+    "Horde"
+   ]
+  },
+  {
+   "Name": "Brena — поле",
+   "X": 7240,
+   "Z": 11920,
+   "Radius": 150,
+   "Events": [
+    "PlaneCrash",
+    "CrashSite",
+    "Airdrop",
+    "SupplyDrop",
+    "Horde"
+   ]
+  },
+  {
+   "Name": "Bielawa — поле",
+   "X": 1000,
+   "Z": 10000,
+   "Radius": 150,
+   "Events": [
+    "PlaneCrash",
+    "CrashSite",
+    "Airdrop",
+    "SupplyDrop",
+    "Horde"
+   ]
+  },
+  {
+   "Name": "Sarnówek — поле",
+   "X": 2440,
+   "Z": 4960,
+   "Radius": 150,
+   "Events": [
+    "PlaneCrash",
+    "CrashSite",
+    "Airdrop",
+    "SupplyDrop",
+    "Horde"
+   ]
+  },
+  {
+   "Name": "Potoki — поле",
+   "X": 11920,
+   "Z": 1720,
+   "Radius": 150,
+   "Events": [
+    "PlaneCrash",
+    "CrashSite",
+    "Airdrop",
+    "SupplyDrop",
+    "Horde"
+   ]
+  },
+  {
+   "Name": "Nidek — поле",
+   "X": 6160,
+   "Z": 7480,
+   "Radius": 150,
+   "Events": [
+    "PlaneCrash",
+    "CrashSite",
+    "Airdrop",
+    "SupplyDrop",
+    "Horde"
+   ]
+  },
+  {
+   "Name": "Tymbark — поле",
+   "X": 3760,
+   "Z": 640,
+   "Radius": 150,
+   "Events": [
+    "PlaneCrash",
+    "CrashSite",
+    "Airdrop",
+    "SupplyDrop",
+    "Horde"
+   ]
+  },
+  {
+   "Name": "Zalesie — поле",
+   "X": 400,
+   "Z": 5440,
+   "Radius": 150,
+   "Events": [
+    "PlaneCrash",
+    "CrashSite",
+    "Airdrop",
+    "SupplyDrop",
+    "Horde"
+   ]
+  },
+  {
+   "Name": "Swarog — поле",
+   "X": 5200,
+   "Z": 1480,
+   "Radius": 150,
+   "Events": [
+    "PlaneCrash",
+    "CrashSite",
+    "Airdrop",
+    "SupplyDrop",
+    "Horde"
+   ]
+  },
+  {
+   "Name": "Lawenda — поле",
+   "X": 400,
+   "Z": 9040,
+   "Radius": 150,
+   "Events": [
+    "PlaneCrash",
+    "CrashSite",
+    "Airdrop",
+    "SupplyDrop",
+    "Horde"
+   ]
+  },
+  {
+   "Name": "Dolnik — поле",
+   "X": 10960,
+   "Z": 400,
+   "Radius": 150,
+   "Events": [
+    "PlaneCrash",
+    "CrashSite",
+    "Airdrop",
+    "SupplyDrop",
+    "Horde"
+   ]
+  },
+  {
+   "Name": "Gieraltów — поле",
+   "X": 11680,
+   "Z": 4000,
+   "Radius": 150,
+   "Events": [
+    "PlaneCrash",
+    "CrashSite",
+    "Airdrop",
+    "SupplyDrop",
+    "Horde"
+   ]
+  },
+  {
+   "Name": "Lukow — поле",
+   "X": 2560,
+   "Z": 12160,
+   "Radius": 150,
+   "Events": [
+    "PlaneCrash",
+    "CrashSite",
+    "Airdrop",
+    "SupplyDrop",
+    "Horde"
+   ]
+  },
+  {
+   "Name": "Borek — ж/д",
+   "X": 10331,
+   "Z": 8792,
+   "Radius": 200,
+   "Events": [
+    "TrainCrash",
+    "TrainMilitary",
+    "TrainConstruction"
+   ]
+  },
+  {
+   "Name": "Topolin — ж/д",
+   "X": 2376,
+   "Z": 7814,
+   "Radius": 200,
+   "Events": [
+    "TrainCrash",
+    "TrainMilitary",
+    "TrainConstruction"
+   ]
+  },
+  {
+   "Name": "Radacz — ж/д",
+   "X": 4669,
+   "Z": 8743,
+   "Radius": 200,
+   "Events": [
+    "TrainCrash",
+    "TrainMilitary",
+    "TrainConstruction"
+   ]
+  },
+  {
+   "Name": "Lawenda — ж/д",
+   "X": 526,
+   "Z": 8353,
+   "Radius": 200,
+   "Events": [
+    "TrainCrash",
+    "TrainMilitary",
+    "TrainConstruction"
+   ]
+  },
+  {
+   "Name": "Sobotka — ж/д",
+   "X": 5752,
+   "Z": 10102,
+   "Radius": 200,
+   "Events": [
+    "TrainCrash",
+    "TrainMilitary",
+    "TrainConstruction"
+   ]
+  },
+  {
+   "Name": "Kolembrody — ж/д",
+   "X": 8944,
+   "Z": 11783,
+   "Radius": 200,
+   "Events": [
+    "TrainCrash",
+    "TrainMilitary",
+    "TrainConstruction"
+   ]
+  },
+  {
+   "Name": "Tymianka — ж/д",
+   "X": 11157,
+   "Z": 10270,
+   "Radius": 200,
+   "Events": [
+    "TrainCrash",
+    "TrainMilitary",
+    "TrainConstruction"
+   ]
+  },
+  {
+   "Name": "Borek — дорога",
+   "X": 9374,
+   "Z": 8498,
+   "Radius": 150,
+   "Events": [
+    "Convoy",
+    "HumanitarianConvoy"
+   ]
+  },
+  {
+   "Name": "Brena — дорога",
+   "X": 7118,
+   "Z": 12206,
+   "Radius": 150,
+   "Events": [
+    "Convoy",
+    "HumanitarianConvoy"
+   ]
+  },
+  {
+   "Name": "Roztoka — дорога",
+   "X": 8018,
+   "Z": 6074,
+   "Radius": 150,
+   "Events": [
+    "Convoy",
+    "HumanitarianConvoy"
+   ]
+  },
+  {
+   "Name": "Roztoka — дорога",
+   "X": 8306,
+   "Z": 4802,
+   "Radius": 150,
+   "Events": [
+    "Convoy",
+    "HumanitarianConvoy"
+   ]
+  },
+  {
+   "Name": "Pionier — дорога",
+   "X": 1610,
+   "Z": 4082,
+   "Radius": 150,
+   "Events": [
+    "Convoy",
+    "HumanitarianConvoy"
+   ]
+  },
+  {
+   "Name": "Sobotka — дорога",
+   "X": 5870,
+   "Z": 10850,
+   "Radius": 150,
+   "Events": [
+    "Convoy",
+    "HumanitarianConvoy"
+   ]
+  },
+  {
+   "Name": "Hrud — дорога",
+   "X": 6398,
+   "Z": 9434,
+   "Radius": 150,
+   "Events": [
+    "Convoy",
+    "HumanitarianConvoy"
+   ]
+  },
+  {
+   "Name": "Konopki — дорога",
+   "X": 11150,
+   "Z": 2990,
+   "Radius": 150,
+   "Events": [
+    "Convoy",
+    "HumanitarianConvoy"
+   ]
+  },
+  {
+   "Name": "Tymbark — дорога",
+   "X": 3998,
+   "Z": 638,
+   "Radius": 150,
+   "Events": [
+    "Convoy",
+    "HumanitarianConvoy"
+   ]
+  },
+  {
+   "Name": "Wrzeszcz — дорога",
+   "X": 9962,
+   "Z": 4274,
+   "Radius": 150,
+   "Events": [
+    "Convoy",
+    "HumanitarianConvoy"
+   ]
+  },
+  {
+   "Name": "Bielawa — дорога",
+   "X": 3086,
+   "Z": 9638,
+   "Radius": 150,
+   "Events": [
+    "Convoy",
+    "HumanitarianConvoy"
+   ]
+  },
+  {
+   "Name": "Zalesie — дорога",
+   "X": 686,
+   "Z": 6110,
+   "Radius": 150,
+   "Events": [
+    "Convoy",
+    "HumanitarianConvoy"
+   ]
+  },
+  {
+   "Name": "Karlin — дорога",
+   "X": 11018,
+   "Z": 6986,
+   "Radius": 150,
+   "Events": [
+    "Convoy",
+    "HumanitarianConvoy"
+   ]
+  },
+  {
+   "Name": "Radunin — дорога",
+   "X": 7154,
+   "Z": 7226,
+   "Radius": 150,
+   "Events": [
+    "Convoy",
+    "HumanitarianConvoy"
+   ]
+  },
+  {
+   "Name": "Krsnik — дорога",
+   "X": 8174,
+   "Z": 9674,
+   "Radius": 150,
+   "Events": [
+    "Convoy",
+    "HumanitarianConvoy"
+   ]
+  },
+  {
+   "Name": "Dolnik — дорога",
+   "X": 11042,
+   "Z": 1466,
+   "Radius": 150,
+   "Events": [
+    "Convoy",
+    "HumanitarianConvoy"
+   ]
+  },
+  {
+   "Name": "Huta — дорога",
+   "X": 5450,
+   "Z": 5258,
+   "Radius": 150,
+   "Events": [
+    "Convoy",
+    "HumanitarianConvoy"
+   ]
+  },
+  {
+   "Name": "Lawenda — дорога",
+   "X": 902,
+   "Z": 8006,
+   "Radius": 150,
+   "Events": [
+    "Convoy",
+    "HumanitarianConvoy"
+   ]
+  }
+ ]
+}

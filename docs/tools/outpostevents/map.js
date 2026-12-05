@@ -87,12 +87,17 @@
       '"><svg viewBox="0 0 24 24"><use href="#ope-i-' + k.icon + '"/></svg></span>';
   }
 
-  var state = { meta: null, world: "chernarusplus", points: [], sel: -1, filter: "",
+  // maps: data-worlds="chernarusplus,enoch" (the first one opens unless ?map=<world> names another)
+  var WORLD_NAMES = { chernarusplus: ["Чернарусь", "Chernarus"], enoch: ["Ливония", "Livonia"], sakhal: ["Сахал", "Sakhal"] };
+  var WORLDS = (root.getAttribute("data-worlds") || "chernarusplus").split(",");
+  var wq = /[?&]map=([a-z]+)/.exec(location.search);
+  var state = { meta: null, world: wq && WORLDS.indexOf(wq[1]) >= 0 ? wq[1] : WORLDS[0], points: [], sel: -1, filter: "",
                 s: 1, tx: 0, ty: 0, labels: true };
 
   // ---------------------------------------------------------------- DOM
   root.innerHTML =
     '<div class="ope-bar">' +
+    (WORLDS.length > 1 ? '<label class="ope-w"><span></span> <select class="ope-world"></select></label>' : "") +
     '<label class="ope-f"><span></span> <select class="ope-filter"></select></label>' +
     '<label class="ope-l"><input type="checkbox" class="ope-labels" checked> <span></span></label>' +
     '<span class="ope-count"></span>' +
@@ -112,6 +117,16 @@
   q(".ope-help").textContent = T.help;
   q(".ope-zin").title = T.zoomIn;
   q(".ope-zout").title = T.zoomOut;
+  var wsel = q(".ope-world");
+  if (wsel) {
+    q(".ope-w span").textContent = RU ? "Карта" : "Map";
+    wsel.innerHTML = WORLDS.map(function (w) {
+      var n = WORLD_NAMES[w] || [w, w];
+      return '<option value="' + w + '">' + (RU ? n[0] : n[1]) + "</option>";
+    }).join("");
+    wsel.value = state.world;
+    wsel.onchange = function () { load(wsel.value); };
+  }
   var sel = q(".ope-filter");
   sel.innerHTML = '<option value="">' + T.filterAll + "</option>" +
     EVENTS.map(function (e) { return '<option value="' + e[0] + '">' + evName(e[0]) + "</option>"; }).join("");
@@ -135,14 +150,42 @@
 
   // ---------------------------------------------------------------- data
   function getJSON(u) { return fetch(u).then(function (r) { if (!r.ok) throw new Error(u); return r.json(); }); }
-  Promise.all([getJSON(BASE + state.world + "_meta.json"), getJSON(BASE + state.world + "_points.json")]).then(function (r) {
-    state.meta = r[0];
-    state.points = r[1].Points;
-    img.onload = function () { fit(); draw(); };
-    img.src = BASE + state.meta.image;
-  });
-  // towns of the map's own toxic zones: the chemical attack strikes there (read-only layer)
-  getJSON(BASE + state.world + "_toxic.json").then(function (d) { state.toxic = d.Points || []; draw(); }).catch(function () { });
+  function load(world) {
+    state.world = world;
+    state.toxic = null;
+    state.sel = -1;
+    Promise.all([getJSON(BASE + world + "_meta.json"), getJSON(BASE + world + "_points.json")]).then(function (r) {
+      if (state.world !== world) return;
+      state.meta = r[0];
+      state.points = r[1].Points;
+      img.onload = function () { fit(); draw(); };
+      img.src = BASE + state.meta.image;
+      panel();
+      chips();
+      // towns of the map's own toxic zones: the chemical attack strikes there (read-only layer)
+      getJSON(BASE + world + "_toxic.json").then(function (d) { if (state.world === world) { state.toxic = d.Points || []; chips(); draw(); } }).catch(function () { });
+    });
+  }
+  // legend and filter: only the events this map has points for (an empty event list = any event)
+  function chips() {
+    var has = {}, any = false;
+    state.points.forEach(function (p) { if (!p.Events.length) any = true; p.Events.forEach(function (e) { has[e] = true; }); });
+    if (state.toxic && state.toxic.length) has.GasAttack = true;
+    legend.querySelectorAll("button.ope-chip").forEach(function (b) { b.style.display = any || has[b.getAttribute("data-ev")] ? "" : "none"; });
+    Array.prototype.forEach.call(sel.options, function (o) { if (o.value) o.hidden = !(any || has[o.value]); });
+    if (state.filter && !(any || has[state.filter])) setFilter("");
+  }
+  load(state.world);
+  // point label in the page language: "Дишина — поле" -> "Dishina — field" (town from the map labels)
+  var SUFFIX_EN = { "поле": "field", "дорога": "road", "ж/д": "railway", "берег": "coast" };
+  function pname(p) {
+    if (RU || !p.Name) return p.Name;
+    var parts = p.Name.split(" — ");
+    if (parts.length !== 2 || !SUFFIX_EN[parts[1]]) return p.Name;
+    var town = parts[0];
+    (state.meta.labels || []).forEach(function (l) { if (l.ru === parts[0]) town = l.en; });
+    return town + " — " + SUFFIX_EN[parts[1]];
+  }
   function nearestTown(x, z) {
     var best = null, bd = 1e12;
     (state.meta.labels || []).forEach(function (l) {
@@ -225,7 +268,7 @@
       var k = kindOf(p), on = i === state.sel;
       var r = p.Radius * zoomM, B = 11;           // area radius, badge radius (px)
       var g = el("g", { "class": "ope-pt" + (on ? " sel" : ""), "data-i": i }, svg);
-      el("title", {}, g).textContent = p.Name + "\n" + ((p.Events || []).length ? p.Events.map(evName).join(", ") : T.any);
+      el("title", {}, g).textContent = pname(p) + "\n" + ((p.Events || []).length ? p.Events.map(evName).join(", ") : T.any);
       if (r > B + 2) el("circle", { cx: s[0], cy: s[1], r: r, fill: k.color, "fill-opacity": 0.14, stroke: k.color, "stroke-opacity": 0.7, "stroke-width": on ? 2.5 : 1.5, "stroke-dasharray": "5 4" }, g);
       el("circle", { cx: s[0], cy: s[1], r: B, fill: k.color, stroke: on ? "#ffffff" : "rgba(0,0,0,.65)", "stroke-width": on ? 3 : 1.5, "class": "ope-badge" }, g);
       el("use", { href: "#ope-i-" + k.icon, x: s[0] - 7, y: s[1] - 7, width: 14, height: 14, color: ink(k.color) }, g);
@@ -242,7 +285,7 @@
       }
       if (zoomM > 0.12 || on) {
         var t = el("text", { x: s[0] + B + 5, y: s[1] + 4, "class": "ope-ptl" }, g);
-        t.textContent = p.Name;
+        t.textContent = pname(p);
       }
     });
     if (state.filter === "GasAttack" && state.toxic) n += state.toxic.length;
@@ -258,7 +301,7 @@
       return '<div class="ope-ev">' + (EV[id] ? badge(EV[id], "sm") : badge(CUSTOM, "sm")) + esc(evName(id)) + "</div>";
     }).join("") : '<div class="ope-ev">' + badge(ANY, "sm") + T.any + "</div>";
     side.innerHTML =
-      '<div class="ope-pname">' + esc(p.Name) + "</div>" +
+      '<div class="ope-pname">' + esc(pname(p)) + "</div>" +
       '<div class="ope-meta">X ' + Math.round(p.X) + " · Z " + Math.round(p.Z) + " · " + T.radius + " " + p.Radius + " " + T.m + "</div>" +
       '<div class="ope-note">' + T.area + "</div>" +
       '<div class="ope-evs"><div class="ope-evt">' + T.events + "</div>" + list + "</div>" +
@@ -276,7 +319,7 @@
   // one entry of "Points" in spawnpoints.json
   function pointJSON(p) {
     return "{\n" +
-      '    "Name": ' + JSON.stringify(p.Name) + ",\n" +
+      '    "Name": ' + JSON.stringify(pname(p)) + ",\n" +
       '    "X": ' + Math.round(p.X) + ",\n" +
       '    "Z": ' + Math.round(p.Z) + ",\n" +
       '    "Radius": ' + p.Radius + ",\n" +
