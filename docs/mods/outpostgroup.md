@@ -1,8 +1,11 @@
 ---
 title: OutpostGroup
 description: Groups for DayZ servers: invites with a name search, group name and tag, roles or your own ranks, teammate name tags, a compass, marks and shared group points on the map. Three HUD looks to choose from, and every element can be tuned to taste.
-order: 110
 status: testing
+tagline: Squads that see each other: name tags, a compass, marks and shared points on the map.
+tags: Name tags | Map marks | Three HUD looks
+cover: img/outpostgroup/hero.jpg
+order: 110
 ---
 
 <link rel="stylesheet" href="{{root}}tools/outpostevents/page.css">

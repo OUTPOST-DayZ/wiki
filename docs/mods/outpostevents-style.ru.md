@@ -2,6 +2,7 @@
 title: OutpostEvents — оформление объявлений
 description: Все настройки внешнего вида объявлений OutpostEvents с живым предпросмотром и готовым куском config.json.
 order: 102
+parent: outpostevents
 ---
 
 # Оформление объявлений

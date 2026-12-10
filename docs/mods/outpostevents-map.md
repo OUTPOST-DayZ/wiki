@@ -2,6 +2,7 @@
 title: OutpostEvents — event map
 description: Map of the points where OutpostEvents events happen on Chernarus, Livonia and Sakhal.
 order: 101
+parent: outpostevents
 ---
 
 # Event map

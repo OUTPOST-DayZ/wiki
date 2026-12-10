@@ -1,25 +1,35 @@
 ---
 title: OUTPOST Wiki
-description: Установка, настройка и история изменений серверных модов OUTPOST для DayZ.
+description: Серверные моды OUTPOST для DayZ: что делает каждый мод, как он выглядит в игре и как его установить.
 order: 0
 ---
 
-<div class="eyebrow">Серверные моды DayZ · Документация</div>
-<h1 class="hero-title">Моды OUTPOST на вашем сервере <em>DayZ</em></h1>
+<div class="eyebrow">Серверные моды DayZ</div>
+<h1 class="hero-title">Моды, которые оживят ваш сервер <em>DayZ</em></h1>
 
-Инструкции по установке, описание настроек и история изменений каждого мода OUTPOST — трейдеры, базостроение, квесты и снаряжение.
+События в мире, группы, форты и дома, которые строят игроки, музыка на кассетах. Здесь — что делает каждый мод OUTPOST, как он выглядит в игре и как поставить его на сервер.
 
-<div class="chips"><span class="chip hot">USDT · TON</span><span class="chip">Мгновенная выдача</span><span class="chip">EN / RU</span></div>
+<div class="chips"><span class="chip hot">USDT · TON</span><span class="chip">Мгновенная выдача</span><span class="chip">EN / RU</span><span class="chip">Любая карта</span></div>
+
+## Моды
+
+<!-- CATALOG:START -->
+<div class="mcards">
+<div class="mcard"><a class="mcard-main" href="mods/outpostevents/"><div class="mcard-img"><img src="{{root}}img/outpostevents/plane-site.jpg" alt="OutpostEvents" loading="lazy"><span class="badge test">ТЕСТИРОВАНИЕ</span></div><div class="mcard-b"><div class="mcard-t">OutpostEvents</div><div class="mcard-d">Живые события: падает самолёт, сходит с рельсов поезд, судно садится на мель, колонна попадает в засаду.</div><div class="mcard-tags"><span>Самолёты · поезда · суда · колонны</span><span>Радиоперехват</span><span>Любая карта</span></div></div></a><div class="mcard-sub"><a href="mods/outpostevents-map/">Карта событий</a><a href="mods/outpostevents-style/">Оформление объявлений</a></div></div>
+<div class="mcard"><a class="mcard-main" href="mods/outpostgroup/"><div class="mcard-img"><img src="{{root}}img/outpostgroup/hero-ru.jpg" alt="OutpostGroup" loading="lazy"><span class="badge test">ТЕСТИРОВАНИЕ</span></div><div class="mcard-b"><div class="mcard-t">OutpostGroup</div><div class="mcard-d">Группы, которые видят друг друга: ники над головой, компас, метки и общие точки на карте.</div><div class="mcard-tags"><span>Ники над головой</span><span>Метки на карте</span><span>Три вида интерфейса</span></div></div></a></div>
+<div class="mcard"><a class="mcard-main" href="mods/fortcraft/"><div class="mcard-img"><img src="{{root}}img/fortcraft/hero.jpg" alt="FortCraft" loading="lazy"><span class="badge test">ТЕСТИРОВАНИЕ</span></div><div class="mcard-b"><div class="mcard-t">FortCraft</div><div class="mcard-d">Форты из брёвен: частокол, ворота, боевой ход и башни до трёх этажей.</div><div class="mcard-tags"><span>Башни до 3 этажей</span><span>Магнит при установке</span><span>Ванильные материалы</span></div></div></a></div>
+<div class="mcard"><a class="mcard-main" href="mods/homecraft/"><div class="mcard-img"><img src="{{root}}img/homecraft/grill-fire.jpg" alt="HomeCraft" loading="lazy"><span class="badge dev">В РАЗРАБОТКЕ</span></div><div class="mcard-b"><div class="mcard-t">HomeCraft</div><div class="mcard-d">Дом с карты как база: двери, заколоченные окна, перегородки, гриль из бочки, мебель и грядки.</div><div class="mcard-tags"><span>Встаёт в дома карты</span><span>Гриль из бочки</span><span>Грядки в доме</span></div></div></a></div>
+<div class="mcard"><a class="mcard-main" href="mods/tapedeck/"><div class="mcard-img"><img src="{{root}}img/tapedeck/boombox.jpg" alt="TapeDeck" loading="lazy"><span class="badge dev">В РАЗРАБОТКЕ</span></div><div class="mcard-b"><div class="mcard-t">TapeDeck</div><div class="mcard-d">Кассетная музыка, которую слышно всем вокруг: магнитофоны, карманный плеер, магнитола в машине.</div><div class="mcard-tags"><span>Слышно всем рядом</span><span>Магнитола в машине</span><span>Своя музыка сервера</span></div></div></a></div>
+</div>
+<!-- CATALOG:END -->
+
+## С чего начать
 
 <div class="cards">
-<a class="card" href="install/"><div class="card-k">01 · Начните здесь</div><div class="card-t">Установка</div><div class="card-d">Как добавить мод на сервер: файлы, параметры запуска, ключи и лут.</div></a>
-<a class="card" href="mods/"><div class="card-k">02 · Каталог</div><div class="card-t">Моды</div><div class="card-d">Отдельная страница для каждого мода: что делает, все настройки, изменения.</div></a>
+<a class="card" href="install/"><div class="card-k">01 · Установка</div><div class="card-t">Установка</div><div class="card-d">Как добавить мод на сервер: файлы, параметры запуска, ключи и лут.</div></a>
+<a class="card" href="mods/"><div class="card-k">02 · Каталог</div><div class="card-t">Все моды</div><div class="card-d">Отдельная страница для каждого мода: что делает, кадры из игры, установка и изменения.</div></a>
 <a class="card" href="faq/"><div class="card-k">03 · Помощь</div><div class="card-t">FAQ и проблемы</div><div class="card-d">Где лежат конфиги и логи, как обновлять, частые ошибки.</div></a>
 </div>
-
-## Что такое OUTPOST
-
-**OUTPOST** делает серверные моды для **DayZ**: трейдеры, базостроение, квесты и снаряжение. Каждый мод перед выходом проверяется на живых вайпах и поставляется с готовыми конфигами и записями `types.xml`.
 
 ## Как получить мод
 

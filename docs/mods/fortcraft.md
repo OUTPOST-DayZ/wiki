@@ -1,8 +1,11 @@
 ---
 title: FortCraft
 description: Log palisade forts for DayZ: walls, gates, a fighting walkway and towers up to three floors. Magnet placement, building only from the inside, vanilla materials.
-order: 120
 status: testing
+tagline: Log palisade forts: walls, gates, a fighting walkway and towers up to three floors.
+tags: Towers up to 3 floors | Magnet placement | Vanilla materials
+cover: img/fortcraft/hero.jpg
+order: 120
 ---
 
 <link rel="stylesheet" href="{{root}}tools/outpostevents/page.css">

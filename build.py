@@ -10,7 +10,7 @@ Content:
   docs/<dir>/index.md  section page  -> site/<dir>/
   Folders/files starting with "_" are not built (templates, drafts).
 
-Front matter (optional, between --- lines): title, order (int), description.
+Front matter (optional, between --- lines): title, order (int), description; mod pages also\ntagline, tags ("a | b"), cover (catalog card, see wiki_mod.py) and parent: <slug> (nested under it in the menu).
 Markdown subset: #-#### headings, paragraphs, **bold**, *italic*, `code`,
 [links](x.md), ![img](src), fenced code, tables, nested lists, > quotes,
 > [!NOTE] / [!TIP] / [!WARNING] callouts, ---, raw HTML lines.
@@ -391,9 +391,14 @@ def rel(from_dir, to_dir):
 
 
 def render_nav(tree, home, cur):
-    def item(p, label=None):
+    def item(p, label=None, sub=False):
         active = " active" if p is cur else ""
-        return f'<a class="nav-link{active}" href="{rel(cur.url, p.url)}">{html.escape(label or p.title)}</a>'
+        cls = "nav-link nav-sub" if sub else "nav-link"
+        return f'<a class="{cls}{active}" href="{rel(cur.url, p.url)}">{html.escape(label or p.title)}</a>'
+
+    def short(p):                                 # "OutpostEvents — event map" under OutpostEvents: "Event map"
+        t = p.title.split("\u2014", 1)[-1].strip()
+        return t[:1].upper() + t[1:]
 
     out = ['<nav class="nav">', item(home, "Home" if cur.lang == "en" else "Главная")]
     for kind, val in tree:
@@ -409,8 +414,19 @@ def render_nav(tree, home, cur):
             out.append(f'<details class="nav-group"{" open" if open_ else ""}><summary>{html.escape(title)}</summary>')
             if idx:
                 out.append(item(idx, "Overview" if cur.lang == "en" else "Обзор"))
+            # pages with parent: <slug> in the front matter go right under their parent, indented
+            slugs = {c.out_dir.rstrip("/").split("/")[-1]: c for c in children}
+            subs = {}
             for c in children:
+                par = c.meta.get("parent")
+                if par in slugs:
+                    subs.setdefault(par, []).append(c)
+            for c in children:
+                if c.meta.get("parent") in slugs:
+                    continue
                 out.append(item(c))
+                for k in subs.get(c.out_dir.rstrip("/").split("/")[-1], []):
+                    out.append(item(k, short(k), sub=True))
             out.append("</details>")
     out.append("</nav>")
     return "".join(out)

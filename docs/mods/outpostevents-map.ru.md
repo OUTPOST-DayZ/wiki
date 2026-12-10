@@ -2,6 +2,7 @@
 title: OutpostEvents — карта событий
 description: Карта точек, где появляются события OutpostEvents на Чернаруси, Ливонии и Сахале.
 order: 101
+parent: outpostevents
 ---
 
 # Карта событий

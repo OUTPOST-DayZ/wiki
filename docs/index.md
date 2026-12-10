@@ -1,25 +1,35 @@
 ---
 title: OUTPOST Wiki
-description: Installation guides, configuration reference and changelogs for OUTPOST DayZ server mods.
+description: OUTPOST server mods for DayZ: what each mod does, how it looks in game and how to install it.
 order: 0
 ---
 
-<div class="eyebrow">DayZ server mods · Documentation</div>
-<h1 class="hero-title">Run OUTPOST mods on your <em>DayZ</em> server</h1>
+<div class="eyebrow">DayZ server mods</div>
+<h1 class="hero-title">Mods that bring your <em>DayZ</em> server to life</h1>
 
-Installation guides, configuration reference and changelogs for every OUTPOST mod — traders, base building, quests and gear.
+World events, squads, forts and houses to build, music on cassettes. Here is what every OUTPOST mod does, how it looks in game and how to put it on your server.
 
-<div class="chips"><span class="chip hot">USDT · TON</span><span class="chip">Instant delivery</span><span class="chip">EN / RU</span></div>
+<div class="chips"><span class="chip hot">USDT · TON</span><span class="chip">Instant delivery</span><span class="chip">EN / RU</span><span class="chip">Any map</span></div>
+
+## Mods
+
+<!-- CATALOG:START -->
+<div class="mcards">
+<div class="mcard"><a class="mcard-main" href="mods/outpostevents/"><div class="mcard-img"><img src="{{root}}img/outpostevents/plane-site.jpg" alt="OutpostEvents" loading="lazy"><span class="badge test">TESTING</span></div><div class="mcard-b"><div class="mcard-t">OutpostEvents</div><div class="mcard-d">Live world events: a plane goes down, a train derails, a ship runs aground, a convoy is ambushed.</div><div class="mcard-tags"><span>Planes · trains · ships · convoys</span><span>Radio intercepts</span><span>Any map</span></div></div></a><div class="mcard-sub"><a href="mods/outpostevents-map/">Event map</a><a href="mods/outpostevents-style/">Announcement style</a></div></div>
+<div class="mcard"><a class="mcard-main" href="mods/outpostgroup/"><div class="mcard-img"><img src="{{root}}img/outpostgroup/hero.jpg" alt="OutpostGroup" loading="lazy"><span class="badge test">TESTING</span></div><div class="mcard-b"><div class="mcard-t">OutpostGroup</div><div class="mcard-d">Squads that see each other: name tags, a compass, marks and shared points on the map.</div><div class="mcard-tags"><span>Name tags</span><span>Map marks</span><span>Three HUD looks</span></div></div></a></div>
+<div class="mcard"><a class="mcard-main" href="mods/fortcraft/"><div class="mcard-img"><img src="{{root}}img/fortcraft/hero.jpg" alt="FortCraft" loading="lazy"><span class="badge test">TESTING</span></div><div class="mcard-b"><div class="mcard-t">FortCraft</div><div class="mcard-d">Log palisade forts: walls, gates, a fighting walkway and towers up to three floors.</div><div class="mcard-tags"><span>Towers up to 3 floors</span><span>Magnet placement</span><span>Vanilla materials</span></div></div></a></div>
+<div class="mcard"><a class="mcard-main" href="mods/homecraft/"><div class="mcard-img"><img src="{{root}}img/homecraft/grill-fire.jpg" alt="HomeCraft" loading="lazy"><span class="badge dev">IN DEVELOPMENT</span></div><div class="mcard-b"><div class="mcard-t">HomeCraft</div><div class="mcard-d">Turn a map house into a base: doors, boarded windows, partitions, a barrel grill, furniture and planters.</div><div class="mcard-tags"><span>Snaps into map houses</span><span>Barrel grill</span><span>Indoor planters</span></div></div></a></div>
+<div class="mcard"><a class="mcard-main" href="mods/tapedeck/"><div class="mcard-img"><img src="{{root}}img/tapedeck/boombox.jpg" alt="TapeDeck" loading="lazy"><span class="badge dev">IN DEVELOPMENT</span></div><div class="mcard-b"><div class="mcard-t">TapeDeck</div><div class="mcard-d">Cassette music that everyone around can hear: tape recorders, a pocket player, a car tape deck.</div><div class="mcard-tags"><span>Heard by everyone nearby</span><span>Car tape deck</span><span>The server's own music</span></div></div></a></div>
+</div>
+<!-- CATALOG:END -->
+
+## Start here
 
 <div class="cards">
-<a class="card" href="install/"><div class="card-k">01 · Start here</div><div class="card-t">Installation</div><div class="card-d">Add a mod to your server: files, launch parameters, keys and loot tables.</div></a>
-<a class="card" href="mods/"><div class="card-k">02 · Catalog</div><div class="card-t">Mods</div><div class="card-d">A page per mod: what it does, every config option, changelog.</div></a>
+<a class="card" href="install/"><div class="card-k">01 · Setup</div><div class="card-t">Installation</div><div class="card-d">Add a mod to your server: files, launch parameters, keys and loot tables.</div></a>
+<a class="card" href="mods/"><div class="card-k">02 · Catalog</div><div class="card-t">All mods</div><div class="card-d">A page per mod: what it does, shots from the game, installation and changes.</div></a>
 <a class="card" href="faq/"><div class="card-k">03 · Help</div><div class="card-t">FAQ & troubleshooting</div><div class="card-d">Where configs and logs live, updating, common errors.</div></a>
 </div>
-
-## What is OUTPOST
-
-**OUTPOST** makes server-side mods for **DayZ**: traders, base building, quests and gear. Every mod is tested on live wipes before release and ships with ready-to-use configs and `types.xml` entries.
 
 ## How to get a mod
 

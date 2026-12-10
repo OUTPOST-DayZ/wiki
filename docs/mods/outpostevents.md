@@ -1,8 +1,11 @@
 ---
 title: OutpostEvents
 description: Live world events for DayZ servers: a plane goes down in plain sight, a train derails, a ship runs aground, a convoy is ambushed. Locked cargo with a timer, notes that lead to stashes, legendary finds, radio intercepts and your own events without code. Any map, everything is configurable and can be turned off.
-order: 100
 status: testing
+tagline: Live world events: a plane goes down, a train derails, a ship runs aground, a convoy is ambushed.
+tags: Planes · trains · ships · convoys | Radio intercepts | Any map
+cover: img/outpostevents/plane-site.jpg
+order: 100
 ---
 
 <link rel="stylesheet" href="{{root}}tools/outpostevents/page.css">

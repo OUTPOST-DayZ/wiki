@@ -2,6 +2,7 @@
 title: OutpostEvents — announcement style
 description: Every look setting of OutpostEvents announcements, with a live preview and a ready config.json snippet.
 order: 102
+parent: outpostevents
 ---
 
 # Announcement style

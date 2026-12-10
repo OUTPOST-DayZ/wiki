@@ -1,8 +1,11 @@
 ---
 title: FortCraft
 description: Форты из брёвен для DayZ: частокол, ворота, боевой ход и башни до трёх этажей. Магнит при установке, стройка только изнутри, ванильные материалы.
-order: 120
 status: testing
+tagline: Форты из брёвен: частокол, ворота, боевой ход и башни до трёх этажей.
+tags: Башни до 3 этажей | Магнит при установке | Ванильные материалы
+cover: img/fortcraft/hero.jpg
+order: 120
 ---
 
 <link rel="stylesheet" href="{{root}}tools/outpostevents/page.css">
