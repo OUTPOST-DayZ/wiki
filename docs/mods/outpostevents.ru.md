@@ -43,7 +43,7 @@ order: 100
 <div class="ope-e"><div class="ope-e-img"><img src="{{root}}img/outpostevents/convoy-lead.jpg" alt="Засада на военную колонну" loading="lazy"></div><div class="ope-e-b"><div class="ope-e-h"><b>Засада на военную колонну</b></div><div class="ope-e-d">Головная машина горит, колонна встала. У дороги военные ящики под охраной заражённых солдат.</div><div class="ope-e-m"><span>Лут: <em>военный</em></span><span>Опасность <span class="ope-dg"><i class="on">■</i><i class="on">■</i><i class="on">■</i><i class="on">■</i><i>■</i></span></span></div></div></div>
 <div class="ope-e"><div class="ope-e-img"><img src="{{root}}img/outpostevents/ship-air.jpg" alt="Судно на мели" loading="lazy"></div><div class="ope-e-b"><div class="ope-e-h"><b>Судно на мели</b></div><div class="ope-e-d">Судно разламывается у пляжа, на берег выброшены контейнеры — каждый на ключ своего цвета.</div><div class="ope-e-m"><span>Лут: <em>всё подряд</em></span><span>Опасность <span class="ope-dg"><i class="on">■</i><i class="on">■</i><i class="on">■</i><i>■</i><i>■</i></span></span></div></div></div>
 <div class="ope-e"><div class="ope-e-b"><div class="ope-e-h"><b>Гуманитарный конвой</b></div><div class="ope-e-d">Разбитые санитарные машины, грузовики и автобус. Еда в ящиках, медицина в сундуках.</div><div class="ope-e-m"><span>Лут: <em>еда, медицина</em></span><span>Опасность <span class="ope-dg"><i class="on">■</i><i class="on">■</i><i>■</i><i>■</i><i>■</i></span></span></div></div></div>
-<div class="ope-e"><div class="ope-e-img"><img src="{{root}}img/outpostevents/airdrop.jpg" alt="Аирдроп в красном дыму" loading="lazy"></div><div class="ope-e-b"><div class="ope-e-h"><b>Аирдроп</b></div><div class="ope-e-d">Транспортный самолёт пролетает над районом и сбрасывает ящик с красным дымом. Кто первый — того и груз.</div><div class="ope-e-m"><span>Лут: <em>припасы, оружие</em></span><span>Опасность <span class="ope-dg"><i class="on">■</i><i class="on">■</i><i class="on">■</i><i>■</i><i>■</i></span></span></div></div></div>
+<div class="ope-e"><div class="ope-e-img"><img src="{{root}}img/outpostevents/airdrop-chute.jpg" alt="Контейнер спускается на грузовом парашюте" loading="lazy"></div><div class="ope-e-b"><div class="ope-e-h"><b>Аирдроп</b></div><div class="ope-e-d">Транспортный самолёт сбрасывает запертый контейнер на грузовом парашюте, за ним тянется красный дым. Внутри ящики с ценным лутом, снаружи военные заражённые.</div><div class="ope-e-m"><span>Лут: <em>оружие, броня, взрывчатка</em></span><span>Опасность <span class="ope-dg"><i class="on">■</i><i class="on">■</i><i class="on">■</i><i>■</i><i>■</i></span></span></div></div></div>
 <div class="ope-e"><div class="ope-e-b"><div class="ope-e-h"><b>Крушение вертолёта</b></div><div class="ope-e-d">Сигнал бедствия, вертолёт раскручивает, он падает со взрывом. Горящие обломки и охрана из заражённых.</div><div class="ope-e-m"><span>Лут: <em>ценный</em></span><span>Опасность <span class="ope-dg"><i class="on">■</i><i class="on">■</i><i class="on">■</i><i>■</i><i>■</i></span></span></div></div></div>
 <div class="ope-e"><div class="ope-e-b"><div class="ope-e-h"><b>Орда заражённых</b></div><div class="ope-e-d">Большая группа заражённых. Зачистили — получили ящик с наградой.</div><div class="ope-e-m"><span>Лут: <em>награда</em></span><span>Опасность <span class="ope-dg"><i class="on">■</i><i class="on">■</i><i class="on">■</i><i>■</i><i>■</i></span></span></div></div></div>
 <div class="ope-e"><div class="ope-e-b"><div class="ope-e-h"><b>Химатака</b></div><div class="ope-e-d">Химический удар по городу: всё в газе, а в центре — лут для тех, кто пришёл в противогазе.</div><div class="ope-e-m"><span>Лут: <em>редкий</em></span><span>Опасность <span class="ope-dg"><i class="on">■</i><i class="on">■</i><i class="on">■</i><i class="on">■</i><i class="on">■</i></span></span></div></div></div>
@@ -69,7 +69,8 @@ order: 100
 
 ### Ливония
 
-![Груз в красном дыму, замок откроется по таймеру](../img/outpostevents/airdrop.jpg)
+![Контейнер аирдропа спускается на грузовом парашюте](../img/outpostevents/airdrop-chute.jpg)
+![Контейнер на земле, купол лежит рядом](../img/outpostevents/airdrop-landed.jpg)
 ![Воинский эшелон сошёл с рельсов у реки](../img/outpostevents/train-livonia.jpg)
 ![Записка с дорогой к закопанному тайнику](../img/outpostevents/train-note.jpg)
 ![Колонна попала в засаду на просёлке](../img/outpostevents/convoy-livonia.jpg)
@@ -125,6 +126,19 @@ order: 100
 <details class="ope-faq"><summary>Как получить мод и помощь?</summary><p>Мод продаётся на <a href="https://outpostmods.com">outpostmods.com</a>. С установкой поможем в <a href="https://t.me/DayZModpackBot?start=support">Telegram</a>.</p></details>
 
 ## История изменений
+
+### 0.6.2 — тестирование
+
+- Исправлено: купол аирдропа иногда оставался висеть над контейнером после приземления. Теперь он ложится и исчезает вместе с контейнером.
+
+### 0.6.1 — тестирование
+
+- Аирдроп теперь — запертый морской контейнер на грузовом парашюте: внутри ящики с ценным лутом, вокруг военные заражённые.
+- Вертолёт падает почти отвесно.
+- Лута на местах крушений стало больше, он лежит вокруг обломков.
+- Ночные ракеты настраиваются отдельно для каждого события.
+- Исправлены звуки самолёта, вертолёта и поезда.
+- Первый комплект для установки на сервер: подписанные файлы, ключ, инструкция и справочник настроек.
 
 ### 0.6 — тестирование
 

@@ -43,7 +43,7 @@ Not «a crate appeared on the map», but an event players see, hear and talk abo
 <div class="ope-e"><div class="ope-e-img"><img src="{{root}}img/outpostevents/convoy-lead.jpg" alt="Military convoy ambush" loading="lazy"></div><div class="ope-e-b"><div class="ope-e-h"><b>Military convoy ambush</b></div><div class="ope-e-d">The lead vehicle burns, the column has stopped. Military crates by the road guarded by infected soldiers.</div><div class="ope-e-m"><span>Loot: <em>military</em></span><span>Danger <span class="ope-dg"><i class="on">■</i><i class="on">■</i><i class="on">■</i><i class="on">■</i><i>■</i></span></span></div></div></div>
 <div class="ope-e"><div class="ope-e-img"><img src="{{root}}img/outpostevents/ship-air.jpg" alt="Stranded ship" loading="lazy"></div><div class="ope-e-b"><div class="ope-e-h"><b>Stranded ship</b></div><div class="ope-e-d">The ship breaks in two off a beach, containers wash ashore — each one locked with a key of its colour.</div><div class="ope-e-m"><span>Loot: <em>anything</em></span><span>Danger <span class="ope-dg"><i class="on">■</i><i class="on">■</i><i class="on">■</i><i>■</i><i>■</i></span></span></div></div></div>
 <div class="ope-e"><div class="ope-e-b"><div class="ope-e-h"><b>Humanitarian convoy</b></div><div class="ope-e-d">Wrecked ambulances, trucks and a bus. Food in the crates, medicine in the chests.</div><div class="ope-e-m"><span>Loot: <em>food, medicine</em></span><span>Danger <span class="ope-dg"><i class="on">■</i><i class="on">■</i><i>■</i><i>■</i><i>■</i></span></span></div></div></div>
-<div class="ope-e"><div class="ope-e-img"><img src="{{root}}img/outpostevents/airdrop.jpg" alt="Airdrop crate in red smoke" loading="lazy"></div><div class="ope-e-b"><div class="ope-e-h"><b>Airdrop</b></div><div class="ope-e-d">A transport plane flies over and drops a crate trailing red smoke. Finders keepers.</div><div class="ope-e-m"><span>Loot: <em>supplies, weapons</em></span><span>Danger <span class="ope-dg"><i class="on">■</i><i class="on">■</i><i class="on">■</i><i>■</i><i>■</i></span></span></div></div></div>
+<div class="ope-e"><div class="ope-e-img"><img src="{{root}}img/outpostevents/airdrop-chute.jpg" alt="A container comes down on a cargo parachute" loading="lazy"></div><div class="ope-e-b"><div class="ope-e-h"><b>Airdrop</b></div><div class="ope-e-d">A transport plane drops a sealed container on a cargo parachute, trailing red smoke. Inside: crates of valuable loot. Outside: military infected.</div><div class="ope-e-m"><span>Loot: <em>weapons, armour, explosives</em></span><span>Danger <span class="ope-dg"><i class="on">■</i><i class="on">■</i><i class="on">■</i><i>■</i><i>■</i></span></span></div></div></div>
 <div class="ope-e"><div class="ope-e-b"><div class="ope-e-h"><b>Helicopter crash</b></div><div class="ope-e-d">A distress call, the helicopter spins out and crashes with an explosion. Burning wreckage guarded by infected.</div><div class="ope-e-m"><span>Loot: <em>valuable</em></span><span>Danger <span class="ope-dg"><i class="on">■</i><i class="on">■</i><i class="on">■</i><i>■</i><i>■</i></span></span></div></div></div>
 <div class="ope-e"><div class="ope-e-b"><div class="ope-e-h"><b>Infected horde</b></div><div class="ope-e-d">A large group of infected. Clear it — get a reward crate.</div><div class="ope-e-m"><span>Loot: <em>reward</em></span><span>Danger <span class="ope-dg"><i class="on">■</i><i class="on">■</i><i class="on">■</i><i>■</i><i>■</i></span></span></div></div></div>
 <div class="ope-e"><div class="ope-e-b"><div class="ope-e-h"><b>Chemical attack</b></div><div class="ope-e-d">A chemical strike on a town: everything in gas, and loot in the centre for those who came with a gas mask.</div><div class="ope-e-m"><span>Loot: <em>rare</em></span><span>Danger <span class="ope-dg"><i class="on">■</i><i class="on">■</i><i class="on">■</i><i class="on">■</i><i class="on">■</i></span></span></div></div></div>
@@ -69,7 +69,8 @@ Not «a crate appeared on the map», but an event players see, hear and talk abo
 
 ### Livonia
 
-![Airdrop crate in red smoke, the lock opens on a timer](../img/outpostevents/airdrop.jpg)
+![The airdrop container comes down on a cargo parachute](../img/outpostevents/airdrop-chute.jpg)
+![The container is down, the canopy lies beside it](../img/outpostevents/airdrop-landed.jpg)
 ![Military train off the rails by the river](../img/outpostevents/train-livonia.jpg)
 ![A note with the way to a buried stash](../img/outpostevents/train-note.jpg)
 ![Ambushed convoy on a country road](../img/outpostevents/convoy-livonia.jpg)
@@ -125,6 +126,19 @@ Follow the [general installation guide](../install.md), then:
 <details class="ope-faq"><summary>How do I get the mod and help?</summary><p>The mod is sold at <a href="https://outpostmods.com">outpostmods.com</a>. We help with installation on <a href="https://t.me/DayZModpackBot?start=support">Telegram</a>.</p></details>
 
 ## Changelog
+
+### 0.6.2 — testing
+
+- Fixed: the airdrop canopy sometimes stayed hanging over the container after touchdown. Now it comes down and goes away together with the container.
+
+### 0.6.1 — testing
+
+- The airdrop is now a sealed shipping container on a cargo parachute, with crates of valuable loot inside and military infected around it.
+- The helicopter falls almost straight down.
+- There is more loot at crash sites, and it lies around the wreck.
+- Night flares are set for each event separately.
+- Plane, helicopter and train sounds fixed.
+- The first install kit for servers: signed files, a key, an install guide and a settings reference.
 
 ### 0.6 — testing
 

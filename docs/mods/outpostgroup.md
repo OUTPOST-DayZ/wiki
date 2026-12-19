@@ -27,7 +27,7 @@ order: 110
 <div class="ope-f"><div class="ope-f-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2-5.5-2.9-5.5 2.9 1-6.2L3 9.6l6.2-.9z"/></svg></div><div class="ope-f-t">Roles and ranks</div><div class="ope-f-d">Leader, deputy and fighter out of the box. Need more? Switch on your own ranks with permissions.</div></div>
 <div class="ope-f"><div class="ope-f-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="5"/></svg></div><div class="ope-f-t">Name tags and compass</div><div class="ope-f-d">Name and distance over each teammate, a compass strip pointing to everyone, and arrows at the screen edge to those out of view.</div></div>
 <div class="ope-f"><div class="ope-f-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></div><div class="ope-f-t">Marks</div><div class="ope-f-d">Mark a spot with one key: the whole group sees your icon and color — in the world, on the map and on the compass.</div></div>
-<div class="ope-f"><div class="ope-f-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg></div><div class="ope-f-t">Group points</div><div class="ope-f-d">Base, rally point and route. The leader and deputies place them right on the map, everyone sees them.</div></div>
+<div class="ope-f"><div class="ope-f-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg></div><div class="ope-f-t">Group map</div><div class="ope-f-d">A full-screen map on M: where everyone is and which way they face, marks and group points. The leader and deputies set the base, rally point and route right there.</div></div>
 <div class="ope-f"><div class="ope-f-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 7v5c0 4.5 3.4 8.2 8 9 4.6-.8 8-4.5 8-9V7z"/><path d="M12 8v5M12 16h.01"/></svg></div><div class="ope-f-t">Teammate down</div><div class="ope-f-d">When someone in the group goes unconscious or dies, the screen shows who, how far and on which side.</div></div>
 <div class="ope-f"><div class="ope-f-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div><div class="ope-f-t">Points and leaderboard</div><div class="ope-f-d">Groups earn points for time alive and kills. The leaderboard shows who rules the server.</div></div>
 <div class="ope-f"><div class="ope-f-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 13h8M8 16h5"/></svg></div><div class="ope-f-t">For admins</div><div class="ope-f-d">A separate tab with every group on the server and a search: rename a group, change its leader, remove a player or disband it in a couple of clicks.</div></div>
@@ -72,7 +72,9 @@ First the [general installation guide](../install.md), then:
 3. Start the server once: the settings file appears in the server profile.
 4. Turn on the features you want — the settings reference ships with the mod.
 
-Default keys: **P** — group menu, **T** — mark, **Y** — remove mark. They can be rebound right in the menu.
+Default keys: **P** — group menu, **T** — mark, **Y** — remove mark. They can be rebound right in the menu. The group map opens with **M**.
+
+The client and the server part must be the same version: update them together.
 
 ## Questions
 
@@ -82,6 +84,19 @@ Default keys: **P** — group menu, **T** — mark, **Y** — remove mark. They 
 <details class="ope-faq"><summary>How do I get the mod and help?</summary><p>The mod is sold at <a href="https://outpostmods.com">outpostmods.com</a>. We help with setup on <a href="https://t.me/DayZModpackBot?start=support">Telegram</a>.</p></details>
 
 ## Changelog
+
+### 0.6.6 — testing
+
+- Fixed: typing in the menu fields no longer breaks off when the menu refreshes.
+- Fixed: the map on M opens centred on the player and no longer drifts to the side.
+
+### 0.6.5 — testing
+
+- The mod's own full-screen map on M: the group, marks and points, with the group list on the left. The server can switch it off or require a paper map.
+- An arrow on the map shows which way each teammate is facing.
+- Player search and invites moved to a "Search" tab of their own.
+- Groups are stored more safely: the server keeps a backup copy.
+- The first install kit for servers: signed files, a key, an install guide and a settings reference.
 
 ### 0.6 — testing
 
