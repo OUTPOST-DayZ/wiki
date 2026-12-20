@@ -29,6 +29,7 @@ order: 0
 <a class="card" href="install/"><div class="card-k">01 · Установка</div><div class="card-t">Установка</div><div class="card-d">Как добавить мод на сервер: файлы, параметры запуска, ключи и лут.</div></a>
 <a class="card" href="mods/"><div class="card-k">02 · Каталог</div><div class="card-t">Все моды</div><div class="card-d">Отдельная страница для каждого мода: что делает, кадры из игры, установка и изменения.</div></a>
 <a class="card" href="faq/"><div class="card-k">03 · Помощь</div><div class="card-t">FAQ и проблемы</div><div class="card-d">Где лежат конфиги и логи, как обновлять, частые ошибки.</div></a>
+<a class="card" href="roadmap/"><div class="card-k">04 · Планы</div><div class="card-t">Карта пути</div><div class="card-d">Что собрано, что в работе и какие моды будут дальше.</div></a>
 </div>
 
 ## Как получить мод

@@ -29,6 +29,7 @@ World events, squads, forts and houses to build, music on cassettes. Here is wha
 <a class="card" href="install/"><div class="card-k">01 · Setup</div><div class="card-t">Installation</div><div class="card-d">Add a mod to your server: files, launch parameters, keys and loot tables.</div></a>
 <a class="card" href="mods/"><div class="card-k">02 · Catalog</div><div class="card-t">All mods</div><div class="card-d">A page per mod: what it does, shots from the game, installation and changes.</div></a>
 <a class="card" href="faq/"><div class="card-k">03 · Help</div><div class="card-t">FAQ & troubleshooting</div><div class="card-d">Where configs and logs live, updating, common errors.</div></a>
+<a class="card" href="roadmap/"><div class="card-k">04 · Plans</div><div class="card-t">Roadmap</div><div class="card-d">What is built, what is in work and which mods come next.</div></a>
 </div>
 
 ## How to get a mod
