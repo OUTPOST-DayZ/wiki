@@ -39,7 +39,7 @@
       page: "Mod page", close: "Close", stepsTitle: "Steps", stage: "Stage", none: "Nothing here with this filter.",
       after: "After the first three mods are released", nodates: "No dates: a mod comes out once it is tested in game.",
       leaf: { done: "done", todo: "to do" }, nextUp: "Next up", copy: "Copy link", copied: "Link copied", map: "Tree map",
-      view: "View", circle: "Circle", treeV: "Tree", hintCircle: "Drag to move · Ctrl + wheel to zoom · drag the ticked edge to turn · click a mod for its steps", hintCircleFull: "Drag to move · wheel to zoom · drag the ticked edge to turn · double-click to get closer",
+      view: "View", circle: "Circle", treeV: "Tree", hintCircle: "Drag to move · Ctrl + wheel to zoom · drag the ticked edge to turn · a picture shows the steps, a name the details", hintCircleFull: "Drag to move · wheel to zoom · drag the ticked edge to turn · double-click to get closer",
       more: "Details", home: "Show everything", closer: "Fly closer", rotL: "Turn left", rotR: "Turn right",
     },
     ru: {
@@ -52,7 +52,7 @@
       page: "Страница мода", close: "Закрыть", stepsTitle: "Шаги", stage: "Этап", none: "По этому фильтру ничего нет.",
       after: "После выпуска первых трёх модов", nodates: "Дат нет: мод выходит, когда проверен в игре.",
       leaf: { done: "готово", todo: "впереди" }, nextUp: "Следующий", copy: "Скопировать ссылку", copied: "Ссылка скопирована", map: "Схема дерева",
-      view: "Вид", circle: "Круг", treeV: "Дерево", hintCircle: "Тяните поле · Ctrl + колесо — масштаб · тяните за край с делениями — поворот · нажмите на мод — шаги", hintCircleFull: "Тяните поле · колесо — масштаб · край с делениями — поворот · двойной щелчок — ближе",
+      view: "Вид", circle: "Круг", treeV: "Дерево", hintCircle: "Тяните поле · Ctrl + колесо — масштаб · край с делениями — поворот · картинка мода — шаги, название — подробности", hintCircleFull: "Тяните поле · колесо — масштаб · край с делениями — поворот · двойной щелчок — ближе",
       more: "Подробнее", home: "Показать всё", closer: "Приблизить", rotL: "Повернуть влево", rotR: "Повернуть вправо",
     },
   }[lang];
@@ -345,7 +345,7 @@
   const f1 = (n) => Math.round(n * 10) / 10;
   const pol = (r, a, x0 = C, y0 = C) => [f1(x0 + r * Math.cos(a * Math.PI / 180)), f1(y0 + r * Math.sin(a * Math.PI / 180))];
   let orbit = [], geo = { mods: {}, stages: {}, all: { l: 0, t: 0, r: BOX, b: BOX } };
-  let cs = 1, tx = 0, ty = 0, gesture = null, flight = 0, coast = 0;
+  let cs = 1, tx = 0, ty = 0, gesture = null, flight = 0, coast = 0, touched = false; // touched: the reader has moved the view
   const ptrs = new Map();
   const union = (a, b) => (a ? { l: Math.min(a.l, b.l), t: Math.min(a.t, b.t), r: Math.max(a.r, b.r), b: Math.max(a.b, b.b) } : { ...b });
 
@@ -377,22 +377,18 @@
         const steps = m.steps || [], done = steps.filter((x) => x.s === "done").length, nx = nextIndex(st, m), id = esc(m.id);
         const pic = STYLE.covers && m.cover ? `<img src="${esc(coverUrl(m))}" alt="" loading="lazy" decoding="async" draggable="false">` : svg(ICON.box, 24);
         h += `<button type="button" class="rm-cn rm-cmod${selected === m.id ? " is-sel" : ""}${m.after ? " is-later" : ""}${m.cx ? " is-open" : ""}" data-st="${st.id}" data-hl="${st.id}/${id}" data-col="2" data-cx="${id}" data-cm="${id}" aria-expanded="${!!m.cx}" aria-label="${esc(name(m))}, ${esc(T.st[st.id])}${m.after ? `, ${esc(T.after)}` : ""}">${pic}</button>
-          ${steps.length ? `<button type="button" class="rm-cn rm-tog rm-ctog" data-st="${st.id}" data-cx="${id}" data-ct="${id}" data-col="2" aria-expanded="${!!m.cx}" aria-label="${esc(m.cx ? T.hide : T.show)}: ${esc(name(m))}" title="${esc(m.cx ? T.hide : T.show)}">${m.cx ? "−" : "+"}</button>` : ""}
-          <div class="rm-clabel${m.cx ? " is-open" : ""}" data-st="${st.id}" data-hl="${st.id}/${id}" data-col="2" data-cl="${id}">
-            <button type="button" class="rm-chead" data-cx="${id}" tabindex="-1" aria-hidden="true">
+          ${steps.length ? `<button type="button" class="rm-cn rm-ctog" data-st="${st.id}" data-cx="${id}" data-ct="${id}" data-col="2" aria-expanded="${!!m.cx}" aria-label="${esc(m.cx ? T.hide : T.show)}: ${esc(name(m))}" title="${esc(m.cx ? T.hide : T.show)}">${m.cx ? "−" : "+"}</button>` : ""}
+          <div class="rm-clabel${m.cx && steps.length ? " is-open" : ""}" data-st="${st.id}" data-hl="${st.id}/${id}" data-col="2" data-cl="${id}">
+            <button type="button" class="rm-chead" data-open="${id}" aria-haspopup="dialog" aria-label="${esc(name(m))}: ${esc(T.more)}">
               <b>${esc(name(m))}</b><span>${esc(L(m.desc))}</span>
               ${steps.length > 2 ? `<small>${esc(T.steps(done, steps.length))}</small>` : ""}
-              ${nx >= 0 ? `<span class="rm-cnext"><em class="rm-next">${esc(T.nextUp)}</em>${esc(L(steps[nx].t))}</span>` : ""}
             </button>
-            ${m.cx ? `${steps.length ? `<ul class="rm-csteps">${steps.map((x, i) => `<li data-s="${x.s}"${i === nx ? ' class="is-next"' : ""}>${stepIcon(x.s)}<span>${esc(L(x.t))}</span>${i === nx ? `<em class="rm-next">${esc(T.nextUp)}</em>` : `<span class="rm-sr">, ${esc(T.leaf[x.s])}</span>`}</li>`).join("")}</ul>` : ""}
-              ${m.after ? `<p class="rm-after">${esc(T.after)}</p>` : ""}
-              <div class="rm-cact"><button type="button" class="rm-btn" data-open="${id}" aria-haspopup="dialog">${esc(T.more)}</button>
-              ${m.page ? `<a class="rm-btn rm-clink" href="${esc(langRoot)}mods/${esc(m.page)}/">${esc(T.page)} →</a>` : ""}</div>` : ""}
-          </div>`;
+          </div>
+          ${m.cx ? steps.map((x, i) => `<div class="rm-leaf rm-cleaf${i === nx ? " is-next" : ""}" data-s="${x.s}" data-st="${st.id}" data-hl="${st.id}/${id}/${i}" data-lf="${id}" data-col="3">${stepIcon(x.s)}<span>${esc(L(x.t))}</span><span class="rm-sr">, ${esc(T.leaf[x.s])}</span>${i === nx ? `<em class="rm-next">${esc(T.nextUp)}</em>` : ""}</div>`).join("") : ""}`;
       });
     });
     cnodes.innerHTML = h;
-    cnodes.querySelectorAll(".rm-clabel").forEach((l) => { l.dataset.h = l.offsetHeight; l.dataset.w = l.offsetWidth; });
+    cnodes.querySelectorAll(".rm-clabel, .rm-cleaf").forEach((l) => { l.dataset.h = l.offsetHeight; l.dataset.w = l.offsetWidth; });
     place();
   }
 
@@ -447,12 +443,14 @@
         lines += `<path class="l2 s-${st.id}" data-hl="${esc(key)}" d="${l2}"/>`;
         if (STYLE.flow && st.id === "now") flow += `<path class="flow" data-hl="${esc(key)}" d="${l2}"/>`;
         at(cnodes.querySelector(`[data-cm="${CSS.escape(m.id)}"]`), mx, my);
-        const tg = cnodes.querySelector(`[data-ct="${CSS.escape(m.id)}"]`);
-        if (tg) { const out = Math.cos(ma * Math.PI / 180) >= 0 ? 1 : -1; at(tg, f1(mx + out * 33), f1(my + 33)); }
         const lab = cnodes.querySelector(`[data-cl="${CSS.escape(m.id)}"]`), cos = Math.cos(ma * Math.PI / 180), sin = Math.sin(ma * Math.PI / 180);
-        const al = Math.abs(cos) >= 0.34 ? (cos > 0 ? "r" : "l") : (sin < 0 ? "t" : "b");
+        const leaves = [...cnodes.querySelectorAll(`[data-lf="${CSS.escape(m.id)}"]`)];
+        const al = leaves.length || Math.abs(cos) >= 0.34 ? (cos >= 0 ? "r" : "l") : (sin < 0 ? "t" : "b");
         lab.dataset.al = al;
-        const L0 = { el: lab, al, id: m.id, h: +lab.dataset.h || 60, w: +lab.dataset.w || 172, x: mx + (al === "r" ? 58 : al === "l" ? -58 : 0), y: my + (al === "t" ? -56 : al === "b" ? 56 : 0) };
+        const lw = +lab.dataset.w || 172, lh = +lab.dataset.h || 60, LG = 10, BR = 58; // label size, gap between leaves, branch length
+        const leafW = leaves.reduce((w, el) => Math.max(w, +el.dataset.w || 0), 0), leafH = leaves.reduce((h, el) => h + (+el.dataset.h || 30), 0) + LG * Math.max(0, leaves.length - 1);
+        const L0 = { el: lab, al, id: m.id, lw, lh, leaves, leafH, side: cos >= 0 ? 1 : -1, h: Math.max(lh, leafH), w: lw + (leaves.length ? BR + leafW : 0),
+          x: mx + (al === "r" ? 58 : al === "l" ? -58 : 0), y: my + (al === "t" ? -56 : al === "b" ? 56 : 0), st: st.id, key };
         labs.push(L0);
         gm[m.id] = { pic: sq(mx, my, 2 * RS + 6, 2 * RS + 6), lab: L0 };
         const steps = m.steps || [], nx = nextIndex(st, m);
@@ -466,11 +464,27 @@
       });
     });
     unstack(labs, fixed);
-    let all = { l: 0, t: 0, r: BOX, b: BOX };
+    let branches = "";
+    labs.forEach((x) => { // the +/− sits on the outer edge of the label; branches run from there to each step
+      const tg = cnodes.querySelector(`[data-ct="${CSS.escape(x.id)}"]`);
+      const ex = x.al === "r" ? x.x + x.lw : x.al === "l" ? x.x - x.lw : x.x + x.side * x.lw / 2;
+      const ey = x.al === "t" ? x.y - x.lh / 2 : x.al === "b" ? x.y + x.lh / 2 : x.y;
+      if (tg) at(tg, f1(ex), f1(ey));
+      let yy = x.y - x.leafH / 2;
+      x.leaves.forEach((el) => {
+        const h = +el.dataset.h || 30, ly = yy + h / 2, lx = ex + x.side * 58;
+        el.dataset.al = x.side > 0 ? "r" : "l";
+        at(el, f1(lx), f1(ly));
+        const dx = 30 * x.side;
+        branches += `<path class="l3 s-${x.st}${el.dataset.s === "todo" ? " todo" : ""}" data-hl="${el.dataset.hl}" d="M${f1(ex)} ${f1(ey)}C${f1(ex + dx)} ${f1(ey)} ${f1(lx - dx)} ${f1(ly)} ${f1(lx)} ${f1(ly)}"/>`;
+        yy += h + 10;
+      });
+    });
+    let all = { l: C - 110, t: C - 110, r: C + 110, b: C + 110 }; // everything drawn, without the empty ring of the dial
     Object.keys(gm).forEach((id) => { gm[id].box = union(gm[id].pic, box(gm[id].lab)); all = union(all, gm[id].box); });
-    Object.keys(gs).forEach((id) => { gs[id].box = gs[id].mods.reduce((b, mid) => union(b, gm[mid].box), gs[id].box); });
+    Object.keys(gs).forEach((id) => { all = union(all, gs[id].box); gs[id].box = gs[id].mods.reduce((b, mid) => union(b, gm[mid].box), gs[id].box); });
     geo = { mods: gm, stages: gs, all };
-    clinks.innerHTML = deco + lines + flow + segs;
+    clinks.innerHTML = deco + lines + flow + branches + segs;
   }
 
   // ---- moving and zooming the circle
@@ -498,12 +512,12 @@
   }
   const showAll = (animate) => fitRect(geo.all, fitScale(), animate, 4);
   function zoomBy(f, px, py) {
-    flight++;
+    flight++; touched = true;
     const k = fitScale(), ns = Math.min(k * 4, Math.max(k * 0.4, cs * f));
     tx = px - (px - tx) * (ns / cs); ty = py - (py - ty) * (ns / cs); cs = ns; cApply();
   }
   function focusMod(id) { const g = geo.mods[id]; if (g) fitRect(g.box, fitScale() * 1.6, true, 40); }
-  function focusStage(id) { const g = geo.stages[id]; if (g) fitRect(g.box, fitScale() * 1.5, true, 30); }
+  function focusStage(id) { touched = true; const g = geo.stages[id]; if (g) fitRect(g.box, fitScale() * 1.5, true, 30); }
   function spinTo(target) { // turn smoothly
     if (reduced) { rot = target; place(); return; }
     cancelAnimationFrame(coast);
@@ -514,7 +528,7 @@
   function toggleCard(id, open) {
     const f = findMod(id);
     if (!f) return;
-    f.m.cx = open === undefined ? !f.m.cx : open;
+    f.m.cx = open === undefined ? !f.m.cx : open; touched = true;
     render();
     if (f.m.cx) focusMod(id);
     requestAnimationFrame(() => { const el = cnodes.querySelector(`[data-ct="${CSS.escape(id)}"]`) || cnodes.querySelector(`.rm-cmod[data-cx="${CSS.escape(id)}"]`); if (el) el.focus({ preventScroll: true }); });
@@ -535,7 +549,7 @@
   }
   circ.addEventListener("pointerdown", (e) => {
     if (e.pointerType === "mouse" && e.button !== 0) return;
-    flight++; cancelAnimationFrame(coast);
+    flight++; cancelAnimationFrame(coast); touched = true;
     ptrs.set(e.pointerId, local(e));
     const [bx, by] = boardAt(e);
     pending = { id: e.pointerId, cx: e.clientX, cy: e.clientY, turn: e.shiftKey || onDial(e), a0: Math.atan2(by - C, bx - C) };
@@ -810,6 +824,6 @@
 
   layout();
   render();
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (circleOn()) { render(); return; } drawLinks(); if (!vertical) center(); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (circleOn()) { if (!touched) placed = false; render(); return; } drawLinks(); if (!vertical) center(); });
   setTimeout(fromHash, 120);
 })();
