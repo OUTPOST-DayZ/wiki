@@ -8,7 +8,11 @@ order: 5
 
 Что готово, чем мы заняты сейчас и что будет дальше. Дат нет: мод выходит, когда проверен в игре. Обновлено 20 декабря 2026.
 
-<p style="text-align:center"><img src="{{root}}img/roadmap/roadmap-ru.jpg" alt="Карта пути OUTPOST: четыре собранных мода, шаги CabinCraft, затем TapeDeck и новые моды" width="1080" height="4050" style="width:100%;max-width:680px;height:auto;border-radius:14px;border:1px solid var(--border)"></p>
+Нажмите на мод, чтобы открыть подробности, и на «+», чтобы раскрыть шаги. Ниже то же самое списком.
+
+<link rel="stylesheet" href="{{root}}tools/roadmap/roadmap.css">
+<div class="rm" data-roadmap><noscript><p>Включите JavaScript, чтобы увидеть дерево. Ниже то же самое списком.</p></noscript></div>
+<script src="{{root}}tools/roadmap/roadmap.js" defer></script>
 
 ## Собрано
 

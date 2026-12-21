@@ -8,7 +8,11 @@ order: 5
 
 What is ready, what we are working on and what comes next. There are no dates: a mod comes out once it is tested in game. Updated 20 December 2026.
 
-<p style="text-align:center"><img src="{{root}}img/roadmap/roadmap.jpg" alt="OUTPOST roadmap: four built mods, the CabinCraft steps, then TapeDeck and new mods" width="1080" height="4050" style="width:100%;max-width:680px;height:auto;border-radius:14px;border:1px solid var(--border)"></p>
+Click a mod to see its details, and «+» to show its steps. The same is listed in words below.
+
+<link rel="stylesheet" href="{{root}}tools/roadmap/roadmap.css">
+<div class="rm" data-roadmap><noscript><p>Turn on JavaScript to see the tree. The same is listed in words below.</p></noscript></div>
+<script src="{{root}}tools/roadmap/roadmap.js" defer></script>
 
 ## Built
 
