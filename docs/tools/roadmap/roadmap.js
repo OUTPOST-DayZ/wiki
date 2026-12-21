@@ -39,6 +39,7 @@
       page: "Mod page", close: "Close", stepsTitle: "Steps", stage: "Stage", none: "Nothing here with this filter.",
       after: "After the first three mods are released", nodates: "No dates: a mod comes out once it is tested in game.",
       leaf: { done: "done", todo: "to do" }, nextUp: "Next up", copy: "Copy link", copied: "Link copied", map: "Tree map",
+      view: "View", circle: "Circle", treeV: "Tree", hintCircle: "Drag the circle to turn it · click a mod for details", turn: "Turn back",
     },
     ru: {
       eyebrow: "Карта пути", updated: "Обновлено", st: { done: "Собрано", now: "В работе", next: "В планах", hold: "На паузе" },
@@ -50,6 +51,7 @@
       page: "Страница мода", close: "Закрыть", stepsTitle: "Шаги", stage: "Этап", none: "По этому фильтру ничего нет.",
       after: "После выпуска первых трёх модов", nodates: "Дат нет: мод выходит, когда проверен в игре.",
       leaf: { done: "готово", todo: "впереди" }, nextUp: "Следующий", copy: "Скопировать ссылку", copied: "Ссылка скопирована", map: "Схема дерева",
+      view: "Вид", circle: "Круг", treeV: "Дерево", hintCircle: "Тяните круг, чтобы повернуть · нажмите на мод — подробности", turn: "Вернуть",
     },
   }[lang];
 
@@ -104,7 +106,10 @@
   const coverUrl = (m) => `${coverRoot}covers/${m.cover}.jpg`;
 
   // ---------------------------------------------------------------- state
-  let filter = "all", scale = 1, panX = 0, panY = 0, placed = false, vertical = false, selected = null;
+  let filter = "all", scale = 1, panX = 0, panY = 0, placed = false, vertical = false, selected = null, rot = 0;
+  let mode = "circle";
+  try { mode = localStorage.getItem("rm-mode") === "tree" ? "tree" : "circle"; } catch (e) { /* private mode */ }
+  const circleOn = () => mode === "circle" && !vertical;
 
   ["covers", "icons", "highlight", "flow", "topo", "banner", "ring"].forEach((k) => host.classList.toggle(`rmx-${k}`, STYLE[k]));
   host.innerHTML = `
@@ -113,6 +118,10 @@
         ${["all", "done", "now", "next", "hold"].map((k) => `<button type="button" data-filter="${k}" aria-pressed="${k === "all"}">${k !== "all" ? `<i class="rm-dot" data-st="${k}"></i>` : ""}${esc(k === "all" ? T.all : T.st[k])}</button>`).join("")}
       </div>
       <div class="rm-actions">
+        <div class="rm-modes" role="group" aria-label="${esc(T.view)}">
+          <button type="button" data-mode="circle" aria-pressed="false">${svg('<circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="9" stroke-dasharray="3 3"/>', 15)}${esc(T.circle)}</button>
+          <button type="button" data-mode="tree" aria-pressed="false">${svg('<path d="M4 5h6M4 12h4M4 19h6M10 5v14M14 8h6M14 16h6M10 8h4M10 16h4"/>', 15)}${esc(T.treeV)}</button>
+        </div>
         <button type="button" class="rm-btn" data-act="expand">${esc(T.expand)}</button>
         <button type="button" class="rm-btn" data-act="collapse">${esc(T.collapse)}</button>
         <button type="button" class="rm-btn rm-icon" data-act="full" aria-label="${esc(T.full)}" title="${esc(T.full)}">
@@ -122,6 +131,7 @@
     </div>
     <div class="rm-view" tabindex="-1">
       <div class="rm-stage"><div class="rm-coords" aria-hidden="true"></div><svg class="rm-links" aria-hidden="true"></svg><div class="rm-tree"></div></div>
+      <div class="rm-circ"><div class="rm-cin"><svg class="rm-links rm-clinks" viewBox="0 0 1100 1100" width="1100" height="1100" aria-hidden="true"></svg><div class="rm-cnodes"></div></div></div>
       ${STYLE.minimap ? `<div class="rm-mini" role="img" aria-label="${esc(T.map)}"><svg></svg></div>` : ""}
     </div>
     <div class="rm-foot">
@@ -187,6 +197,11 @@
   }
 
   function render() {
+    host.classList.toggle("is-circle", circleOn());
+    host.querySelectorAll("[data-mode]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.mode === mode)));
+    host.querySelector(".rm-hint").textContent = circleOn() ? T.hintCircle : host.classList.contains("is-full") ? T.hintFull : T.hint;
+    if (circleOn()) { tree.innerHTML = ""; links.innerHTML = ""; coords.innerHTML = ""; renderCircle(); apply(); return; }
+    cnodes.innerHTML = ""; clinks.innerHTML = ""; orbit = [];
     const c = counts();
     const stages = DATA.stages.filter((st) => filter === "all" || st.id === filter);
     tree.innerHTML = `<div class="rm-rootrow">
@@ -212,6 +227,7 @@
 
   // branches in stage units: the trunk runs down from the root, curves fan out to mods and steps
   function drawLinks() {
+    if (circleOn()) return;
     if (vertical) { links.innerHTML = ""; coords.innerHTML = ""; return; }
     const base = stage.getBoundingClientRect();
     const port = (el, side) => {
@@ -299,18 +315,165 @@
       n.classList.toggle("is-hl", chain.has(k) || k.startsWith(`${key}/`));
     });
   }
-  tree.addEventListener("pointerover", (e) => {
-    const n = e.target.closest(".rm-mod, .rm-stagenode");
+  const HL = ".rm-mod, .rm-stagenode, .rm-cmod, .rm-clabel, .rm-cstage";
+  view.addEventListener("pointerover", (e) => {
+    if (spin) return;
+    const n = e.target.closest(HL);
     highlight(n && !vertical ? n.dataset.hl : null);
   });
-  tree.addEventListener("pointerleave", () => highlight(null));
-  tree.addEventListener("focusin", (e) => { const n = e.target.closest(".rm-mod, .rm-stagenode"); if (n && !vertical) highlight(n.dataset.hl); });
-  tree.addEventListener("focusout", () => highlight(null));
+  view.addEventListener("pointerleave", () => highlight(null));
+  view.addEventListener("focusin", (e) => { const n = e.target.closest(HL); if (n && !vertical) highlight(n.dataset.hl); });
+  view.addEventListener("focusout", () => highlight(null));
+
+  // ---------------------------------------------------------------- circle: everything around OUTPOST
+  // A 1100×1100 board scaled to fit: OUTPOST in the middle, stages on the inner orbit, mods on the outer one.
+  // Each mod's steps are the segments around its picture. Drag to turn the circle; labels stay upright.
+  const circ = host.querySelector(".rm-circ"), cin = host.querySelector(".rm-cin");
+  const clinks = host.querySelector(".rm-clinks"), cnodes = host.querySelector(".rm-cnodes");
+  const BOX = 1100, C = BOX / 2, R1 = 190, R2 = 318, RS = 43;
+  const f1 = (n) => Math.round(n * 10) / 10;
+  const pol = (r, a, cx = C, cy = C) => [f1(cx + r * Math.cos(a * Math.PI / 180)), f1(cy + r * Math.sin(a * Math.PI / 180))];
+  let orbit = [], spin = null;
+
+  function circleLayout(stages) { // angles in degrees from the top, clockwise; the mod with many steps gets more room
+    const gap = stages.length > 1 ? 0.8 : 0, w = (m) => (m.steps && m.steps.length > 2 ? 1.6 : 1);
+    const total = stages.reduce((s, st) => s + st.mods.reduce((x, m) => x + w(m), 0) + gap, 0) || 1;
+    const unit = 360 / total;
+    let u = 0;
+    return stages.map((st) => {
+      const mods = st.mods.map((m) => { const a = (u + w(m) / 2) * unit; u += w(m); return { m, a }; });
+      u += gap;
+      return { st, a: mods.reduce((s, x) => s + x.a, 0) / mods.length, mods };
+    });
+  }
+
+  function renderCircle() {
+    orbit = circleLayout(DATA.stages.filter((st) => filter === "all" || st.id === filter));
+    const room = isFull() ? view.clientHeight - 8 : Math.max(540, window.innerHeight - 150);
+    const size = Math.floor(Math.min(view.clientWidth, room));
+    circ.style.width = `${size}px`; circ.style.height = `${size}px`;
+    cin.style.transform = `scale(${size / BOX})`;
+    let h = `<div class="rm-cn rm-core" data-hl="root" data-col="0">
+      ${STYLE.banner ? `<img class="rm-logo" src="${esc(siteRoot)}logo.svg" alt="" width="54" height="54">` : ""}
+      <span class="rm-eyebrow">${esc(T.eyebrow)}</span><b class="rm-rt">OUTPOST</b><small>${esc(T.updated)}: ${esc(L(DATA.updated))}</small></div>`;
+    orbit.forEach(({ st, mods }) => {
+      h += `<div class="rm-cn rm-cstage" data-st="${st.id}" data-hl="${st.id}" data-col="1">
+        ${STYLE.icons ? `<span class="rm-sicon">${svg(ICON[st.id], 18)}</span>` : `<i class="rm-dot" data-st="${st.id}"></i>`}
+        <span><b>${esc(L(st.title))}</b><small>${esc(T.mods(st.mods.length))}</small></span></div>`;
+      mods.forEach(({ m }) => {
+        const steps = m.steps || [], done = steps.filter((x) => x.s === "done").length, nx = nextIndex(st, m);
+        const pic = STYLE.covers && m.cover ? `<img src="${esc(coverUrl(m))}" alt="" loading="lazy" decoding="async">` : svg(ICON.box, 24);
+        h += `<button type="button" class="rm-cn rm-cmod${selected === m.id ? " is-sel" : ""}${m.after ? " is-later" : ""}" data-st="${st.id}" data-hl="${st.id}/${esc(m.id)}" data-col="2" data-open="${esc(m.id)}" data-cm="${esc(m.id)}" aria-haspopup="dialog" aria-label="${esc(name(m))}, ${esc(T.st[st.id])}${m.after ? `, ${esc(T.after)}` : ""}" title="${m.after ? esc(T.after) : ""}">${pic}</button>
+          <button type="button" class="rm-clabel" tabindex="-1" data-st="${st.id}" data-hl="${st.id}/${esc(m.id)}" data-col="2" data-open="${esc(m.id)}" data-cl="${esc(m.id)}" aria-hidden="true">
+            <b>${esc(name(m))}</b><span>${esc(L(m.desc))}</span>
+            ${steps.length > 2 ? `<small>${esc(T.steps(done, steps.length))}</small>` : ""}
+            ${nx >= 0 ? `<span class="rm-cnext"><em class="rm-next">${esc(T.nextUp)}</em>${esc(L(steps[nx].t))}</span>` : ""}
+          </button>`;
+      });
+    });
+    cnodes.innerHTML = h;
+    cnodes.querySelectorAll(".rm-clabel").forEach((l) => { l.dataset.h = l.offsetHeight; });
+    place();
+  }
+
+  // labels only move up or down: each one that sits on another label or on a picture is nudged away until nothing touches
+  const LW = 172;
+  function box(x) {
+    const left = x.al === "r" ? x.x : x.al === "l" ? x.x - LW : x.x - LW / 2;
+    const top = x.al === "t" ? x.y - x.h : x.al === "b" ? x.y : x.y - x.h / 2;
+    return { l: left, r: left + LW, t: top, b: top + x.h };
+  }
+  function unstack(labs, fixed) {
+    const hit = (a, b, pad) => Math.min(a.r, b.r) - Math.max(a.l, b.l) > 0 && Math.min(a.b, b.b) - Math.max(a.t, b.t) > -pad;
+    for (let n = 0; n < 40; n++) {
+      let moved = false;
+      labs.forEach((a, i) => {
+        const A = box(a), cy = (A.t + A.b) / 2;
+        const others = labs.filter((_, k) => k !== i).map((x) => [box(x), 0.5]).concat(fixed.map((B) => [B, 1]));
+        others.forEach(([B, part]) => { // another label gives way half the distance, a picture or a stage does not move
+          if (!hit(A, B, 8)) return;
+          const down = cy >= (B.t + B.b) / 2, shift = (down ? B.b + 8 - A.t : B.t - 8 - A.b) * part;
+          a.y += shift; A.t += shift; A.b += shift; moved = true;
+        });
+        const lo = box(a); // stay on the board
+        if (lo.t < 6) a.y += 6 - lo.t; if (lo.b > BOX - 6) a.y -= lo.b - (BOX - 6);
+      });
+      if (!moved) break;
+    }
+    labs.forEach((x) => { x.el.style.left = `${x.x}px`; x.el.style.top = `${f1(x.y)}px`; });
+  }
+
+  function place() { // positions for the current turn of the circle
+    if (!circleOn()) return;
+    const base = -90 + rot, Rm = (R1 + R2) / 2;
+    const at = (el, x, y) => { el.style.left = `${x}px`; el.style.top = `${y}px`; };
+    let deco = `<g class="rm-orbits"><circle cx="${C}" cy="${C}" r="${R1}"/><circle cx="${C}" cy="${C}" r="${R2}"/></g>`;
+    if (STYLE.topo) { // a compass dial on the edge that turns with the circle
+      let t = "";
+      for (let d = 0; d < 360; d += 6) { const [x1, y1] = pol(d % 30 ? 538 : 530, base + d), [x2, y2] = pol(546, base + d); t += `M${x1} ${y1}L${x2} ${y2}`; }
+      const [nx1, ny1] = pol(522, base), [nx2, ny2] = pol(512, base - 1.6), [nx3, ny3] = pol(512, base + 1.6);
+      deco += `<path class="ticks" d="${t}"/><path class="north" d="M${nx1} ${ny1}L${nx2} ${ny2}L${nx3} ${ny3}Z"/>`;
+    }
+    let lines = "", flow = "", segs = "";
+    const labs = [], fixed = [], sq = (x, y, w, h) => fixed.push({ l: x - w / 2, r: x + w / 2, t: y - h / 2, b: y + h / 2 });
+    at(cnodes.querySelector(".rm-core"), C, C);
+    orbit.forEach(({ st, a, mods }) => {
+      const sa = base + a, [sx, sy] = pol(R1, sa);
+      const sn = cnodes.querySelector(`.rm-cstage[data-st="${st.id}"]`);
+      at(sn, sx, sy); sq(sx, sy, sn.offsetWidth, sn.offsetHeight);
+      const l1 = `M${C} ${C}L${sx} ${sy}`;
+      lines += `<path class="l1 s-${st.id}" data-hl="${st.id}" d="${l1}"/>`;
+      if (STYLE.flow && st.id === "now") flow += `<path class="flow" data-hl="${st.id}" d="${l1}"/>`;
+      mods.forEach(({ m, a: a0 }) => {
+        const ma = base + a0, [mx, my] = pol(R2, ma), [c1x, c1y] = pol(Rm, sa), [c2x, c2y] = pol(Rm, ma);
+        const key = `${st.id}/${m.id}`, l2 = `M${sx} ${sy}C${c1x} ${c1y} ${c2x} ${c2y} ${mx} ${my}`;
+        lines += `<path class="l2 s-${st.id}" data-hl="${esc(key)}" d="${l2}"/>`;
+        if (STYLE.flow && st.id === "now") flow += `<path class="flow" data-hl="${esc(key)}" d="${l2}"/>`;
+        at(cnodes.querySelector(`[data-cm="${CSS.escape(m.id)}"]`), mx, my); sq(mx, my, 2 * RS + 6, 2 * RS + 6);
+        const lab = cnodes.querySelector(`[data-cl="${CSS.escape(m.id)}"]`), cos = Math.cos(ma * Math.PI / 180), sin = Math.sin(ma * Math.PI / 180);
+        const al = Math.abs(cos) >= 0.34 ? (cos > 0 ? "r" : "l") : (sin < 0 ? "t" : "b");
+        lab.dataset.al = al;
+        labs.push({ el: lab, al, h: +lab.dataset.h || 60, x: mx + (al === "r" ? 58 : al === "l" ? -58 : 0), y: my + (al === "t" ? -56 : al === "b" ? 56 : 0) });
+        const steps = m.steps || [], nx = nextIndex(st, m);
+        if (!steps.length) { segs += `<circle class="seg none" cx="${mx}" cy="${my}" r="${RS}"/>`; return; }
+        const span = 360 / steps.length, gap = steps.length > 1 ? Math.min(12, span * 0.3) : 0;
+        steps.forEach((x, i) => { // one segment per step, clockwise from the top of the picture
+          const a1 = -90 + i * span + gap / 2, a2 = a1 + span - gap;
+          const [x1, y1] = pol(RS, a1, mx, my), [x2, y2] = pol(RS, a2, mx, my);
+          segs += `<path class="seg ${x.s}${i === nx ? " next" : ""} s-${st.id}" data-hl="${esc(key)}/${i}" d="M${x1} ${y1}A${RS} ${RS} 0 ${a2 - a1 > 180 ? 1 : 0} 1 ${x2} ${y2}"><title>${esc(L(x.t))}: ${esc(i === nx ? T.nextUp : T.leaf[x.s])}</title></path>`;
+        });
+      });
+    });
+    unstack(labs, fixed);
+    clinks.innerHTML = deco + lines + flow + segs;
+  }
+
+  function spinTo(target) { // turn back smoothly
+    if (reduced) { rot = target; place(); return; }
+    const from = rot, d = target - from, t0 = performance.now();
+    const step = (t) => { const p = Math.min(1, (t - t0) / 500), e = 1 - Math.pow(1 - p, 3); rot = from + d * e; place(); if (p < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  }
+  circ.addEventListener("pointerdown", (e) => {
+    if (e.button !== 0 || e.target.closest("button")) return;
+    const r = circ.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+    spin = { cx, cy, a0: Math.atan2(e.clientY - cy, e.clientX - cx), rot0: rot, id: e.pointerId };
+    circ.setPointerCapture(e.pointerId); view.classList.add("is-drag"); highlight(null);
+  });
+  circ.addEventListener("pointermove", (e) => {
+    if (!spin || e.pointerId !== spin.id) return;
+    rot = spin.rot0 + (Math.atan2(e.clientY - spin.cy, e.clientX - spin.cx) - spin.a0) * 180 / Math.PI;
+    place();
+  });
+  const endSpin = () => { spin = null; view.classList.remove("is-drag"); };
+  circ.addEventListener("pointerup", endSpin);
+  circ.addEventListener("pointercancel", endSpin);
 
   // ---------------------------------------------------------------- pan & zoom
   const pct = host.querySelector(".rm-pct");
   const isFull = () => host.classList.contains("is-full");
   function apply() {
+    if (circleOn()) { stage.style.transform = ""; view.style.height = ""; pct.textContent = "100%"; return; }
     if (!vertical && !isFull()) panY = 0; // on the page the canvas grows with the tree, the page scrolls
     stage.style.transform = vertical ? "" : `translate(${panX}px, ${panY}px) scale(${scale})`;
     view.style.height = vertical || isFull() ? "" : `${Math.ceil(stage.offsetHeight * scale)}px`;
@@ -344,7 +507,7 @@
 
   let drag = null;
   view.addEventListener("pointerdown", (e) => {
-    if (vertical || e.button !== 0 || e.target.closest("button, a, .rm-mini")) return;
+    if (vertical || circleOn() || e.button !== 0 || e.target.closest("button, a, .rm-mini")) return;
     drag = { x: e.clientX - panX, y: e.clientY - panY, id: e.pointerId };
     view.setPointerCapture(e.pointerId);
     view.classList.add("is-drag");
@@ -359,12 +522,14 @@
   view.addEventListener("wheel", (e) => {
     if (vertical || !(e.ctrlKey || e.metaKey)) return; // plain wheel scrolls the page
     e.preventDefault();
+    if (circleOn()) { rot += e.deltaY < 0 ? -8 : 8; place(); return; }
     const r = view.getBoundingClientRect();
     zoomAt(scale * (e.deltaY < 0 ? 1.1 : 1 / 1.1), e.clientX - r.left, e.clientY - r.top);
   }, { passive: false });
   view.addEventListener("keydown", (e) => {
     if (vertical) return;
     const step = 60, k = { ArrowLeft: [step, 0], ArrowRight: [-step, 0], ArrowUp: [0, step], ArrowDown: [0, -step] }[e.key];
+    if (k && e.target === view && circleOn()) { if (k[0]) { e.preventDefault(); rot += k[0] > 0 ? -10 : 10; place(); } return; }
     if (k && e.target === view) { e.preventDefault(); panX += k[0]; panY += k[1]; apply(); }
   });
 
@@ -404,7 +569,7 @@
       </div>`;
     drawer.hidden = false; scrim.hidden = false;
     host.classList.add("has-drawer");
-    tree.querySelectorAll(".rm-mod").forEach((n) => n.classList.toggle("is-sel", n.querySelector(`[data-open="${CSS.escape(id)}"]`) !== null));
+    host.querySelectorAll(".rm-mod, .rm-cmod").forEach((n) => n.classList.toggle("is-sel", (n.dataset.open || n.querySelector("[data-open]").dataset.open) === id));
     if (STYLE.deeplink && location.hash !== `#${id}`) history.replaceState(null, "", `#${id}`);
     drawer.querySelector(".rm-x").focus();
   }
@@ -412,7 +577,7 @@
     if (drawer.hidden) return;
     drawer.hidden = true; scrim.hidden = true;
     host.classList.remove("has-drawer");
-    tree.querySelectorAll(".rm-mod.is-sel").forEach((n) => n.classList.remove("is-sel"));
+    host.querySelectorAll(".rm-mod.is-sel, .rm-cmod.is-sel").forEach((n) => n.classList.remove("is-sel"));
     if (STYLE.deeplink && selected && location.hash === `#${selected}`) history.replaceState(null, "", location.pathname + location.search);
     selected = null;
     if (opener && document.contains(opener)) opener.focus();
@@ -436,6 +601,10 @@
       host.querySelectorAll("[data-filter]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
       closeDrawer(); placed = false; render(); return;
     }
+    if (b.dataset.mode) {
+      mode = b.dataset.mode; try { localStorage.setItem("rm-mode", mode); } catch (err) { /* private mode */ }
+      closeDrawer(); placed = false; render(); return;
+    }
     if (b.dataset.open) { openDrawer(b.dataset.open, b); return; }
     if (b.dataset.tog) { const f = findMod(b.dataset.tog); f.m.open = !f.m.open; render(); refocus(`[data-tog="${CSS.escape(b.dataset.tog)}"]`); return; }
     if (b.dataset.stog) { const st = DATA.stages.find((x) => x.id === b.dataset.stog); st.open = !st.open; render(); refocus(`[data-stog="${st.id}"]`); return; }
@@ -445,7 +614,7 @@
     else if (act === "in") { const r = view.getBoundingClientRect(); zoomAt(scale * 1.15, r.width / 2, r.height / 2); }
     else if (act === "out") { const r = view.getBoundingClientRect(); zoomAt(scale / 1.15, r.width / 2, r.height / 2); }
     else if (act === "fit") fit();
-    else if (act === "center") center();
+    else if (act === "center") { if (circleOn()) spinTo(0); else center(); }
     else if (act === "full") setFull(!host.classList.contains("is-full"));
     else if (act === "close") closeDrawer();
     else if (act === "copy") {
@@ -468,13 +637,15 @@
   let rz;
   new ResizeObserver(() => { clearTimeout(rz); rz = setTimeout(() => { const was = vertical; layout(); if (was !== vertical) placed = false; render(); }, 80); }).observe(host);
 
+  window.addEventListener("resize", () => { if (circleOn()) { clearTimeout(rz); rz = setTimeout(render, 80); } });
+
   // a mod named in the address (#cabincraft) opens on load
   function fromHash() {
     if (!STYLE.deeplink) return;
     const id = decodeURIComponent(location.hash.slice(1));
     if (id && findMod(id) && selected !== id) {
       host.scrollIntoView({ block: "start" });
-      requestAnimationFrame(() => openDrawer(id, tree.querySelector(`[data-open="${CSS.escape(id)}"]`)));
+      requestAnimationFrame(() => openDrawer(id, view.querySelector(`[data-open="${CSS.escape(id)}"]`)));
     }
   }
   window.addEventListener("hashchange", fromHash);
@@ -493,6 +664,6 @@
 
   layout();
   render();
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { drawLinks(); if (!vertical) center(); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (circleOn()) { render(); return; } drawLinks(); if (!vertical) center(); });
   setTimeout(fromHash, 120);
 })();

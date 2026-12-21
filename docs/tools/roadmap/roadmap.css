@@ -250,3 +250,79 @@ html.rm-lock { overflow: hidden; }
 
 @media (prefers-reduced-motion: reduce) { .rm-links path.flow { animation: none; } .rm-cover img { transition: none; } }
 .rm.is-v .rm-cover.is-empty { height: 56px; }
+
+/* ===================================================== circle view: everything around OUTPOST */
+.rm-modes { display: flex; gap: 2px; padding: 3px; border: 1px solid var(--border); border-radius: 10px; background: var(--bg); }
+.rm-modes button { display: inline-flex; align-items: center; gap: 6px; min-height: 26px; padding: 0 10px; border: 0; border-radius: 7px; background: transparent; color: var(--text-2); font-size: 13px; font-weight: 500; cursor: pointer; transition-property: background-color, color; transition-duration: .15s; }
+.rm-modes button:hover { color: var(--text); }
+.rm-modes button[aria-pressed="true"] { background: var(--surface-2); color: var(--text); box-shadow: inset 0 0 0 1px var(--border-2); }
+.rm.is-v .rm-modes { display: none; }
+.rm.is-circle [data-act="expand"], .rm.is-circle [data-act="collapse"], .rm.is-circle .rm-zoom > :not([data-act="center"]) { display: none; }
+.rm.is-full.is-circle .rm-mini { display: none; }
+
+.rm-circ { display: none; position: relative; margin: 0 auto; }
+.rm.is-circle .rm-circ { display: block; }
+.rm.is-circle .rm-stage { display: none; }
+.rm.is-full.is-circle .rm-view { display: grid; place-items: center; }
+.rm-cin { position: absolute; top: 0; left: 0; width: 1100px; height: 1100px; transform-origin: 0 0; }
+.rm-cnodes { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+.rm-cnodes > * { pointer-events: auto; }
+.rm-cn { position: absolute; translate: -50% -50%; }
+.rm-cnodes [data-hl] { transition-property: opacity, transform, box-shadow; transition-duration: .18s; }
+.rm.has-hl .rm-cnodes [data-hl]:not(.is-hl) { opacity: .28; }
+
+.rm-core { display: grid; justify-items: center; align-content: center; gap: 5px; width: 196px; height: 196px; border: 1px solid var(--border-2); border-radius: 50%; text-align: center;
+  background: radial-gradient(circle at 50% 30%, #1e1e23, #121215 72%); box-shadow: 0 0 0 12px rgba(255,255,255,.025), 0 24px 60px rgba(0,0,0,.5); }
+.rm-core .rm-logo { width: 54px; height: 54px; margin-bottom: 2px; }
+.rm-core .rm-rt { font: 700 26px/1 var(--display); }
+.rm-core small { max-width: 150px; color: var(--muted); font-size: 12px; line-height: 1.3; }
+.rm.rmx-banner .rm-core { border-color: rgba(255,79,31,.5);
+  background: radial-gradient(circle at 30% 18%, rgba(255,90,34,.34), transparent 62%), radial-gradient(circle at 50% 55%, #1b1514, #121215 75%);
+  box-shadow: 0 0 0 12px rgba(255,79,31,.06), 0 0 80px -10px rgba(255,79,31,.35), 0 24px 60px rgba(0,0,0,.5); }
+
+.rm-cstage { display: flex; align-items: center; gap: 10px; padding: 9px 15px 9px 10px; border: 1px solid color-mix(in srgb, var(--c) 45%, var(--border)); border-radius: 14px; background: var(--surface); box-shadow: 0 8px 24px rgba(0,0,0,.4); white-space: nowrap; }
+.rm-cstage > span:last-child { display: grid; gap: 2px; }
+.rm-cstage b { font: 700 17px/1.1 var(--display); }
+.rm-cstage small { color: var(--muted); font-size: 13px; }
+
+.rm-cmod { display: grid; place-items: center; width: 72px; height: 72px; padding: 0; border: 2px solid var(--c); border-radius: 50%; overflow: hidden; cursor: pointer;
+  background: color-mix(in srgb, var(--c) 10%, var(--surface-2)); color: color-mix(in srgb, var(--c) 70%, var(--muted)); box-shadow: 0 8px 22px rgba(0,0,0,.45); }
+.rm-cmod img { display: block; width: 100%; height: 100%; object-fit: cover; border: 0; border-radius: 0; }
+.rm-cmod:hover { transform: scale(1.08); }
+.rm-cmod.is-sel { box-shadow: 0 0 0 6px rgba(255,79,31,.35); }
+.rm-clabel { position: absolute; display: grid; gap: 4px; width: 172px; padding: 0; border: 0; background: none; text-align: left; cursor: pointer; }
+.rm-clabel b { color: var(--text); font-size: 20.5px; line-height: 1.15; transition: color .15s; }
+.rm-clabel:hover b { color: var(--accent); }
+.rm-clabel > span { color: var(--text-2); font-size: 15.5px; line-height: 1.3; }
+.rm-clabel small { color: var(--muted); font-size: 14px; }
+.rm-clabel .rm-after { font-size: 13.5px; }
+.rm-cnext { color: var(--text); font-size: 15px; line-height: 1.35; }
+.rm-cnext .rm-next { margin: 0 6px 0 0; font-size: 11px; }
+.rm-clabel[data-al="r"] { translate: 0 -50%; }
+.rm-clabel[data-al="l"] { translate: -100% -50%; justify-items: end; text-align: right; }
+.rm-clabel[data-al="t"] { translate: -50% -100%; justify-items: center; text-align: center; }
+.rm-clabel[data-al="b"] { translate: -50% 0; justify-items: center; text-align: center; }
+
+.rm-clinks .rm-orbits circle { fill: none; stroke: rgba(255,255,255,.09); stroke-width: 1.5; stroke-dasharray: 2 12; }
+.rm.rmx-flow .rm-clinks .rm-orbits circle { animation: rm-orbit 30s linear infinite; }
+.rm.rmx-flow .rm-clinks .rm-orbits circle + circle { animation-duration: 50s; animation-direction: reverse; }
+@keyframes rm-orbit { to { stroke-dashoffset: -280; } }
+.rm-clinks path.ticks { stroke: rgba(255,255,255,.16); stroke-width: 1.2; stroke-opacity: 1; }
+.rm-clinks path.north { fill: var(--accent); stroke: none; }
+.rm-clinks .l1 { stroke-width: 3; }
+.rm-clinks .l2 { stroke-width: 2.2; }
+.rm-clinks .seg { fill: none; stroke-width: 5; stroke-linecap: round; stroke-opacity: 1; pointer-events: stroke; cursor: help; }
+.rm-clinks .seg.done { stroke: var(--c); }
+.rm-clinks .seg.todo { stroke: rgba(255,255,255,.17); }
+.rm-clinks .seg.next { stroke: var(--accent); animation: rm-pulse 1.6s ease-in-out infinite; }
+@keyframes rm-pulse { 50% { stroke-opacity: .35; } }
+.rm-clinks circle.seg.none { stroke: rgba(255,255,255,.13); stroke-width: 1.5; stroke-dasharray: 3 6; cursor: default; }
+
+.rm-pre .rm-circ { opacity: 0; }
+.rm-grow.is-circle .rm-links { animation-name: rm-reveal-c; }
+@keyframes rm-reveal-c { from { clip-path: circle(0 at 50% 50%); } to { clip-path: circle(75% at 50% 50%); } }
+.rm-grow.is-circle [data-col] { animation-name: rm-pop-c; }
+@keyframes rm-pop-c { from { opacity: 0; transform: scale(.6); } }
+
+@media (prefers-reduced-motion: reduce) { .rm-clinks .rm-orbits circle, .rm-clinks .seg.next { animation: none !important; } }
+.rm-cmod.is-later { border-style: dashed; }
