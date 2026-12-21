@@ -39,8 +39,8 @@
       page: "Mod page", close: "Close", stepsTitle: "Steps", stage: "Stage", none: "Nothing here with this filter.",
       after: "After the first three mods are released", nodates: "No dates: a mod comes out once it is tested in game.",
       leaf: { done: "done", todo: "to do" }, nextUp: "Next up", copy: "Copy link", copied: "Link copied", map: "Tree map",
-      view: "View", circle: "Circle", treeV: "Tree", hintCircle: "Drag to move · Ctrl + wheel to zoom · drag the ticked edge to turn · a picture shows the steps, a name the details", hintCircleFull: "Drag to move · wheel to zoom · drag the ticked edge to turn · double-click to get closer",
-      more: "Details", home: "Show everything", closer: "Fly closer", rotL: "Turn left", rotR: "Turn right",
+      view: "View", circle: "Circle", treeV: "Tree", hintCircle: "Drag to move · Ctrl + wheel to zoom · a picture shows the steps, a name the details", hintCircleFull: "Drag to move · wheel to zoom · double-click to get closer",
+      more: "Details", home: "Show everything", closer: "Fly closer",
     },
     ru: {
       eyebrow: "Карта пути", updated: "Обновлено", st: { done: "Собрано", now: "В работе", next: "В планах", hold: "На паузе" },
@@ -52,8 +52,8 @@
       page: "Страница мода", close: "Закрыть", stepsTitle: "Шаги", stage: "Этап", none: "По этому фильтру ничего нет.",
       after: "После выпуска первых трёх модов", nodates: "Дат нет: мод выходит, когда проверен в игре.",
       leaf: { done: "готово", todo: "впереди" }, nextUp: "Следующий", copy: "Скопировать ссылку", copied: "Ссылка скопирована", map: "Схема дерева",
-      view: "Вид", circle: "Круг", treeV: "Дерево", hintCircle: "Тяните поле · Ctrl + колесо — масштаб · край с делениями — поворот · картинка мода — шаги, название — подробности", hintCircleFull: "Тяните поле · колесо — масштаб · край с делениями — поворот · двойной щелчок — ближе",
-      more: "Подробнее", home: "Показать всё", closer: "Приблизить", rotL: "Повернуть влево", rotR: "Повернуть вправо",
+      view: "Вид", circle: "Круг", treeV: "Дерево", hintCircle: "Тяните поле · Ctrl + колесо — масштаб · картинка мода — шаги, название — подробности", hintCircleFull: "Тяните поле · колесо — масштаб · двойной щелчок — ближе",
+      more: "Подробнее", home: "Показать всё", closer: "Приблизить",
     },
   }[lang];
 
@@ -108,7 +108,7 @@
   const coverUrl = (m) => `${coverRoot}covers/${m.cover}.jpg`;
 
   // ---------------------------------------------------------------- state
-  let filter = "all", scale = 1, panX = 0, panY = 0, placed = false, vertical = false, selected = null, rot = 0;
+  let filter = "all", scale = 1, panX = 0, panY = 0, placed = false, vertical = false, selected = null;
   let mode = "circle";
   try { mode = localStorage.getItem("rm-mode") === "tree" ? "tree" : "circle"; } catch (e) { /* private mode */ }
   const circleOn = () => mode === "circle" && !vertical;
@@ -142,8 +142,6 @@
         <button type="button" data-act="out" aria-label="${esc(T.zoomOut)}" title="${esc(T.zoomOut)}">−</button>
         <span class="rm-pct" aria-live="polite">100%</span>
         <button type="button" data-act="in" aria-label="${esc(T.zoomIn)}" title="${esc(T.zoomIn)}">+</button>
-        <button type="button" data-act="rotl" aria-label="${esc(T.rotL)}" title="${esc(T.rotL)}">↺</button>
-        <button type="button" data-act="rotr" aria-label="${esc(T.rotR)}" title="${esc(T.rotR)}">↻</button>
         <button type="button" data-act="fit">${esc(T.fit)}</button>
         <button type="button" data-act="center">${esc(T.center)}</button>
       </div>
@@ -337,15 +335,15 @@
 
   // ---------------------------------------------------------------- circle: everything around OUTPOST
   // A 1100×1100 board: OUTPOST in the middle, stages on the inner orbit, mods on the outer one, each mod's steps as
-  // segments around its picture. Drag the field to move it, Ctrl + wheel or two fingers to zoom, drag the ticked edge
-  // (or hold Shift) to turn it. A click on a mod opens its card with the steps and flies to it.
+  // segments around its picture. Drag the field to move it, Ctrl + wheel or two fingers to zoom. A click on a mod's
+  // picture grows its steps as branches and flies to it; its name opens the details panel.
   const circ = host.querySelector(".rm-circ"), cin = host.querySelector(".rm-cin");
   const clinks = host.querySelector(".rm-clinks"), cnodes = host.querySelector(".rm-cnodes");
-  const BOX = 1100, C = BOX / 2, R1 = 190, R2 = 318, RS = 43, DIAL = 500;
+  const BOX = 1100, C = BOX / 2, R1 = 190, R2 = 318, RS = 43;
   const f1 = (n) => Math.round(n * 10) / 10;
   const pol = (r, a, x0 = C, y0 = C) => [f1(x0 + r * Math.cos(a * Math.PI / 180)), f1(y0 + r * Math.sin(a * Math.PI / 180))];
   let orbit = [], geo = { mods: {}, stages: {}, all: { l: 0, t: 0, r: BOX, b: BOX } };
-  let cs = 1, tx = 0, ty = 0, gesture = null, flight = 0, coast = 0, touched = false; // touched: the reader has moved the view
+  let cs = 1, tx = 0, ty = 0, gesture = null, flight = 0, touched = false; // touched: the reader has moved the view
   const ptrs = new Map();
   const union = (a, b) => (a ? { l: Math.min(a.l, b.l), t: Math.min(a.t, b.t), r: Math.max(a.r, b.r), b: Math.max(a.b, b.b) } : { ...b });
 
@@ -416,15 +414,11 @@
     labs.forEach((x) => { x.el.style.left = `${x.x}px`; x.el.style.top = `${f1(x.y)}px`; });
   }
 
-  function place() { // positions for the current turn of the circle
+  function place() { // positions of everything on the board
     if (!circleOn()) return;
-    const base = -90 + rot, Rm = (R1 + R2) / 2;
+    const base = -90, Rm = (R1 + R2) / 2;
     const at = (el, x, y) => { el.style.left = `${x}px`; el.style.top = `${y}px`; };
-    let t = ""; // the ticked edge: drag it to turn the circle
-    for (let d = 0; d < 360; d += 6) { const [x1, y1] = pol(d % 30 ? 538 : 528, base + d), [x2, y2] = pol(546, base + d); t += `M${x1} ${y1}L${x2} ${y2}`; }
-    let deco = `<g class="rm-orbits"><circle cx="${C}" cy="${C}" r="${R1}"/><circle cx="${C}" cy="${C}" r="${R2}"/></g>
-      <circle class="dial" cx="${C}" cy="${C}" r="537"/><path class="ticks" d="${t}"/>`;
-    if (STYLE.topo) { const [x1, y1] = pol(522, base), [x2, y2] = pol(510, base - 1.8), [x3, y3] = pol(510, base + 1.8); deco += `<path class="north" d="M${x1} ${y1}L${x2} ${y2}L${x3} ${y3}Z"/>`; }
+    const deco = `<g class="rm-orbits"><circle cx="${C}" cy="${C}" r="${R1}"/><circle cx="${C}" cy="${C}" r="${R2}"/></g>`;
     let lines = "", flow = "", segs = "";
     const labs = [], fixed = [], sq = (x, y, w, h) => { const b = { l: x - w / 2, r: x + w / 2, t: y - h / 2, b: y + h / 2 }; fixed.push(b); return b; };
     const gm = {}, gs = {};
@@ -480,7 +474,7 @@
         yy += h + 10;
       });
     });
-    let all = { l: C - 110, t: C - 110, r: C + 110, b: C + 110 }; // everything drawn, without the empty ring of the dial
+    let all = { l: C - 110, t: C - 110, r: C + 110, b: C + 110 }; // everything drawn
     Object.keys(gm).forEach((id) => { gm[id].box = union(gm[id].pic, box(gm[id].lab)); all = union(all, gm[id].box); });
     Object.keys(gs).forEach((id) => { all = union(all, gs[id].box); gs[id].box = gs[id].mods.reduce((b, mid) => union(b, gm[mid].box), gs[id].box); });
     geo = { mods: gm, stages: gs, all };
@@ -518,13 +512,7 @@
   }
   function focusMod(id) { const g = geo.mods[id]; if (g) fitRect(g.box, fitScale() * 1.6, true, 40); }
   function focusStage(id) { touched = true; const g = geo.stages[id]; if (g) fitRect(g.box, fitScale() * 1.5, true, 30); }
-  function spinTo(target) { // turn smoothly
-    if (reduced) { rot = target; place(); return; }
-    cancelAnimationFrame(coast);
-    const from = rot, d = target - from, t0 = performance.now();
-    const step = (t) => { const p = Math.min(1, (t - t0) / 500), e = 1 - Math.pow(1 - p, 3); rot = from + d * e; place(); if (p < 1) coast = requestAnimationFrame(step); };
-    coast = requestAnimationFrame(step);
-  }
+
   function toggleCard(id, open) {
     const f = findMod(id);
     if (!f) return;
@@ -536,28 +524,24 @@
 
   const local = (e) => { const r = circ.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
   const boardAt = (e) => { const [x, y] = local(e); return [(x - tx) / cs, (y - ty) / cs]; };
-  const onDial = (e) => { const [x, y] = boardAt(e), d = Math.hypot(x - C, y - C); return d > DIAL && d < 580; };
   let pending = null, swallow = false;
   function startGesture(e, p) {
     if (ptrs.size === 2) { // two fingers: zoom around the point between them
       const [a, b] = [...ptrs.values()];
       gesture = { t: "pinch", d0: Math.hypot(a[0] - b[0], a[1] - b[1]) || 1, s0: cs, m0: [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], x0: tx, y0: ty };
-    } else if (p.turn) gesture = { t: "turn", a0: p.a0, r0: rot, last: rot, lt: performance.now(), v: 0 };
-    else gesture = { t: "pan", sx: p.cx, sy: p.cy, x0: tx, y0: ty };
+    } else gesture = { t: "pan", sx: p.cx, sy: p.cy, x0: tx, y0: ty };
     try { circ.setPointerCapture(e.pointerId); } catch (err) { /* pointer already gone */ }
-    view.classList.add("is-drag"); circ.classList.toggle("is-turn", gesture.t === "turn"); highlight(null);
+    view.classList.add("is-drag"); highlight(null);
   }
   circ.addEventListener("pointerdown", (e) => {
     if (e.pointerType === "mouse" && e.button !== 0) return;
-    flight++; cancelAnimationFrame(coast); touched = true;
+    flight++; touched = true;
     ptrs.set(e.pointerId, local(e));
-    const [bx, by] = boardAt(e);
-    pending = { id: e.pointerId, cx: e.clientX, cy: e.clientY, turn: e.shiftKey || onDial(e), a0: Math.atan2(by - C, bx - C) };
+    pending = { id: e.pointerId, cx: e.clientX, cy: e.clientY };
     if (ptrs.size === 2) { pending = null; swallow = true; startGesture(e, {}); }
     else if (!e.target.closest("button, a")) e.preventDefault(); // no text selection while dragging the field
   });
   circ.addEventListener("pointermove", (e) => {
-    if (!gesture && !pending) { circ.classList.toggle("dial-hot", onDial(e) || e.shiftKey); return; }
     if (!ptrs.has(e.pointerId)) return;
     ptrs.set(e.pointerId, local(e));
     if (pending && !gesture) { // a click stays a click until the pointer travels a few pixels
@@ -570,13 +554,6 @@
       const [a, b] = [...ptrs.values()], k = fitScale(), g = gesture;
       const s = Math.min(k * 4, Math.max(k * 0.4, g.s0 * Math.hypot(a[0] - b[0], a[1] - b[1]) / g.d0)), m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
       tx = m[0] - (g.m0[0] - g.x0) / g.s0 * s; ty = m[1] - (g.m0[1] - g.y0) / g.s0 * s; cs = s; cApply();
-    } else if (gesture.t === "turn") {
-      const [x, y] = boardAt(e), now = performance.now();
-      rot = gesture.r0 + (Math.atan2(y - C, x - C) - gesture.a0) * 180 / Math.PI;
-      let d = rot - gesture.last; d -= Math.round(d / 360) * 360;
-      if (now > gesture.lt) gesture.v = 0.6 * (d / (now - gesture.lt)) + 0.4 * gesture.v;
-      gesture.last = rot; gesture.lt = now;
-      place();
     }
   });
   const endGesture = (e) => {
@@ -584,12 +561,7 @@
     ptrs.delete(e.pointerId); pending = null;
     const g = gesture;
     if (ptrs.size === 1 && g) { const [p] = [...ptrs.values()], r = circ.getBoundingClientRect(); gesture = { t: "pan", sx: p[0] + r.left, sy: p[1] + r.top, x0: tx, y0: ty }; return; }
-    gesture = null; view.classList.remove("is-drag"); circ.classList.remove("is-turn");
-    if (g && g.t === "turn" && !reduced && Math.abs(g.v) > 0.04 && performance.now() - g.lt < 80) { // let it spin on and slow down
-      let v = g.v, t0 = performance.now();
-      const step = (t) => { const dt = t - t0; t0 = t; rot += v * dt; v *= Math.pow(0.95, dt / 16); place(); if (Math.abs(v) > 0.008) coast = requestAnimationFrame(step); };
-      coast = requestAnimationFrame(step);
-    }
+    gesture = null; view.classList.remove("is-drag");
     setTimeout(() => { swallow = false; }, 0); // the click right after a drag is ignored, the next one counts
   };
   circ.addEventListener("pointerup", endGesture);
@@ -597,7 +569,6 @@
   circ.addEventListener("lostpointercapture", endGesture);
   circ.addEventListener("click", (e) => { if (swallow) { e.stopPropagation(); e.preventDefault(); swallow = false; } }, true);
   circ.addEventListener("dragstart", (e) => e.preventDefault());
-  circ.addEventListener("pointerleave", () => { if (!gesture) circ.classList.remove("dial-hot"); });
   circ.addEventListener("dblclick", (e) => { if (e.target.closest("button, a")) return; const [x, y] = local(e); zoomBy(1.6, x, y); });
 
   // ---------------------------------------------------------------- pan & zoom
@@ -671,7 +642,7 @@
       else if (e.key === "0") { e.preventDefault(); showAll(true); }
       else if (k && e.target === view) {
         e.preventDefault(); flight++;
-        if (e.shiftKey && k[0]) { rot += k[0] > 0 ? -10 : 10; place(); } else { tx += k[0]; ty += k[1]; cApply(); }
+        tx += k[0]; ty += k[1]; cApply();
       }
       return;
     }
@@ -760,13 +731,12 @@
       DATA.stages.forEach((st) => st.mods.forEach((m) => { m.cx = act === "expand" && !!(m.steps && m.steps.length); }));
       render(); showAll(true); return;
     }
-    if (circleOn() && ["in", "out", "fit", "center", "home", "rotl", "rotr"].includes(act)) {
+    if (circleOn() && ["in", "out", "fit", "center", "home"].includes(act)) {
       const W = circ.clientWidth / 2, H = circ.clientHeight / 2;
       if (act === "in") zoomBy(1.15, W, H);
       else if (act === "out") zoomBy(1 / 1.15, W, H);
       else if (act === "fit") showAll(true);
-      else if (act === "rotl" || act === "rotr") spinTo(rot + (act === "rotl" ? -30 : 30));
-      else { spinTo(0); setTimeout(() => showAll(true), reduced ? 0 : 520); }
+      else showAll(true);
       return;
     }
     if (act === "expand") { DATA.stages.forEach((st) => { st.open = true; st.mods.forEach((m) => { m.open = !!(m.steps && m.steps.length); }); }); render(); }
@@ -823,7 +793,7 @@
   }
 
   layout();
-  render();
+  if (window.innerWidth >= 720) setFull(true); else render(); // the map opens over the whole site; a phone keeps the list
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (circleOn()) { if (!touched) placed = false; render(); return; } drawLinks(); if (!vertical) center(); });
   setTimeout(fromHash, 120);
 })();
