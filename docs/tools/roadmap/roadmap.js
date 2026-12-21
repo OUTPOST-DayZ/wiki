@@ -1,13 +1,31 @@
 // Roadmap tree: root -> stage (built / now / next / on hold) -> mod -> steps.
-// Wide screens: a canvas you drag and zoom, branches drawn as curves.
+// Wide screens: the tree spreads sideways (the page scrolls; full screen turns it into a canvas you drag and zoom).
 // Narrow screens: the same tree stacked top to bottom with guide lines.
-// Edit the DATA below when the roadmap changes; the text lists on the page say the same in words.
+// Edit DATA when the roadmap changes; the text lists on the page say the same in words.
 (() => {
   "use strict";
   const host = document.querySelector("[data-roadmap]");
   if (!host) return;
+
+  // Look & feel switches: set one to false to drop that touch.
+  const STYLE = {
+    covers: true,    // 1. mod pictures on the cards and in the details panel
+    icons: true,     // 2. an icon per stage
+    highlight: true, // 3. hovering a mod lights its branch from the root, the rest dims
+    flow: true,      // 4. moving dashes on the "now" branch + "next up" on the nearest step
+    grow: true,      // 5. branches grow from the trunk the first time the tree scrolls into view
+    topo: true,      // 6. topographic map: contour lines, grid letters/numbers, HQ tag on the root
+    banner: true,    // 7. the root as a banner: logo and the orange-red gradient
+    ring: true,      // 8. a progress ring instead of a bar
+    minimap: true,   // 9. a small map of the whole tree in full screen
+    deeplink: true,  // 10. …/roadmap/#cabincraft opens that mod; "copy link" in the panel
+  };
+
   const lang = document.documentElement.lang === "ru" ? "ru" : "en";
   const langRoot = document.body.dataset.langRoot || "./";
+  const siteRoot = document.body.dataset.root || "./";
+  const coverRoot = (document.currentScript && document.currentScript.src.replace(/[^/]*$/, "")) || `${siteRoot}tools/roadmap/`;
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const L = (x) => (x && typeof x === "object" ? x[lang] : x) || "";
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
@@ -15,21 +33,23 @@
     en: {
       eyebrow: "Roadmap", updated: "Updated", st: { done: "Built", now: "In work", next: "Planned", hold: "On hold" },
       all: "All", expand: "Expand all", collapse: "Mods only", fit: "Fit", center: "Reset", full: "Full screen", exitFull: "Exit full screen",
-      zoomIn: "Zoom in", zoomOut: "Zoom out", hint: "Drag to move · Ctrl + wheel to zoom", steps: (d, n) => `${d} of ${n} steps done`,
+      zoomIn: "Zoom in", zoomOut: "Zoom out", hint: "Ctrl + wheel to zoom · full screen to move around", hintFull: "Drag to move · Ctrl + wheel to zoom",
+      steps: (d, n) => `${d} of ${n} steps done`,
       mods: (n) => `${n} mod${n === 1 ? "" : "s"}`, show: "Show steps", hide: "Hide steps", showMods: "Show mods", hideMods: "Hide mods",
       page: "Mod page", close: "Close", stepsTitle: "Steps", stage: "Stage", none: "Nothing here with this filter.",
       after: "After the first three mods are released", nodates: "No dates: a mod comes out once it is tested in game.",
-      leaf: { done: "done", todo: "to do" },
+      leaf: { done: "done", todo: "to do" }, nextUp: "Next up", copy: "Copy link", copied: "Link copied", map: "Tree map",
     },
     ru: {
       eyebrow: "Карта пути", updated: "Обновлено", st: { done: "Собрано", now: "В работе", next: "В планах", hold: "На паузе" },
       all: "Все", expand: "Раскрыть всё", collapse: "Только моды", fit: "Вписать", center: "Сброс", full: "Во весь экран", exitFull: "Выйти из полноэкранного режима",
-      zoomIn: "Увеличить", zoomOut: "Уменьшить", hint: "Перетаскивайте поле · Ctrl + колесо — масштаб", steps: (d, n) => `Готово ${d} из ${n} шагов`,
+      zoomIn: "Увеличить", zoomOut: "Уменьшить", hint: "Ctrl + колесо — масштаб · во весь экран поле можно двигать", hintFull: "Перетаскивайте поле · Ctrl + колесо — масштаб",
+      steps: (d, n) => `Готово ${d} из ${n} шагов`,
       mods: (n) => `${n} ${n % 10 === 1 && n % 100 !== 11 ? "мод" : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? "мода" : "модов"}`,
       show: "Показать шаги", hide: "Скрыть шаги", showMods: "Показать моды", hideMods: "Скрыть моды",
       page: "Страница мода", close: "Закрыть", stepsTitle: "Шаги", stage: "Этап", none: "По этому фильтру ничего нет.",
       after: "После выпуска первых трёх модов", nodates: "Дат нет: мод выходит, когда проверен в игре.",
-      leaf: { done: "готово", todo: "впереди" },
+      leaf: { done: "готово", todo: "впереди" }, nextUp: "Следующий", copy: "Скопировать ссылку", copied: "Ссылка скопирована", map: "Схема дерева",
     },
   }[lang];
 
@@ -39,10 +59,10 @@
     updated: { en: "20 December 2026", ru: "20 декабря 2026" },
     stages: [
       { id: "done", title: { en: "Built", ru: "Собрано" }, sub: { en: "Next for them: a two-player test", ru: "Впереди у них проверка на двух игроках" }, mods: [
-        { id: "outpostevents", title: "OutpostEvents", desc: { en: "World events and loot", ru: "События на карте и добыча" }, page: "outpostevents", steps: [built, test] },
-        { id: "outpostgroup", title: "OutpostGroup", desc: { en: "Groups, marks, leaderboard", ru: "Группы, метки, рейтинг" }, page: "outpostgroup", steps: [built, test] },
-        { id: "fortcraft", title: "FortCraft", desc: { en: "Palisade forts", ru: "Форты из частокола" }, page: "fortcraft", steps: [built, test] },
-        { id: "homecraft", title: "HomeCraft", desc: { en: "Furniture, gardens, grill", ru: "Мебель, грядки, гриль" }, page: "homecraft", steps: [built, test] },
+        { id: "outpostevents", title: "OutpostEvents", desc: { en: "World events and loot", ru: "События на карте и добыча" }, page: "outpostevents", cover: "outpostevents", steps: [built, test] },
+        { id: "outpostgroup", title: "OutpostGroup", desc: { en: "Groups, marks, leaderboard", ru: "Группы, метки, рейтинг" }, page: "outpostgroup", cover: "outpostgroup", steps: [built, test] },
+        { id: "fortcraft", title: "FortCraft", desc: { en: "Palisade forts", ru: "Форты из частокола" }, page: "fortcraft", cover: "fortcraft", steps: [built, test] },
+        { id: "homecraft", title: "HomeCraft", desc: { en: "Furniture, gardens, grill", ru: "Мебель, грядки, гриль" }, page: "homecraft", cover: "homecraft", steps: [built, test] },
       ] },
       { id: "now", title: { en: "Now", ru: "Сейчас" }, sub: { en: "What we are building", ru: "Чем заняты сейчас" }, mods: [
         { id: "cabincraft", title: "CabinCraft", desc: { en: "Towers, log cabins and garages", ru: "Вышки, срубы и гаражи" }, open: true, steps: [
@@ -59,7 +79,7 @@
         ] },
       ] },
       { id: "next", title: { en: "Next", ru: "Дальше" }, sub: { en: "In the plans", ru: "В планах" }, mods: [
-        { id: "tapedeck", title: "TapeDeck", desc: { en: "Tape recorders and cassettes", ru: "Магнитофоны и кассеты" }, page: "tapedeck" },
+        { id: "tapedeck", title: "TapeDeck", desc: { en: "Tape recorders and cassettes", ru: "Магнитофоны и кассеты" }, page: "tapedeck", cover: "tapedeck" },
         { id: "weatherfront", title: "Weatherfront", desc: { en: "Dangerous weather", ru: "Опасная погода" }, after: true },
         { id: "perimeter", title: "Perimeter", desc: { en: "An alarm around your base", ru: "Сигнализация вокруг базы" }, after: true },
         { id: "treehouses", title: { en: "Tree houses", ru: "Дома на дереве" }, desc: { en: "Houses up in the trees", ru: "Дома на деревьях" }, after: true },
@@ -71,9 +91,22 @@
   };
   DATA.stages.forEach((st) => { st.open = true; st.mods.forEach((m) => { m.open = !!m.open; }); });
 
+  // icons: 24×24 strokes (Lucide shapes)
+  const svg = (d, size = 16) => `<svg viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+  const ICON = {
+    done: '<circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>',
+    now: '<path d="m15 12-8.373 8.373a1 1 0 1 1-3-3L12 9"/><path d="m18 15 4-4"/><path d="m21.5 11.5-1.914-1.914A2 2 0 0 1 19 8.172V7l-2.26-2.26a6 6 0 0 0-4.202-1.756L9 2.96l.92.82A6.18 6.18 0 0 1 12 8.4V10l2 2h1.172a2 2 0 0 1 1.414.586L18.5 14.5"/>',
+    next: '<circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"/>',
+    hold: '<rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/>',
+    box: '<path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/><path d="M12 22V12"/><path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7"/><path d="m7.5 4.27 9 5.15"/>',
+    link: '<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>',
+  };
+  const coverUrl = (m) => `${coverRoot}covers/${m.cover}.jpg`;
+
   // ---------------------------------------------------------------- state
   let filter = "all", scale = 1, panX = 0, panY = 0, placed = false, vertical = false, selected = null;
 
+  ["covers", "icons", "highlight", "flow", "topo", "banner", "ring"].forEach((k) => host.classList.toggle(`rmx-${k}`, STYLE[k]));
   host.innerHTML = `
     <div class="rm-bar">
       <div class="rm-filters" role="group" aria-label="${esc(T.eyebrow)}">
@@ -88,7 +121,8 @@
       </div>
     </div>
     <div class="rm-view" tabindex="-1">
-      <div class="rm-stage"><svg class="rm-links" aria-hidden="true"></svg><div class="rm-tree"></div></div>
+      <div class="rm-stage"><div class="rm-coords" aria-hidden="true"></div><svg class="rm-links" aria-hidden="true"></svg><div class="rm-tree"></div></div>
+      ${STYLE.minimap ? `<div class="rm-mini" role="img" aria-label="${esc(T.map)}"><svg></svg></div>` : ""}
     </div>
     <div class="rm-foot">
       <span class="rm-hint">${esc(T.hint)}</span>
@@ -100,11 +134,13 @@
         <button type="button" data-act="center">${esc(T.center)}</button>
       </div>
     </div>
-    <div class="rm-scrim" data-act="close" hidden></div>
-    <aside class="rm-drawer" role="dialog" aria-modal="true" aria-labelledby="rm-d-title" hidden></aside>`;
+    <div class="rm-scrim" hidden></div>
+    <aside class="rm-drawer" role="dialog" aria-modal="true" aria-labelledby="rm-d-title" hidden></aside>
+    <div class="rm-toast" role="status" aria-live="polite"></div>`;
   const view = host.querySelector(".rm-view"), stage = host.querySelector(".rm-stage");
   const tree = host.querySelector(".rm-tree"), links = host.querySelector(".rm-links"), drawer = host.querySelector(".rm-drawer");
-  const scrim = host.querySelector(".rm-scrim");
+  const scrim = host.querySelector(".rm-scrim"), coords = host.querySelector(".rm-coords");
+  const mini = host.querySelector(".rm-mini"), miniSvg = mini && mini.querySelector("svg");
 
   const name = (m) => L(m.title);
   const stepIcon = (s) => s === "done"
@@ -115,24 +151,38 @@
     DATA.stages.forEach((st) => { c[st.id] += st.mods.length; });
     return c;
   };
+  const nextIndex = (st, m) => (STYLE.flow && st.id === "now" && m.steps ? m.steps.findIndex((x) => x.s === "todo") : -1);
+  function ring(done, n) {
+    const r = 17, c = 2 * Math.PI * r;
+    return `<span class="rm-ring" aria-hidden="true"><svg viewBox="0 0 44 44" width="44" height="44"><circle cx="22" cy="22" r="${r}" class="rm-ring-bg"/>
+      <circle cx="22" cy="22" r="${r}" class="rm-ring-fg" stroke-dasharray="${(c * done / n).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 22 22)"/></svg><b>${done}/${n}</b></span>`;
+  }
 
   // ---------------------------------------------------------------- render
   function modNode(st, m) {
     const steps = m.steps || [];
     const done = steps.filter((x) => x.s === "done").length;
-    const tog = steps.length > 0;
-    return `<div class="rm-row rm-mrow">
-      <div class="rm-node rm-mod${selected === m.id ? " is-sel" : ""}" data-st="${st.id}">
+    const nx = nextIndex(st, m);
+    const cover = STYLE.covers
+      ? `<span class="rm-cover${m.cover ? "" : " is-empty"}" aria-hidden="true">${m.cover ? `<img src="${esc(coverUrl(m))}" alt="" loading="lazy" decoding="async">` : svg(ICON.box, 22)}</span>` : "";
+    const progress = steps.length > 2
+      ? (STYLE.ring ? "" : `<span class="rm-prog"><span class="rm-track"><span class="rm-fill" style="width:${Math.round(done / steps.length * 100)}%"></span></span><small>${esc(T.steps(done, steps.length))}</small></span>`) : "";
+    return `<div class="rm-row rm-mrow" data-mod="${esc(m.id)}">
+      <div class="rm-node rm-mod${selected === m.id ? " is-sel" : ""}" data-st="${st.id}" data-col="2" data-hl="${st.id}/${esc(m.id)}">
         <button type="button" class="rm-hit" data-open="${esc(m.id)}" aria-haspopup="dialog">
-          <span class="rm-badge" data-st="${st.id}"><i class="rm-dot" data-st="${st.id}"></i>${esc(T.st[st.id])}</span>
-          <b class="rm-mt">${esc(name(m))}</b>
-          <span class="rm-md">${esc(L(m.desc))}</span>
-          ${steps.length > 2 ? `<span class="rm-prog"><span class="rm-track"><span class="rm-fill" style="width:${Math.round(done / steps.length * 100)}%"></span></span><small>${esc(T.steps(done, steps.length))}</small></span>` : ""}
-          ${m.after ? `<span class="rm-after">${esc(T.after)}</span>` : ""}
+          ${cover}
+          <span class="rm-mbody">
+            <span class="rm-mhead"><span class="rm-badge" data-st="${st.id}"><i class="rm-dot" data-st="${st.id}"></i>${esc(T.st[st.id])}</span>
+              ${steps.length > 2 && STYLE.ring ? ring(done, steps.length) : ""}</span>
+            <b class="rm-mt">${esc(name(m))}</b>
+            <span class="rm-md">${esc(L(m.desc))}</span>
+            ${steps.length > 2 && STYLE.ring ? `<small class="rm-psum">${esc(T.steps(done, steps.length))}</small>` : progress}
+            ${m.after ? `<span class="rm-after">${esc(T.after)}</span>` : ""}
+          </span>
         </button>
-        ${tog ? `<button type="button" class="rm-tog" data-tog="${esc(m.id)}" aria-expanded="${m.open}" aria-label="${esc(m.open ? T.hide : T.show)}: ${esc(name(m))}" title="${esc(m.open ? T.hide : T.show)}">${m.open ? "−" : "+"}</button>` : ""}
+        ${steps.length ? `<button type="button" class="rm-tog" data-tog="${esc(m.id)}" aria-expanded="${m.open}" aria-label="${esc(m.open ? T.hide : T.show)}: ${esc(name(m))}" title="${esc(m.open ? T.hide : T.show)}">${m.open ? "−" : "+"}</button>` : ""}
       </div>
-      ${m.open && steps.length ? `<div class="rm-col rm-leaves">${steps.map((x) => `<div class="rm-leaf" data-s="${x.s}">${stepIcon(x.s)}<span>${esc(L(x.t))}</span><span class="rm-sr">, ${esc(T.leaf[x.s])}</span></div>`).join("")}</div>` : ""}
+      ${m.open && steps.length ? `<div class="rm-col rm-leaves">${steps.map((x, i) => `<div class="rm-leaf${i === nx ? " is-next" : ""}" data-s="${x.s}" data-col="3" data-hl="${st.id}/${esc(m.id)}/${i}">${stepIcon(x.s)}<span>${esc(L(x.t))}</span><span class="rm-sr">, ${esc(T.leaf[x.s])}</span>${i === nx ? `<em class="rm-next">${esc(T.nextUp)}</em>` : ""}</div>`).join("")}</div>` : ""}
     </div>`;
   }
 
@@ -140,15 +190,16 @@
     const c = counts();
     const stages = DATA.stages.filter((st) => filter === "all" || st.id === filter);
     tree.innerHTML = `<div class="rm-rootrow">
-      <div class="rm-node rm-root">
-        <span class="rm-eyebrow">${esc(T.eyebrow)}</span>
-        <b class="rm-rt">OUTPOST</b>
+      <div class="rm-node rm-root" data-col="0" data-hl="root">
+        ${STYLE.banner ? `<img class="rm-logo" src="${esc(siteRoot)}logo.svg" alt="" width="44" height="44">` : ""}
+        <div class="rm-rhead"><span class="rm-eyebrow">${esc(T.eyebrow)}</span><b class="rm-rt">OUTPOST</b></div>
         <span class="rm-rsum">${["done", "now", "next", "hold"].map((k) => `<span><i class="rm-dot" data-st="${k}"></i>${esc(T.st[k])} · ${c[k]}</span>`).join("")}</span>
         <span class="rm-rmeta">${esc(T.updated)}: ${esc(L(DATA.updated))}</span>
+        ${STYLE.topo ? `<span class="rm-hq" aria-hidden="true">HQ · A1</span>` : ""}
       </div>
       <div class="rm-col rm-stages">${stages.length ? stages.map((st) => `<div class="rm-row rm-srow" data-st="${st.id}">
-        <div class="rm-node rm-stagenode" data-st="${st.id}">
-          <span class="rm-count">${esc(T.mods(st.mods.length))}</span>
+        <div class="rm-node rm-stagenode" data-st="${st.id}" data-col="1" data-hl="${st.id}">
+          <span class="rm-shead">${STYLE.icons ? `<span class="rm-sicon">${svg(ICON[st.id], 18)}</span>` : ""}<span class="rm-count">${esc(T.mods(st.mods.length))}</span></span>
           <b class="rm-st">${esc(L(st.title))}</b>
           <span class="rm-ss">${esc(L(st.sub))}</span>
           <button type="button" class="rm-tog" data-stog="${st.id}" aria-expanded="${st.open}" aria-label="${esc(st.open ? T.hideMods : T.showMods)}: ${esc(L(st.title))}" title="${esc(st.open ? T.hideMods : T.showMods)}">${st.open ? "−" : "+"}</button>
@@ -159,39 +210,102 @@
     requestAnimationFrame(() => { if (!placed) { center(); placed = true; } else apply(); drawLinks(); });
   }
 
-  // curves from each node's right edge to its children's left edges, in stage units
+  // branches in stage units: the trunk runs down from the root, curves fan out to mods and steps
   function drawLinks() {
-    if (vertical) { links.innerHTML = ""; return; }
+    if (vertical) { links.innerHTML = ""; coords.innerHTML = ""; return; }
     const base = stage.getBoundingClientRect();
     const port = (el, side) => {
       const r = el.getBoundingClientRect();
       return { x: ((side === "r" ? r.right : r.left) - base.left) / scale, y: (r.top + r.height / 2 - base.top) / scale };
     };
-    const curve = (a, b, cls) => {
-      const dx = Math.max((b.x - a.x) * 0.5, 20);
-      return `<path class="${cls}" d="M${a.x} ${a.y}C${a.x + dx} ${a.y} ${b.x - dx} ${b.y} ${b.x} ${b.y}"/>`;
-    };
-    links.setAttribute("width", stage.offsetWidth);
-    links.setAttribute("height", stage.offsetHeight);
-    let d = "";
+    const path = (d, cls, hl) => `<path class="${cls}" data-hl="${hl}" d="${d}"/>`;
+    const curve = (a, b) => { const dx = Math.max((b.x - a.x) * 0.5, 20); return `M${a.x} ${a.y}C${a.x + dx} ${a.y} ${b.x - dx} ${b.y} ${b.x} ${b.y}`; };
+    const W = stage.offsetWidth, H = stage.offsetHeight;
+    links.setAttribute("width", W); links.setAttribute("height", H);
+    let d = "", flow = "";
     const root = tree.querySelector(".rm-root");
     const rr = root.getBoundingClientRect();
     const trunk = { x: (rr.left - base.left) / scale + 22, y: (rr.bottom - base.top) / scale };
-    const elbow = (b, cls) => { // down the spine, then a rounded turn into the stage
-      const r = 14;
-      return `<path class="${cls}" d="M${trunk.x} ${trunk.y}V${b.y - r}Q${trunk.x} ${b.y} ${trunk.x + r} ${b.y}H${b.x}"/>`;
-    };
+    const elbow = (b) => { const r = 14; return `M${trunk.x} ${trunk.y}V${b.y - r}Q${trunk.x} ${b.y} ${trunk.x + r} ${b.y}H${b.x}`; };
     tree.querySelectorAll(".rm-srow").forEach((row) => {
       const sn = row.querySelector(".rm-stagenode"), st = row.dataset.st;
-      d += elbow(port(sn, "l"), `l1 s-${st}`);
+      const e = elbow(port(sn, "l"));
+      d += path(e, `l1 s-${st}`, st);
+      if (STYLE.flow && st === "now") flow += path(e, "flow", st);
       row.querySelectorAll(":scope > .rm-mods > .rm-mrow").forEach((mr) => {
-        const mn = mr.querySelector(".rm-mod");
-        d += curve(port(sn, "r"), port(mn, "l"), `l2 s-${st}`);
-        mr.querySelectorAll(".rm-leaf").forEach((lf) => { d += curve(port(mn, "r"), port(lf, "l"), `l3 s-${st}${lf.dataset.s === "todo" ? " todo" : ""}`); });
+        const mn = mr.querySelector(".rm-mod"), mid = mr.dataset.mod;
+        const c2 = curve(port(sn, "r"), port(mn, "l"));
+        d += path(c2, `l2 s-${st}`, `${st}/${mid}`);
+        if (STYLE.flow && st === "now") flow += path(c2, "flow", `${st}/${mid}`);
+        mr.querySelectorAll(".rm-leaf").forEach((lf) => {
+          d += path(curve(port(mn, "r"), port(lf, "l")), `l3 s-${st}${lf.dataset.s === "todo" ? " todo" : ""}`, lf.dataset.hl);
+        });
       });
     });
-    links.innerHTML = d;
+    links.innerHTML = d + flow;
+    if (STYLE.topo) { // grid letters along the top, numbers down the left, every 120 px of the tree
+      const step = 120, cols = Math.ceil(W / step), rows = Math.ceil(H / step);
+      coords.innerHTML = Array.from({ length: cols }, (_, i) => `<span class="rm-cx" style="left:${i * step + step / 2}px">${String.fromCharCode(65 + (i % 26))}</span>`).join("")
+        + Array.from({ length: rows }, (_, i) => `<span class="rm-cy" style="top:${i * step + step / 2}px">${i + 1}</span>`).join("");
+      coords.style.width = `${W}px`; coords.style.height = `${H}px`;
+    }
+    drawMini();
   }
+
+  // ---------------------------------------------------------------- minimap (full screen)
+  let miniBox = null;
+  function drawMini() {
+    if (!mini) return;
+    const base = stage.getBoundingClientRect(), W = stage.offsetWidth, H = stage.offsetHeight;
+    miniSvg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+    let out = "";
+    tree.querySelectorAll(".rm-node, .rm-leaf").forEach((n) => {
+      const r = n.getBoundingClientRect(), st = (n.closest("[data-st]") || {}).dataset ? n.closest("[data-st]").dataset.st : "";
+      out += `<rect class="mn${n.classList.contains("rm-root") ? " root" : ""}" data-st="${st || ""}" x="${(r.left - base.left) / scale}" y="${(r.top - base.top) / scale}" width="${r.width / scale}" height="${r.height / scale}" rx="${8}"/>`;
+    });
+    miniSvg.innerHTML = `${out}<rect class="mv" x="0" y="0" width="0" height="0" rx="10"/>`;
+    miniBox = { W, H };
+    miniView();
+  }
+  function miniView() {
+    if (!mini || !miniBox) return;
+    const v = miniSvg.querySelector(".mv");
+    if (!v) return;
+    v.setAttribute("x", -panX / scale); v.setAttribute("y", -panY / scale);
+    v.setAttribute("width", view.clientWidth / scale); v.setAttribute("height", view.clientHeight / scale);
+  }
+  if (mini) {
+    let mdrag = false;
+    const goto = (e) => {
+      const r = miniSvg.getBoundingClientRect(), k = Math.min(r.width / miniBox.W, r.height / miniBox.H);
+      const ox = (r.width - miniBox.W * k) / 2, oy = (r.height - miniBox.H * k) / 2;
+      const x = (e.clientX - r.left - ox) / k, y = (e.clientY - r.top - oy) / k;
+      panX = view.clientWidth / 2 - x * scale; panY = view.clientHeight / 2 - y * scale; apply();
+    };
+    mini.addEventListener("pointerdown", (e) => { e.stopPropagation(); mdrag = true; mini.setPointerCapture(e.pointerId); goto(e); });
+    mini.addEventListener("pointermove", (e) => { if (mdrag) goto(e); });
+    mini.addEventListener("pointerup", () => { mdrag = false; });
+  }
+
+  // ---------------------------------------------------------------- highlight a branch
+  function highlight(key) {
+    if (!STYLE.highlight) return;
+    host.classList.toggle("has-hl", !!key);
+    if (!key) { host.querySelectorAll(".is-hl").forEach((n) => n.classList.remove("is-hl")); return; }
+    const parts = key.split("/"), chain = new Set(["root"]);
+    for (let i = 1; i <= parts.length; i++) chain.add(parts.slice(0, i).join("/"));
+    host.querySelectorAll("[data-hl]").forEach((n) => {
+      const k = n.dataset.hl;
+      n.classList.toggle("is-hl", chain.has(k) || k.startsWith(`${key}/`));
+    });
+  }
+  tree.addEventListener("pointerover", (e) => {
+    const n = e.target.closest(".rm-mod, .rm-stagenode");
+    highlight(n && !vertical ? n.dataset.hl : null);
+  });
+  tree.addEventListener("pointerleave", () => highlight(null));
+  tree.addEventListener("focusin", (e) => { const n = e.target.closest(".rm-mod, .rm-stagenode"); if (n && !vertical) highlight(n.dataset.hl); });
+  tree.addEventListener("focusout", () => highlight(null));
 
   // ---------------------------------------------------------------- pan & zoom
   const pct = host.querySelector(".rm-pct");
@@ -201,6 +315,7 @@
     stage.style.transform = vertical ? "" : `translate(${panX}px, ${panY}px) scale(${scale})`;
     view.style.height = vertical || isFull() ? "" : `${Math.ceil(stage.offsetHeight * scale)}px`;
     pct.textContent = `${Math.round(scale * 100)}%`;
+    miniView();
   }
   function zoomAt(next, cx, cy) {
     next = Math.min(1.6, Math.max(0.35, next));
@@ -229,7 +344,7 @@
 
   let drag = null;
   view.addEventListener("pointerdown", (e) => {
-    if (vertical || e.button !== 0 || e.target.closest("button, a")) return;
+    if (vertical || e.button !== 0 || e.target.closest("button, a, .rm-mini")) return;
     drag = { x: e.clientX - panX, y: e.clientY - panY, id: e.pointerId };
     view.setPointerCapture(e.pointerId);
     view.classList.add("is-drag");
@@ -258,13 +373,19 @@
     for (const st of DATA.stages) for (const m of st.mods) if (m.id === id) return { st, m };
     return null;
   }
+  const toastEl = host.querySelector(".rm-toast");
+  function toast(text) {
+    toastEl.textContent = text; toastEl.classList.add("on");
+    clearTimeout(toast.t); toast.t = setTimeout(() => toastEl.classList.remove("on"), 1800);
+  }
   let opener = null;
   function openDrawer(id, from) {
     const f = findMod(id);
     if (!f) return;
-    const { st, m } = f, steps = m.steps || [];
+    const { st, m } = f, steps = m.steps || [], nx = nextIndex(st, m);
     selected = id; opener = from || null;
     drawer.innerHTML = `
+      ${STYLE.covers && m.cover ? `<div class="rm-dcover"><img src="${esc(coverUrl(m))}" alt=""></div>` : ""}
       <div class="rm-dh"><div><span class="rm-eyebrow" data-st="${st.id}">${esc(T.stage)}: ${esc(L(st.title))}</span>
         <h3 id="rm-d-title">${esc(name(m))}</h3></div>
         <button type="button" class="rm-x" data-act="close" aria-label="${esc(T.close)}">×</button></div>
@@ -274,20 +395,26 @@
         ${m.after ? `<p class="rm-after">${esc(T.after)}</p>` : ""}
         ${st.id === "done" ? `<p class="rm-muted">${esc(L(st.sub))}.</p>` : ""}
         ${steps.length ? `<h4>${esc(T.stepsTitle)}${steps.length > 2 ? ` · ${esc(T.steps(steps.filter((x) => x.s === "done").length, steps.length))}` : ""}</h4>
-          <ul class="rm-dsteps">${steps.map((x) => `<li data-s="${x.s}">${stepIcon(x.s)}<span>${esc(L(x.t))}</span><small>${esc(T.leaf[x.s])}</small></li>`).join("")}</ul>` : ""}
+          <ul class="rm-dsteps">${steps.map((x, i) => `<li data-s="${x.s}"${i === nx ? ' class="is-next"' : ""}>${stepIcon(x.s)}<span>${esc(L(x.t))}</span><small>${esc(i === nx ? T.nextUp : T.leaf[x.s])}</small></li>`).join("")}</ul>` : ""}
         <p class="rm-muted">${esc(T.nodates)}</p>
-        ${m.page ? `<a class="btn" href="${esc(langRoot)}mods/${esc(m.page)}/">${esc(T.page)} →</a>` : ""}
+        <div class="rm-dact">
+          ${m.page ? `<a class="btn" href="${esc(langRoot)}mods/${esc(m.page)}/">${esc(T.page)} →</a>` : ""}
+          ${STYLE.deeplink ? `<button type="button" class="rm-btn" data-act="copy">${svg(ICON.link, 14)}${esc(T.copy)}</button>` : ""}
+        </div>
       </div>`;
     drawer.hidden = false; scrim.hidden = false;
     host.classList.add("has-drawer");
     tree.querySelectorAll(".rm-mod").forEach((n) => n.classList.toggle("is-sel", n.querySelector(`[data-open="${CSS.escape(id)}"]`) !== null));
+    if (STYLE.deeplink && location.hash !== `#${id}`) history.replaceState(null, "", `#${id}`);
     drawer.querySelector(".rm-x").focus();
   }
   function closeDrawer() {
     if (drawer.hidden) return;
-    drawer.hidden = true; scrim.hidden = true; selected = null;
+    drawer.hidden = true; scrim.hidden = true;
     host.classList.remove("has-drawer");
     tree.querySelectorAll(".rm-mod.is-sel").forEach((n) => n.classList.remove("is-sel"));
+    if (STYLE.deeplink && selected && location.hash === `#${selected}`) history.replaceState(null, "", location.pathname + location.search);
+    selected = null;
     if (opener && document.contains(opener)) opener.focus();
   }
 
@@ -297,10 +424,11 @@
     document.documentElement.classList.toggle("rm-lock", on);
     const b = host.querySelector('[data-act="full"]');
     b.setAttribute("aria-label", on ? T.exitFull : T.full); b.title = on ? T.exitFull : T.full;
+    host.querySelector(".rm-hint").textContent = on ? T.hintFull : T.hint;
     layout(); placed = false; render();
   }
+  scrim.addEventListener("click", closeDrawer);
   host.addEventListener("click", (e) => {
-    if (e.target === scrim) { closeDrawer(); return; }
     const b = e.target.closest("button");
     if (!b || !host.contains(b)) return;
     if (b.dataset.filter) {
@@ -320,6 +448,10 @@
     else if (act === "center") center();
     else if (act === "full") setFull(!host.classList.contains("is-full"));
     else if (act === "close") closeDrawer();
+    else if (act === "copy") {
+      const url = `${location.origin}${location.pathname}#${selected}`;
+      (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(() => toast(T.copied), () => { window.prompt(T.copy, url); });
+    }
   });
   function refocus(sel) { requestAnimationFrame(() => { const el = tree.querySelector(sel); if (el) el.focus(); }); }
   document.addEventListener("keydown", (e) => {
@@ -336,7 +468,31 @@
   let rz;
   new ResizeObserver(() => { clearTimeout(rz); rz = setTimeout(() => { const was = vertical; layout(); if (was !== vertical) placed = false; render(); }, 80); }).observe(host);
 
+  // a mod named in the address (#cabincraft) opens on load
+  function fromHash() {
+    if (!STYLE.deeplink) return;
+    const id = decodeURIComponent(location.hash.slice(1));
+    if (id && findMod(id) && selected !== id) {
+      host.scrollIntoView({ block: "start" });
+      requestAnimationFrame(() => openDrawer(id, tree.querySelector(`[data-open="${CSS.escape(id)}"]`)));
+    }
+  }
+  window.addEventListener("hashchange", fromHash);
+
+  // branches grow out of the trunk once, when the tree first comes into view
+  if (STYLE.grow && !reduced && "IntersectionObserver" in window && !location.hash) {
+    host.classList.add("rm-pre");
+    const io = new IntersectionObserver((es) => {
+      if (!es.some((x) => x.isIntersecting)) return;
+      io.disconnect();
+      host.classList.remove("rm-pre"); host.classList.add("rm-grow");
+      setTimeout(() => { host.classList.remove("rm-grow"); drawLinks(); }, 1600); // re-measure once the nodes have settled
+    }, { threshold: 0, rootMargin: "0px 0px -15% 0px" }); // the top of the tree is on screen (the block can be taller than the screen)
+    io.observe(host);
+  }
+
   layout();
   render();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { drawLinks(); if (!vertical) center(); });
+  setTimeout(fromHash, 120);
 })();
