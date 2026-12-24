@@ -30,6 +30,10 @@ LANGS = ("en", "ru")
 SITE_NAME = "OUTPOST Wiki"
 BASE_PATH = os.environ.get("WIKI_BASE_PATH", "/wiki/")   # URL path of the site root on GitHub Pages
 
+CALLOUTS = {
+    "en": {"note": "Note", "tip": "Tip", "important": "Important", "warning": "Warning", "caution": "Caution"},
+    "ru": {"note": "Примечание", "tip": "Совет", "important": "Важно", "warning": "Внимание", "caution": "Осторожно"},
+}
 UI = {
     "en": {"search": "Search the wiki…", "toc": "On this page", "store": "Store",
            "menu": "Menu", "notfound": "Page not found", "back": "Back to home",
@@ -324,7 +328,7 @@ class MD:
                 if m:
                     kind = m.group(1).lower()
                     rest = ([m.group(2)] if m.group(2) else []) + q[1:]
-                    out.append(f'<div class="callout callout-{kind}"><div class="callout-title">{kind.upper()}</div>'
+                    out.append(f'<div class="callout callout-{kind}"><div class="callout-title">{CALLOUTS[self.page.lang].get(kind, kind.capitalize())}</div>'
                                f"{MD(self.page, self.pages).blocks(chr(10).join(rest))}</div>")
                 else:
                     out.append("<blockquote>" + MD(self.page, self.pages).blocks("\n".join(q)) + "</blockquote>")
@@ -484,7 +488,7 @@ def main():
             page_html = template
             fallback_note = ""
             if getattr(p, "fallback", False):
-                fallback_note = '<div class="callout callout-note"><div class="callout-title">NOTE</div><p>Перевод этой страницы пока не готов — показан английский текст.</p></div>'
+                fallback_note = '<div class="callout callout-note"><div class="callout-title">Примечание</div><p>Перевод этой страницы пока не готов — показан английский текст.</p></div>'
             repl = {
                 "{{lang}}": lang,
                 "{{title}}": html.escape(f"{p.title} · {SITE_NAME}" if p.out_dir else SITE_NAME),

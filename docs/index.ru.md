@@ -4,10 +4,12 @@ description: Серверные моды OUTPOST для DayZ: что делае�
 order: 0
 ---
 
+<div class="home-hero"><img src="{{root}}img/outpostevents/train-military.jpg" alt="">
 <div class="eyebrow">Серверные моды DayZ</div>
 <h1 class="hero-title">Моды, которые оживят ваш сервер <em>DayZ</em></h1>
-
-События в мире, группы, форты и дома, которые строят игроки, музыка на кассетах. Здесь — что делает каждый мод OUTPOST, как он выглядит в игре и как поставить его на сервер.
+<p>События в мире, группы, форты и дома, которые строят игроки, музыка на кассетах. Здесь — что делает каждый мод OUTPOST, как он выглядит в игре и как поставить его на сервер.</p>
+<div class="home-acts"><a class="btn" href="mods/">Все моды</a><a class="btn line" href="install/">Как установить</a></div>
+</div>
 
 <div class="chips"><span class="chip hot">USDT · TON</span><span class="chip">Мгновенная выдача</span><span class="chip">EN / RU</span><span class="chip">Любая карта</span></div>
 

@@ -4,10 +4,12 @@ description: OUTPOST server mods for DayZ: what each mod does, how it looks in g
 order: 0
 ---
 
+<div class="home-hero"><img src="{{root}}img/outpostevents/train-military.jpg" alt="">
 <div class="eyebrow">DayZ server mods</div>
 <h1 class="hero-title">Mods that bring your <em>DayZ</em> server to life</h1>
-
-World events, squads, forts and houses to build, music on cassettes. Here is what every OUTPOST mod does, how it looks in game and how to put it on your server.
+<p>World events, squads, forts and houses to build, music on cassettes. Here is what every OUTPOST mod does, how it looks in game and how to put it on your server.</p>
+<div class="home-acts"><a class="btn" href="mods/">All mods</a><a class="btn line" href="install/">How to install</a></div>
+</div>
 
 <div class="chips"><span class="chip hot">USDT · TON</span><span class="chip">Instant delivery</span><span class="chip">EN / RU</span><span class="chip">Any map</span></div>
 
