@@ -27,7 +27,7 @@ order: 110
 <div class="ope-f"><div class="ope-f-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2-5.5-2.9-5.5 2.9 1-6.2L3 9.6l6.2-.9z"/></svg></div><div class="ope-f-t">Roles and ranks</div><div class="ope-f-d">Leader, deputy and fighter out of the box. Need more? Switch on your own ranks with permissions.</div></div>
 <div class="ope-f"><div class="ope-f-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="5"/></svg></div><div class="ope-f-t">Name tags and compass</div><div class="ope-f-d">Name and distance over each teammate, a compass strip pointing to everyone, and arrows at the screen edge to those out of view.</div></div>
 <div class="ope-f"><div class="ope-f-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></div><div class="ope-f-t">Marks</div><div class="ope-f-d">Mark a spot with one key: the whole group sees your icon and color — in the world, on the map and on the compass.</div></div>
-<div class="ope-f"><div class="ope-f-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg></div><div class="ope-f-t">Group map</div><div class="ope-f-d">A full-screen map on M: where everyone is and which way they face, marks and group points. The leader and deputies set the base, rally point and route right there.</div></div>
+<div class="ope-f"><div class="ope-f-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg></div><div class="ope-f-t">Group map</div><div class="ope-f-d">A full-screen map on M: where everyone is and which way they face, marks and group points. Even when the whole group stands on one spot, the icons never cover each other, and yours is always on top. The leader and deputies set the base, rally point and route right there.</div></div>
 <div class="ope-f"><div class="ope-f-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 7v5c0 4.5 3.4 8.2 8 9 4.6-.8 8-4.5 8-9V7z"/><path d="M12 8v5M12 16h.01"/></svg></div><div class="ope-f-t">Teammate down</div><div class="ope-f-d">When someone in the group goes unconscious or dies, the screen shows who, how far and on which side.</div></div>
 <div class="ope-f"><div class="ope-f-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div><div class="ope-f-t">Points and leaderboard</div><div class="ope-f-d">Groups earn points for time alive and kills. The leaderboard shows who rules the server.</div></div>
 <div class="ope-f"><div class="ope-f-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 13h8M8 16h5"/></svg></div><div class="ope-f-t">For admins</div><div class="ope-f-d">A separate tab with every group on the server and a search: rename a group, change its leader, remove a player or disband it in a couple of clicks.</div></div>
@@ -48,7 +48,8 @@ You can also mix looks: the list from one, name tags from another, the compass f
 ## In game
 
 ![The group HUD in game](../img/outpostgroup/hud-clean.jpg)
-![Marks and group points on the map](../img/outpostgroup/map.jpg)
+![The group menu: members, health, distance and actions for a player](../img/outpostgroup/menu-group.jpg)
+![The group map: who is where, which way they face, base, rally point and route](../img/outpostgroup/map.jpg)
 ![HUD settings in the group menu](../img/outpostgroup/menu-settings.jpg)
 
 ## For admins
@@ -84,6 +85,13 @@ The client and the server part must be the same version: update them together.
 <details class="ope-faq"><summary>How do I get the mod and help?</summary><p>The mod is sold at <a href="https://outpostmods.com">outpostmods.com</a>. We help with setup on <a href="https://t.me/DayZModpackBot?start=support">Telegram</a>.</p></details>
 
 ## Changelog
+
+### Coming next
+
+- A new group menu: sections on the left, member cards with health and distance, actions for the chosen player on the right.
+- A new map: round player icons with a health ring and a facing arrow, base, rally and route buttons at the bottom.
+- When several people stand on one spot, their map icons move apart and never cover each other; your own icon always stays in place and on top.
+- A "Show on the map" button for every teammate.
 
 ### 0.6.6 — testing
 

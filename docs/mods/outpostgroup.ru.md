@@ -27,7 +27,7 @@ order: 110
 <div class="ope-f"><div class="ope-f-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2-5.5-2.9-5.5 2.9 1-6.2L3 9.6l6.2-.9z"/></svg></div><div class="ope-f-t">Роли и ранги</div><div class="ope-f-d">Лидер, зам и боец — сразу из коробки. Если нужно больше, включаются свои ранги с правами.</div></div>
 <div class="ope-f"><div class="ope-f-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="5"/></svg></div><div class="ope-f-t">Ники и компас</div><div class="ope-f-d">Ник и дистанция над головой тиммейта, полоса компаса с направлением на каждого и стрелки у края экрана к тем, кого не видно.</div></div>
 <div class="ope-f"><div class="ope-f-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></div><div class="ope-f-t">Метки</div><div class="ope-f-d">Отметьте место одной клавишей: свою иконку и цвет видит вся группа — в мире, на карте и на компасе.</div></div>
-<div class="ope-f"><div class="ope-f-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg></div><div class="ope-f-t">Карта группы</div><div class="ope-f-d">Карта на весь экран по клавише M: кто где и куда смотрит, метки и точки группы. Лидер и зам прямо на ней ставят базу, место сбора и маршрут.</div></div>
+<div class="ope-f"><div class="ope-f-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg></div><div class="ope-f-t">Карта группы</div><div class="ope-f-d">Карта на весь экран по клавише M: кто где и куда смотрит, метки и точки группы. Даже когда вся группа стоит в одной точке, значки не закрывают друг друга, а свой всегда сверху. Лидер и зам прямо на ней ставят базу, место сбора и маршрут.</div></div>
 <div class="ope-f"><div class="ope-f-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 7v5c0 4.5 3.4 8.2 8 9 4.6-.8 8-4.5 8-9V7z"/><path d="M12 8v5M12 16h.01"/></svg></div><div class="ope-f-t">Тиммейт ранен</div><div class="ope-f-d">Если кто-то из группы потерял сознание или погиб, на экране сразу видно: кто, как далеко и с какой стороны.</div></div>
 <div class="ope-f"><div class="ope-f-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div><div class="ope-f-t">Очки и рейтинг</div><div class="ope-f-d">Группа копит очки за время в живых и убийства. Рейтинг групп показывает, кто на сервере сильнее.</div></div>
 <div class="ope-f"><div class="ope-f-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 13h8M8 16h5"/></svg></div><div class="ope-f-t">Для админов</div><div class="ope-f-d">Отдельная вкладка: все группы сервера с поиском: переименовать, сменить лидера, убрать игрока или распустить группу в пару кликов.</div></div>
@@ -48,7 +48,8 @@ order: 110
 ## Как это выглядит
 
 ![Интерфейс группы в игре](../img/outpostgroup/hud-clean-ru.jpg)
-![Метки и точки группы на карте](../img/outpostgroup/map-ru.jpg)
+![Меню группы: участники, здоровье, расстояние и действия с игроком](../img/outpostgroup/menu-group-ru.jpg)
+![Карта группы: кто где, куда смотрит, база, сбор и маршрут](../img/outpostgroup/map-ru.jpg)
 ![Настройки интерфейса в меню группы](../img/outpostgroup/menu-settings-ru.jpg)
 
 ## Для админа
@@ -84,6 +85,13 @@ order: 110
 <details class="ope-faq"><summary>Как получить мод и помощь?</summary><p>Мод продаётся на <a href="https://outpostmods.com">outpostmods.com</a>. С установкой поможем в <a href="https://t.me/DayZModpackBot?start=support">Telegram</a>.</p></details>
 
 ## История изменений
+
+### Готовится к выходу
+
+- Новое меню группы: разделы слева, карточки участников со здоровьем и расстоянием, действия с выбранным игроком справа.
+- Новая карта: круглые значки игроков с кольцом здоровья и стрелкой взгляда, кнопки базы, сбора и маршрута внизу.
+- Когда несколько человек стоят в одной точке, значки на карте расходятся и не закрывают друг друга; свой значок всегда на месте и сверху.
+- Кнопка «Показать на карте» у каждого тиммейта.
 
 ### 0.6.6 — тестирование
 
