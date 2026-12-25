@@ -6,7 +6,7 @@ order: 5
 
 # Roadmap
 
-What is ready, what we are working on and what comes next. There are no dates: a mod comes out once it is tested in game. Updated 20 December 2026.
+What is ready, what we are working on and what comes next. There are no dates: a mod comes out once it is tested in game. Updated 25 December 2026.
 
 Click a mod to see its details, and «+» to show its steps. The same is listed in words below.
 
@@ -25,7 +25,7 @@ Next for them is a two-player test.
 
 ## Now
 
-**CabinCraft**: towers, log cabins and garages. The roll-up gate, marking snap, window bars and roof stakes are done. Next are inner wall cladding, Code Lock support, server settings, a modular house, fences with racks and a house on water.
+[CabinCraft](mods/cabincraft.md): houses, towers and garages. The log house, the tower, garages with roll-up and double gates, the modular house, the house on the water, fences and wire barriers are done, along with inner wall cladding, window bars, roof stakes, code locks and server settings. Next is a two-player test.
 
 ## Next
 

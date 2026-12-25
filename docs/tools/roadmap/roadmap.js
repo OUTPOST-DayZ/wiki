@@ -60,7 +60,7 @@
   const test = { s: "todo", t: { en: "Two-player test", ru: "Проверка на двух игроках" } };
   const built = { s: "done", t: { en: "Built", ru: "Собран" } };
   const DATA = {
-    updated: { en: "20 December 2026", ru: "20 декабря 2026" },
+    updated: { en: "25 December 2026", ru: "25 декабря 2026" },
     stages: [
       { id: "done", title: { en: "Built", ru: "Собрано" }, sub: { en: "Next for them: a two-player test", ru: "Впереди у них проверка на двух игроках" }, mods: [
         { id: "outpostevents", title: "OutpostEvents", desc: { en: "World events and loot", ru: "События на карте и добыча" }, page: "outpostevents", cover: "outpostevents", steps: [built, test] },
@@ -69,17 +69,19 @@
         { id: "homecraft", title: "HomeCraft", desc: { en: "Furniture, gardens, grill", ru: "Мебель, грядки, гриль" }, page: "homecraft", cover: "homecraft", steps: [built, test] },
       ] },
       { id: "now", title: { en: "Now", ru: "Сейчас" }, sub: { en: "What we are building", ru: "Чем заняты сейчас" }, mods: [
-        { id: "cabincraft", title: "CabinCraft", desc: { en: "Towers, log cabins and garages", ru: "Вышки, срубы и гаражи" }, open: true, steps: [
+        { id: "cabincraft", title: "CabinCraft", desc: { en: "Houses, towers and garages", ru: "Дома, вышки и гаражи" }, page: "cabincraft", cover: "cabincraft", open: true, steps: [
           { s: "done", t: { en: "Roll-up gate", ru: "Рольставни" } },
           { s: "done", t: { en: "Marking snap", ru: "Магнит разметки" } },
           { s: "done", t: { en: "Window bars", ru: "Решётки на окна" } },
           { s: "done", t: { en: "Roof stakes", ru: "Колья на крышу" } },
-          { s: "todo", t: { en: "Inner wall cladding", ru: "Обшивка стен внутри" } },
-          { s: "todo", t: { en: "Code Lock support", ru: "Поддержка замков Code Lock" } },
-          { s: "todo", t: { en: "Server settings", ru: "Настройки сервера" } },
-          { s: "todo", t: { en: "Modular house", ru: "Модульный дом" } },
-          { s: "todo", t: { en: "Fences with racks", ru: "Заборы со стеллажами" } },
-          { s: "todo", t: { en: "House on water", ru: "Дом на воде" } },
+          { s: "done", t: { en: "Inner wall cladding", ru: "Обшивка стен внутри" } },
+          { s: "done", t: { en: "Code locks", ru: "Кодовые замки" } },
+          { s: "done", t: { en: "Server settings", ru: "Настройки сервера" } },
+          { s: "done", t: { en: "Modular house", ru: "Модульный дом" } },
+          { s: "done", t: { en: "Fences and gates", ru: "Заборы и ворота" } },
+          { s: "done", t: { en: "House on the water", ru: "Дом на воде" } },
+          { s: "done", t: { en: "Wire barriers", ru: "Рогатки с проволокой" } },
+          test,
         ] },
       ] },
       { id: "next", title: { en: "Next", ru: "Дальше" }, sub: { en: "In the plans", ru: "В планах" }, mods: [
