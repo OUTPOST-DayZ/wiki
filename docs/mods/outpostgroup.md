@@ -86,7 +86,7 @@ The client and the server part must be the same version: update them together.
 
 ## Changelog
 
-### Coming next
+### 0.6.7 — testing
 
 - A new group menu: sections on the left, member cards with health and distance, actions for the chosen player on the right.
 - A new map: round player icons with a health ring and a facing arrow, base, rally and route buttons at the bottom.
