@@ -33,13 +33,14 @@ order: 140
 
 ## Models
 
-Renders of the mod's models.
+Renders of the mod's models and shots from the game.
 
 <div class="ope-evg">
 <div class="ope-e"><div class="ope-e-img"><img src="{{root}}img/tapedeck/boombox.jpg" alt="Desk tape recorder" loading="lazy"></div><div class="ope-e-b"><div class="ope-e-h"><b>Desk tape recorder</b></div><div class="ope-e-d">With a carry handle and a smoky lid: you can see which tape is inside.</div></div></div>
 <div class="ope-e"><div class="ope-e-img"><img src="{{root}}img/tapedeck/recorder.jpg" alt="Handheld tape recorder" loading="lazy"></div><div class="ope-e-b"><div class="ope-e-h"><b>Handheld tape recorder</b></div><div class="ope-e-d">Smaller and lighter, with a built-in speaker.</div></div></div>
 <div class="ope-e"><div class="ope-e-img"><img src="{{root}}img/tapedeck/cassettes.jpg" alt="Cassettes with different labels" loading="lazy"></div><div class="ope-e-b"><div class="ope-e-h"><b>Cassettes</b></div><div class="ope-e-d">16 different labels, each tape has its own.</div></div></div>
-<div class="ope-e"><div class="ope-e-img"><img src="{{root}}img/tapedeck/walkman.jpg" alt="Pocket player" loading="lazy"></div><div class="ope-e-b"><div class="ope-e-h"><b>Pocket player</b></div><div class="ope-e-d">The design of the player with headphones, work in progress.</div></div></div>
+<div class="ope-e"><div class="ope-e-img"><img src="{{root}}img/tapedeck/player.jpg" alt="Player in the hand and headphones on the head" loading="lazy"></div><div class="ope-e-b"><div class="ope-e-h"><b>Pocket player</b></div><div class="ope-e-d">In-game shot: headphones on the head, the tape seen through the window.</div></div></div>
+<div class="ope-e"><div class="ope-e-img"><img src="{{root}}img/tapedeck/stand.jpg" alt="Stand with cassettes" loading="lazy"></div><div class="ope-e-b"><div class="ope-e-h"><b>Cassette stand</b></div><div class="ope-e-d">In-game shot: it shows the very tapes you have collected.</div></div></div>
 </div>
 
 ## How to play
@@ -81,5 +82,6 @@ The models were adapted for the game: simplified, collisions added, brand letter
 
 ### 0.1 — in development
 
-- Cassettes, desk and handheld recorders, pocket player, car tape deck.
+- Cassettes, desk and handheld recorders, pocket player with headphones, car tape deck.
+- Cassette stand; the tape you put in is seen in the recorders and the player.
 - The server's own music packs.

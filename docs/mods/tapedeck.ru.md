@@ -33,13 +33,14 @@ order: 140
 
 ## Модели
 
-Рендеры моделей мода.
+Рендеры моделей мода и кадры из игры.
 
 <div class="ope-evg">
 <div class="ope-e"><div class="ope-e-img"><img src="{{root}}img/tapedeck/boombox.jpg" alt="Настольный магнитофон" loading="lazy"></div><div class="ope-e-b"><div class="ope-e-h"><b>Настольный магнитофон</b></div><div class="ope-e-d">С ручкой для переноски и дымчатой крышкой — видно, какая кассета внутри.</div></div></div>
 <div class="ope-e"><div class="ope-e-img"><img src="{{root}}img/tapedeck/recorder.jpg" alt="Ручной магнитофон" loading="lazy"></div><div class="ope-e-b"><div class="ope-e-h"><b>Ручной магнитофон</b></div><div class="ope-e-d">Поменьше и полегче, со встроенным динамиком.</div></div></div>
 <div class="ope-e"><div class="ope-e-img"><img src="{{root}}img/tapedeck/cassettes.jpg" alt="Кассеты с разными наклейками" loading="lazy"></div><div class="ope-e-b"><div class="ope-e-h"><b>Кассеты</b></div><div class="ope-e-d">16 разных наклеек — у каждой кассеты своя.</div></div></div>
-<div class="ope-e"><div class="ope-e-img"><img src="{{root}}img/tapedeck/walkman.jpg" alt="Карманный плеер" loading="lazy"></div><div class="ope-e-b"><div class="ope-e-h"><b>Карманный плеер</b></div><div class="ope-e-d">Дизайн плеера с наушниками — в работе.</div></div></div>
+<div class="ope-e"><div class="ope-e-img"><img src="{{root}}img/tapedeck/player.jpg" alt="Плеер в руке и наушники на голове" loading="lazy"></div><div class="ope-e-b"><div class="ope-e-h"><b>Карманный плеер</b></div><div class="ope-e-d">Кадр из игры: наушники на голове, в окошке видно кассету.</div></div></div>
+<div class="ope-e"><div class="ope-e-img"><img src="{{root}}img/tapedeck/stand.jpg" alt="Подставка с кассетами" loading="lazy"></div><div class="ope-e-b"><div class="ope-e-h"><b>Подставка для кассет</b></div><div class="ope-e-d">Кадр из игры: видны те самые кассеты, которые вы собрали.</div></div></div>
 </div>
 
 ## Как играть
@@ -81,5 +82,6 @@ order: 140
 
 ### 0.1 — в разработке
 
-- Кассеты, настольный и ручной магнитофоны, карманный плеер, магнитола в машине.
+- Кассеты, настольный и ручной магнитофоны, карманный плеер с наушниками, магнитола в машине.
+- Подставка для кассет; вставленную кассету видно в магнитофоне и плеере.
 - Пакеты своей музыки для сервера.

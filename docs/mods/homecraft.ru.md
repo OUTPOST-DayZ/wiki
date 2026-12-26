@@ -27,7 +27,7 @@ status: in-development
 <div class="ope-f"><div class="ope-f-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="1"/><path d="M3 9h18M3 14h18M10 11h4"/></svg></div><div class="ope-f-t">Заколоченные окна</div><div class="ope-f-d">Баррикада подстраивается под размер окна: брёвна, доски, затем листы металла. Люк открывается изнутри.</div></div>
 <div class="ope-f"><div class="ope-f-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V3M20 21V3M4 8h16M4 16h16M4 16l16-8"/></svg></div><div class="ope-f-t">Перегородки</div><div class="ope-f-d">Закройте проход между комнатами без двери дощатой стенкой, а потом обшейте её металлом.</div></div>
 <div class="ope-f"><div class="ope-f-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11h16a8 8 0 0 1-16 0zM8 19l-2 3M16 19l2 3M10 7c0-1 1-1.5 1-3M14 7c0-1 1-1.5 1-3"/></svg></div><div class="ope-f-t">Гриль из бочки</div><div class="ope-f-d">Половина бочки на деревянной подставке. Крышка открыта — огонь и посуда на решётке, закрыта — коптильня.</div></div>
-<div class="ope-f"><div class="ope-f-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="12" rx="1"/><path d="M3 12h18M10 12v2h4v-2M5 8l2-4h10l2 4"/></svg></div><div class="ope-f-t">Мебель-хранилища</div><div class="ope-f-d">Ящик, сундук, шкаф, оружейная стойка и стойка для инструментов.</div></div>
+<div class="ope-f"><div class="ope-f-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="12" rx="1"/><path d="M3 12h18M10 12v2h4v-2M5 8l2-4h10l2 4"/></svg></div><div class="ope-f-t">Мебель-хранилища</div><div class="ope-f-d">Ящики, сундук, шкаф, стойки для оружия и инструментов, дровник и стеллаж для материалов.</div></div>
 <div class="ope-f"><div class="ope-f-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14h18l-2 7H5zM12 14V8M12 8c-3 0-4-2-4-4 3 0 4 2 4 4zM12 10c3 0 4-2 4-4-3 0-4 2-4 4z"/></svg></div><div class="ope-f-t">Грядки</div><div class="ope-f-d">Ящики с землёй трёх размеров: овощи растут на любом полу, даже в доме.</div></div>
 </div>
 
@@ -41,6 +41,9 @@ status: in-development
 <div class="ope-e"><div class="ope-e-img"><img src="{{root}}img/homecraft/partition.jpg" alt="Дощатая перегородка в проходе между комнатами" loading="lazy"></div><div class="ope-e-b"><div class="ope-e-h"><b>Перегородка</b></div><div class="ope-e-d">Дощатая стенка поперёк прохода между комнатами.</div></div></div>
 <div class="ope-e"><div class="ope-e-img"><img src="{{root}}img/homecraft/grill-close.jpg" alt="Гриль из бочки с огнём и котелком" loading="lazy"></div><div class="ope-e-b"><div class="ope-e-h"><b>Готовка на гриле</b></div><div class="ope-e-d">Дрова под решёткой, котелок сверху, крышка откинута назад.</div></div></div>
 <div class="ope-e"><div class="ope-e-img"><img src="{{root}}img/homecraft/furniture.jpg" alt="Ящик, сундук, шкаф, оружейная стойка, стойка для инструментов и грядки" loading="lazy"></div><div class="ope-e-b"><div class="ope-e-h"><b>Мебель и грядки</b></div><div class="ope-e-d">Рендер моделей: хранилища и ящики для огорода.</div></div></div>
+<div class="ope-e"><div class="ope-e-img"><img src="{{root}}img/homecraft/shelter.jpg" alt="Дровник с поленьями" loading="lazy"></div><div class="ope-e-b"><div class="ope-e-h"><b>Дровник</b></div><div class="ope-e-d">Поленья под крышей: видно, сколько осталось.</div></div></div>
+<div class="ope-e"><div class="ope-e-img"><img src="{{root}}img/homecraft/rack.jpg" alt="Стеллаж с досками, металлом и гвоздями" loading="lazy"></div><div class="ope-e-b"><div class="ope-e-h"><b>Стеллаж для материалов</b></div><div class="ope-e-d">Доски, листы металла и гвозди на своих полках.</div></div></div>
+<div class="ope-e"><div class="ope-e-img"><img src="{{root}}img/homecraft/crates.jpg" alt="Военные ящики" loading="lazy"></div><div class="ope-e-b"><div class="ope-e-h"><b>Военные ящики</b></div><div class="ope-e-d">Рендер моделей: оливковый для патронов и большой для припасов.</div></div></div>
 </div>
 
 ## Гриль по шагам
@@ -66,3 +69,5 @@ status: in-development
 - Дощатая дверь, заколоченные окна и перегородки для ванильных проёмов.
 - Гриль из бочки на ванильном костре в бочке.
 - Мебель-хранилища и грядки.
+- Дровник и стеллаж для материалов: сколько лежит, видно на самой постройке.
+- Военные ящики для патронов и припасов.

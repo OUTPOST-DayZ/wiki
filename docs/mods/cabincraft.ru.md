@@ -43,6 +43,7 @@ status: in-development
 <div class="ope-e"><div class="ope-e-img"><img src="{{root}}img/cabincraft/garage-big.jpg" alt="Большой гараж" loading="lazy"></div><div class="ope-e-b"><div class="ope-e-h"><b>Большой гараж</b></div><div class="ope-e-d">Распашные ворота и чердак со ставнями.</div></div></div>
 <div class="ope-e"><div class="ope-e-img"><img src="{{root}}img/cabincraft/modular.jpg" alt="Модульный дом" loading="lazy"></div><div class="ope-e-b"><div class="ope-e-h"><b>Модульный дом</b></div><div class="ope-e-d">Два этажа из готовых секций.</div></div></div>
 <div class="ope-e"><div class="ope-e-img"><img src="{{root}}img/cabincraft/platform.jpg" alt="Помост" loading="lazy"></div><div class="ope-e-b"><div class="ope-e-h"><b>Помост</b></div><div class="ope-e-d">Площадка с пандусом и бортами из досок.</div></div></div>
+<div class="ope-e"><div class="ope-e-img"><img src="{{root}}img/cabincraft/fence.jpg" alt="Забор с калиткой и рольставнями" loading="lazy"></div><div class="ope-e-b"><div class="ope-e-h"><b>Забор</b></div><div class="ope-e-d">Высокие секции, калитка и проезд с рольставнями.</div></div></div>
 <div class="ope-e"><div class="ope-e-img"><img src="{{root}}img/cabincraft/barrier.jpg" alt="Рогатки" loading="lazy"></div><div class="ope-e-b"><div class="ope-e-h"><b>Рогатки</b></div><div class="ope-e-d">Заострённые колья и моток колючей проволоки.</div></div></div>
 </div>
 

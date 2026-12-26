@@ -6,7 +6,7 @@ order: 5
 
 # Roadmap
 
-What is ready, what we are working on and what comes next. There are no dates: a mod comes out once it is tested in game. Updated 25 December 2026.
+What is ready, what we are working on and what comes next. There are no dates: a mod comes out once it is tested in game. Updated 26 December 2026.
 
 Click a mod to see its details, and «+» to show its steps. The same is listed in words below.
 
@@ -26,6 +26,10 @@ Next for them is a two-player test.
 ## Now
 
 [CabinCraft](mods/cabincraft.md): houses, towers and garages. The log house, the tower, garages with roll-up and double gates, the modular house, the house on the water, fences and wire barriers are done, along with inner wall cladding, window bars, roof stakes, code locks and server settings. Next is a two-player test.
+
+[OutpostUI](mods/outpostui.md): main menu, loading screen and settings. The live cameras, project links and all the screens are done. Next is a test with players.
+
+[OutpostLink](mods/outpostlink.md): your server in Discord. The kill feed, live status, statistics and control are done. Next is a test with players.
 
 ## Next
 

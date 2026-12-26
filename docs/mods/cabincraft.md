@@ -43,6 +43,7 @@ In-game shots. The mod is still in development, so details may change.
 <div class="ope-e"><div class="ope-e-img"><img src="{{root}}img/cabincraft/garage-big.jpg" alt="Big garage" loading="lazy"></div><div class="ope-e-b"><div class="ope-e-h"><b>Big garage</b></div><div class="ope-e-d">Double gates and an attic with shutters.</div></div></div>
 <div class="ope-e"><div class="ope-e-img"><img src="{{root}}img/cabincraft/modular.jpg" alt="Modular house" loading="lazy"></div><div class="ope-e-b"><div class="ope-e-h"><b>Modular house</b></div><div class="ope-e-d">Two storeys made of ready sections.</div></div></div>
 <div class="ope-e"><div class="ope-e-img"><img src="{{root}}img/cabincraft/platform.jpg" alt="Platform" loading="lazy"></div><div class="ope-e-b"><div class="ope-e-h"><b>Platform</b></div><div class="ope-e-d">A raised deck with a ramp and plank sides.</div></div></div>
+<div class="ope-e"><div class="ope-e-img"><img src="{{root}}img/cabincraft/fence.jpg" alt="Fence with a door and a roll-up gate" loading="lazy"></div><div class="ope-e-b"><div class="ope-e-h"><b>Fence</b></div><div class="ope-e-d">High sections, a door and a drive with a roll-up gate.</div></div></div>
 <div class="ope-e"><div class="ope-e-img"><img src="{{root}}img/cabincraft/barrier.jpg" alt="Barriers" loading="lazy"></div><div class="ope-e-b"><div class="ope-e-h"><b>Barriers</b></div><div class="ope-e-d">Sharpened stakes and a coil of barbed wire.</div></div></div>
 </div>
 

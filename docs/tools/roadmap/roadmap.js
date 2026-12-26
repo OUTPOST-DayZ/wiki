@@ -58,9 +58,10 @@
   }[lang];
 
   const test = { s: "todo", t: { en: "Two-player test", ru: "Проверка на двух игроках" } };
+  const people = { s: "todo", t: { en: "Test with players", ru: "Проверка на игроках" } };
   const built = { s: "done", t: { en: "Built", ru: "Собран" } };
   const DATA = {
-    updated: { en: "25 December 2026", ru: "25 декабря 2026" },
+    updated: { en: "26 December 2026", ru: "26 декабря 2026" },
     stages: [
       { id: "done", title: { en: "Built", ru: "Собрано" }, sub: { en: "Next for them: a two-player test", ru: "Впереди у них проверка на двух игроках" }, mods: [
         { id: "outpostevents", title: "OutpostEvents", desc: { en: "World events and loot", ru: "События на карте и добыча" }, page: "outpostevents", cover: "outpostevents", steps: [built, test] },
@@ -82,6 +83,21 @@
           { s: "done", t: { en: "House on the water", ru: "Дом на воде" } },
           { s: "done", t: { en: "Wire barriers", ru: "Рогатки с проволокой" } },
           test,
+        ] },
+        { id: "outpostui", title: "OutpostUI", desc: { en: "Main menu and loading", ru: "Главное меню и загрузка" }, page: "outpostui", cover: "outpostui", steps: [
+          { s: "done", t: { en: "Live cameras", ru: "Живые камеры" } },
+          { s: "done", t: { en: "Loading and queue", ru: "Загрузка и очередь" } },
+          { s: "done", t: { en: "Settings and pause", ru: "Настройки и пауза" } },
+          { s: "done", t: { en: "Project links", ru: "Ссылки проекта" } },
+          people,
+        ] },
+        { id: "outpostlink", title: "OutpostLink", desc: { en: "The server in Discord", ru: "Сервер в Discord" }, page: "outpostlink", cover: "outpostlink", steps: [
+          { s: "done", t: { en: "Kill feed", ru: "Лента убийств" } },
+          { s: "done", t: { en: "Live status", ru: "Живой статус" } },
+          { s: "done", t: { en: "Player statistics", ru: "Статистика игроков" } },
+          { s: "done", t: { en: "Control by roles", ru: "Управление по ролям" } },
+          { s: "done", t: { en: "Map of deaths", ru: "Карта смертей" } },
+          people,
         ] },
       ] },
       { id: "next", title: { en: "Next", ru: "Дальше" }, sub: { en: "In the plans", ru: "В планах" }, mods: [
